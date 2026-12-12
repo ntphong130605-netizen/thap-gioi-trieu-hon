@@ -154,7 +154,7 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 #spr{position:absolute;inset:0;z-index:96;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.985);padding:12px}#spr.on{display:flex}
 .spg{margin:10px 0;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:12px;padding:8px;background:#120d1c}.sph{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.85rem}.sph span{color:#bfb4d4;font-size:.72rem}.spf{margin-left:auto;border:0;border-radius:14px;padding:5px 10px;font:inherit;font-weight:800;font-size:.72rem;color:#2a1600;background:linear-gradient(#ffe08a,#ffb300);box-shadow:0 0 12px #ffc84a;animation:pulse 1.2s infinite}
 .spt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.spc{position:relative;aspect-ratio:5/7;border-radius:8px;border:2px solid var(--c);overflow:hidden;padding:0;background:#10142a;color:#fff;cursor:pointer}.spc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.spc .chip{position:absolute;left:2px;top:2px;font-size:.45rem;padding:0 3px}.spc em{position:absolute;right:3px;top:3px;font-style:normal;font-size:.6rem;font-weight:700;background:rgba(0,0,0,.7);border-radius:8px;padding:0 5px}.spc.r3{box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}.spc.off{border-style:dashed;border-color:#3d4468;background:#0a0d1e;display:flex;align-items:center;justify-content:center}.spc.off span{font-size:1.4rem;color:#4a5280}
-.spk{text-align:center;margin:6px 0;font-size:.9rem}.spk b{font-size:1.4rem;color:#ffd166}.spk small{color:#bfb4d4}
+.spt.six{grid-template-columns:repeat(3,1fr)}.spk{text-align:center;margin:6px 0;font-size:.9rem}.spk b{font-size:1.4rem;color:#ffd166}.spk small{color:#bfb4d4}
 .uic{display:inline-block;vertical-align:-.28em;width:1.3em;height:1.3em;background:url(art/ui-icons.webp) no-repeat;background-size:600% 400%;font-style:normal;flex:none}
 .hltabs button i.uic{width:26px;height:26px;display:block;filter:saturate(.75) brightness(.8)}.hltabs button.on i.uic{filter:drop-shadow(0 0 6px #ffd16699)}
 .hli{display:inline-grid;place-items:center;width:44px;flex:none}.hli .uic{width:40px;height:40px}
@@ -2346,19 +2346,28 @@ const SPB=100,SPCARDS=[];
 SPG.forEach((g,gi)=>g.names.forEach((n,j)=>{const r=j>=7?3:2,sk=r===3?g.sku:g.sk;SPCARDS.push({n,e:g.e,r,i:SPB+gi*10+j,t:11,g:gi,j,a:BASE[2]+(r===3?30:0)+hs(n,1),d:BASE[2]+(r===3?30:0)+hs(n,2),l:BASE[2]+(r===3?30:0)+hs(n,3),sk})}));
 SPS.names.forEach((n,j)=>{const r=SPS.ur.includes(j)?3:2,sk=r===3?SPS.sku:SPS.sk;SPCARDS.push({n,e:SPS.e,r,i:SPB+40+j,t:11,g:4,j,a:BASE[2]+(r===3?30:0)+hs(n,1),d:BASE[2]+(r===3?30:0)+hs(n,2),l:BASE[2]+(r===3?30:0)+hs(n,3),sk})});
 const SPFIN=SPG.map((g,gi)=>({n:g.fin,e:g.e,r:3,ct:1,i:SPB+49+gi,t:11,g:gi,j:10,a:BASE[2]+130+hs(g.fin,1),d:BASE[2]+130+hs(g.fin,2),l:BASE[2]+130+hs(g.fin,3),sk:[g.sku[0]+" Chí Tôn","Tấn công toàn bộ kẻ địch, làm choáng, sát thương cực lớn."]}));
-const SPALL=SPCARDS.concat(SPFIN),SPBY={};SPALL.forEach(c=>SPBY[c.i]=c);
+const SPBS=[{b:"Thanh Long Thượng Cổ",u:"Thanh Long Đế Hoàng",f:["Thanh Long · Long Non Bên Suối","Thanh Long · Bước Giữa Mưa Bão","Thanh Long · Long Uy Trên Ngai","Thanh Long · Thanh Long Đăng Bệ"]},
+{b:"Huyền Vũ Thượng Cổ",u:"Huyền Vũ Ma Tôn",f:["Huyền Vũ · Rùa Nhỏ Bên Sóng","Huyền Vũ · Rắn Tím Quấn Tay","Huyền Vũ · Huyết Nguyệt Xà Quy","Huyền Vũ · Huyền Vũ Hiển Linh"]},
+{b:"Bạch Hổ Thượng Cổ",u:"Bạch Hổ Nguyệt Tôn",f:["Bạch Hổ · Hổ Con Bên Suối","Bạch Hổ · Cưỡi Hổ Qua Suối","Bạch Hổ · Hổ Gầm Trăng Vàng","Bạch Hổ · Khoác Hổ Bạch Kim"]},
+{b:"Chu Tước Thượng Cổ",u:"Chu Tước Yêu Tôn",f:["Chu Tước · Mẫu Đơn Phượng Non","Chu Tước · Qua Cầu Phượng Bay","Chu Tước · Dang Cánh Hoả Phượng","Chu Tước · Hoả Phượng Lâm Thế"]}];
+const SPBE=["🐉","🐢","🐯","🦅"],SPFR=[],SPBEAST=[],SPSUP=[];
+SPBS.forEach((x,g)=>{x.f.forEach((n,k)=>{const sk=k>=2?SPG[g].sk:["Vuốt Nhỏ","Tấn công mục tiêu phía trước."],b=BASE[Math.min(k,2)]+(k===3?30:0);SPFR.push({n,e:SPBE[g],r:k,i:SPB+53+g*4+k,t:11,g,j:20+k,fr:k+1,art:"art/scb"+g+"-"+k+".webp",a:b+hs(n,1),d:b+hs(n,2),l:b+hs(n,3),sk})});
+ SPBEAST.push({n:x.b,e:SPBE[g],r:3,bs:1,i:SPB+69+g,t:11,g,j:30,art:"art/scs"+g+".webp",a:BASE[2]+190+hs(x.b,1),d:BASE[2]+190+hs(x.b,2),l:BASE[2]+190+hs(x.b,3),sk:["Thần Thú Giáng Thế","Tấn công toàn bộ kẻ địch, làm choáng."]});
+ SPSUP.push({n:x.u,e:SPBE[g],r:3,sx:1,i:SPB+73+g,t:11,g,j:40,art:"art/scu"+g+".webp",a:BASE[2]+300+hs(x.u,1),d:BASE[2]+300+hs(x.u,2),l:BASE[2]+300+hs(x.u,3),sk:["Tứ Thần Hợp Thể","Tấn công toàn bộ kẻ địch, sát thương tối thượng."]})});
+const SPALL=SPCARDS.concat(SPFIN,SPFR,SPBEAST,SPSUP),SPBY={};SPALL.forEach(c=>SPBY[c.i]=c);
 SPT={name:SCV.name,tab:"Đặc Biệt",sub:"Chí Tôn",hue:42,lb:0,fr:0,han:false,cards:SPALL};SPT.ex=SPALL[0];
-const spArt=c=>c.j===10?"art/scf"+c.g+".webp":"art/sc"+c.g+"-"+c.j+".webp";
+const spLb=c=>c.sx?"SIÊU THẺ":c.bs?"THẦN THÚ":c.ct?"CHÍ TÔN":RN[c.r];
+const spArt=c=>c.art?c.art:c.j===10?"art/scf"+c.g+".webp":"art/sc"+c.g+"-"+c.j+".webp";
 SPALL.forEach(c=>ART["11:"+c.i]=spArt(c));
-BORDS[11]=BORDS[-2]={};SPALL.forEach(c=>BORDS[-2][c.i]=c.j===10?"#ffd166":(c.g<4?SPG[c.g].col:"#ff9ec0"));
-const spPx=i=>{const c=SPBY[i];return c?"art/spx-"+c.g+(c.j===10?"f":"")+".png":""};
+BORDS[11]=BORDS[-2]={};SPALL.forEach(c=>BORDS[-2][c.i]=(c.j>=10&&c.j!==20&&c.j!==21&&c.j!==22&&c.j!==23)?"#ffd166":(c.g<4?SPG[c.g].col:"#ff9ec0"));
+const spPx=i=>{const c=SPBY[i];return c?(c.sx?"art/spx-u"+c.g+".png":(c.bs||c.fr)?"art/spx-b"+c.g+".png":"art/spx-"+c.g+(c.j===10?"f":"")+".png"):""};
 function spPre(){SPALL.forEach(c=>{const k="-2:"+c.i;if(!artImg[k]&&!artImg["_"+k]){artImg["_"+k]=1;const im=new Image();im.onload=()=>{artImg[k]=im};im.src=spArt(c)}})}
-function spS(){xmS0();if(!ST.sp)ST.sp={cnt:Array(SPB+54).fill(0),used:0,rw:[]};const s=ST.sp;if(s.cnt.length<SPB+54)while(s.cnt.length<SPB+54)s.cnt.push(0);if(ST.cnt[11]!==s.cnt)ST.cnt[11]=s.cnt;if(DEMO&&!s.demo){s.demo=1;ST.packs=Math.max(ST.packs|0,500)}return s}
+function spS(){xmS0();if(!ST.sp)ST.sp={cnt:Array(SPB+80).fill(0),used:0,rw:[]};const s=ST.sp;if(s.cnt.length<SPB+80)while(s.cnt.length<SPB+80)s.cnt.push(0);if(ST.cnt[11]!==s.cnt)ST.cnt[11]=s.cnt;if(DEMO&&!s.demo){s.demo=1;ST.packs=Math.max(ST.packs|0,500)}return s}
 function xmS0(){if(ST.xm&&ST.cnt[10]!==ST.xm.cnt&&ST.xm.cnt)ST.cnt[10]=ST.xm.cnt}
 const spTk=()=>{const s=spS();return Math.max(0,Math.floor((ST.packs|0)/100)-(s.used|0))};
 const spPackLeft=()=>100-((ST.packs|0)%100);
-function spPick(){const R=Math.random(),ur=SPCARDS.filter(c=>c.r===3),ss=SPCARDS.filter(c=>c.r===2);const L=R<.12?ur:ss;return L[Math.random()*L.length|0].i}
-const SP_DUP={2:40,3:100};
+function spPick(){if(Math.random()<.22){const g=Math.random()*4|0,q=Math.random(),k=q<.45?0:q<.75?1:q<.92?2:3;return SPB+53+g*4+k}const R=Math.random(),ur=SPCARDS.filter(c=>c.r===3),ss=SPCARDS.filter(c=>c.r===2);const L=R<.12?ur:ss;return L[Math.random()*L.length|0].i}
+const SP_DUP={0:15,1:25,2:40,3:100};
 function spGrpOwn(g){const s=spS();return g<4?SPCARDS.filter(c=>c.g===g&&s.cnt[c.i]>0).length:SPCARDS.filter(c=>c.g===4&&s.cnt[c.i]>0).length}
 function spOpenN(n){const s=spS();n=Math.min(n,spTk());if(n<1){toast("Chưa đủ lượt — mở thêm gói thường");return}
   s.used+=n;const got=[];let gem=0,msg="";
@@ -2366,21 +2375,26 @@ function spOpenN(n){const s=spS();n=Math.min(n,spTk());if(n<1){toast("Chưa đ�
   if(!s.rw.includes("song")&&SPCARDS.filter(c=>c.g===4).every(c=>s.cnt[c.i]>0)){s.rw.push("song");gem+=1000;msg="💞 Đủ 9 thẻ Song Nữ: +1000 💎!"}
   ST.dia+=gem;save();try{renderHud()}catch(_){}try{renderPerks()}catch(_){}spOpen();spShow(got,gem,msg)}
 function spFuse(g){const s=spS(),fi=SPB+49+g;if(s.cnt[fi]>0||spGrpOwn(g)<10)return;s.cnt[fi]=1;ST.dia+=500;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[fi],neu:true}],500,"✦ HỢP NHẤT: "+SPG[g].fin+" · +500 💎")}
-function spShow(got,gem,msg){const bx=$("spr");bx.innerHTML=`<div class="xrb"><h3>Kết quả mở gói</h3><div class="xrg" style="grid-template-columns:repeat(${Math.min(got.length,5)},1fr);max-width:${got.length<5?got.length*130+10:430}px;margin:0 auto">${got.map((g,k)=>`<div class="xrc r${g.c.r}" data-i="${g.c.i}" style="animation-delay:${k*.12}s"><img src="${spArt(g.c)}" alt=""><span class="chip r${g.c.r}">${g.c.ct?"CHÍ TÔN":RN[g.c.r]}</span>${g.neu?`<em class="nw">MỚI</em>`:""}<b>${g.c.n}</b></div>`).join("")}</div>${gem?`<p>${msg?"":"Thẻ trùng đổi ra "}<b>+${gem} 💎</b></p>`:""}${msg?`<p class="xmm-set">${msg}</p>`:""}<button class="cta" data-a="xx" type="button">Xong</button></div>`;bx.classList.add("on");try{sfx("god")}catch(_){}}
+function spFuseB(g){const s=spS(),bi=SPB+69+g;if(s.cnt[bi]>0||![0,1,2,3].every(k=>s.cnt[SPB+53+g*4+k]>0))return;s.cnt[bi]=1;ST.dia+=300;save();try{renderHud()}catch(_){}spOpen();spShow([{c:SPBY[bi],neu:true}],300,"✦ GHÉP ĐỦ 4 MẢNH: "+SPBY[bi].n+" · +300 💎")}
+function spFuseS(g){const s=spS(),si=SPB+73+g;if(s.cnt[si]>0||!(s.cnt[SPB+69+g]>0&&s.cnt[SPB+49+g]>0))return;s.cnt[si]=1;ST.dia+=1000;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[si],neu:true}],1000,"✦ SIÊU THẺ: "+SPBY[si].n+" · +1000 💎")}
+function spShow(got,gem,msg){const bx=$("spr");bx.innerHTML=`<div class="xrb"><h3>Kết quả mở gói</h3><div class="xrg" style="grid-template-columns:repeat(${Math.min(got.length,5)},1fr);max-width:${got.length<5?got.length*130+10:430}px;margin:0 auto">${got.map((g,k)=>`<div class="xrc r${g.c.r}" data-i="${g.c.i}" style="animation-delay:${k*.12}s"><img src="${spArt(g.c)}" alt=""><span class="chip r${g.c.r}">${spLb(g.c)}</span>${g.neu?`<em class="nw">MỚI</em>`:""}<b>${g.c.n}</b></div>`).join("")}</div>${gem?`<p>${msg?"":"Thẻ trùng đổi ra "}<b>+${gem} 💎</b></p>`:""}${msg?`<p class="xmm-set">${msg}</p>`:""}<button class="cta" data-a="xx" type="button">Xong</button></div>`;bx.classList.add("on");try{sfx("god")}catch(_){}}
 function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).length,fin=SPFIN.filter(c=>s.cnt[c.i]>0).length;
-  const sec=(g,nm,col,list,extra)=>`<div class="spg" style="--c:${col}"><div class="sph"><b style="color:${col}">${nm}</b><span>${list.filter(c=>s.cnt[c.i]>0).length}/${list.length}</span>${extra||""}</div><div class="spt">${list.map(c=>s.cnt[c.i]>0?`<button class="spc r${c.r}" data-i="${c.i}" type="button"><img src="${spArt(c)}" alt=""><span class="chip r${c.r}">${c.ct?"CT":RN[c.r]}</span>${s.cnt[c.i]>1?`<em>×${s.cnt[c.i]}</em>`:""}</button>`:`<div class="spc off"><span>?</span></div>`).join("")}</div></div>`;
+  const sec=(g,nm,col,list,extra)=>`<div class="spg" style="--c:${col}"><div class="sph"><b style="color:${col}">${nm}</b><span>${list.filter(c=>s.cnt[c.i]>0).length}/${list.length}</span>${extra||""}</div><div class="spt">${list.map(c=>s.cnt[c.i]>0?`<button class="spc r${c.r}" data-i="${c.i}" type="button"><img src="${spArt(c)}" alt=""><span class="chip r${c.r}">${c.sx?"SIÊU":c.bs?"THÚ":c.ct?"CT":RN[c.r]}</span>${s.cnt[c.i]>1?`<em>×${s.cnt[c.i]}</em>`:""}</button>`:`<div class="spc off"><span>?</span></div>`).join("")}</div></div>`;
   let h=`<div class="xh"><h3>${SCV.name}</h3><button class="xcl" data-a="close" aria-label="Đóng" type="button">✕</button></div>
  <div class="scim"><img src="art/sc-pack.webp" alt=""><img src="art/sc-back.jpg" alt=""></div>
  <div class="spk"><b>${tk}</b> lượt mở · <small>${tk?"sẵn sàng":"còn "+spPackLeft()+" gói thường nữa để có 1 lượt"}</small><div class="xbar"><i style="width:${(100-spPackLeft())%100}%"></i></div></div>
  <div class="xact"><button class="cta" data-a="o1" type="button" ${tk?"":"disabled"}>Mở 1 lượt</button>${tk>1?`<button class="cta sec" data-a="oall" type="button">Mở ${Math.min(tk,10)} lượt</button>`:""}</div>
- <div class="xs"><span>Thẻ <b>${own}/${SPCARDS.length}</b></span><span>Chí Tôn <b>${fin}/4</b></span></div>`;
+ <div class="xs"><span>Thẻ <b>${own}/${SPCARDS.length}</b></span><span>Chí Tôn <b>${fin}/4</b></span><span>Siêu thẻ <b>${SPSUP.filter(c=>s.cnt[c.i]>0).length}/4</b></span></div>`;
   SPG.forEach((g,gi)=>{const fc=SPFIN[gi],can=spGrpOwn(gi)>=10&&!s.cnt[fc.i];h+=sec(gi,g.n,g.col,SPCARDS.filter(c=>c.g===gi).concat([fc]),can?`<button class="spf" data-f="${gi}" type="button">✦ HỢP NHẤT</button>`:"")});
   h+=sec(4,SPS.n+" (bộ riêng)",SPS.col,SPCARDS.filter(c=>c.g===4),"");
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Chạm thẻ để xem.</div>`;
+  SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
+   if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
+   h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem.</div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
-$("scm").onclick=e=>{const b=e.target.closest("[data-a],[data-i],[data-f]");if(e.target===$("scm")){$("scm").classList.remove("on");return}if(!b)return;const a=b.dataset.a;
- if(a==="close")$("scm").classList.remove("on");else if(a==="xx")$("spr").classList.remove("on");else if(a==="o1")spOpenN(1);else if(a==="oall")spOpenN(10);else if(b.dataset.f!=null)spFuse(+b.dataset.f);else if(b.dataset.i!=null){$("spr").classList.remove("on");$("scm").classList.remove("on");openViewer(11,+b.dataset.i)}};
+$("scm").onclick=e=>{const b=e.target.closest("[data-a],[data-i],[data-f],[data-b],[data-s]");if(e.target===$("scm")){$("scm").classList.remove("on");return}if(!b)return;const a=b.dataset.a;
+ if(a==="close")$("scm").classList.remove("on");else if(a==="xx")$("spr").classList.remove("on");else if(a==="o1")spOpenN(1);else if(a==="oall")spOpenN(10);else if(b.dataset.f!=null)spFuse(+b.dataset.f);else if(b.dataset.b!=null)spFuseB(+b.dataset.b);else if(b.dataset.s!=null)spFuseS(+b.dataset.s);else if(b.dataset.i!=null){$("spr").classList.remove("on");$("scm").classList.remove("on");openViewer(11,+b.dataset.i)}};
 document.addEventListener("click",e=>{if(e.target.closest("#scb2"))spOpen()});
 function xmBanner(){if(!xmOn()&&!xmOwned())return"";const x=xmS(),fr=xmOn()&&x.last!==xmDay();
   return `<button class="evb xmb" id="xmb" type="button">🎄 <span><b>${XMV.name}</b><br><span class="evd">${xmOn()?"còn "+xmLeft()+" ngày":"đã kết thúc"}</span>${fr?" <em>🎁</em>":""}</span><div class="evp"><i style="width:${xmOwned()/11*100}%"></i></div><b>${xmOwned()}/11</b></button>`}
@@ -2800,7 +2814,7 @@ $("vmode").onclick=()=>{vMode=vMode==="px"?"card":"px";sfx("swish");applyVMode()
 function openViewer(t,i){
   vMode="px";
   const k=t+":"+i,go=()=>{
-    const c=cardOf(t,i);$("vimg").src=cardURL(t,i);$("vname").textContent=c.n+" · "+RN[c.r];
+    const c=cardOf(t,i);$("vimg").src=cardURL(t,i);$("vname").textContent=c.n+" · "+(+t===11?spLb(c):RN[c.r]);
     const s=ST.ser[k]||[];
     $("vser").textContent=s.length?"Số seri: "+s.slice(-3).map(x=>pad(x[0])+" ("+fmtDate(x[1])+")").join(" · "):"";
     const vc=$("vcard");vc.className="rf"+c.r;vc.querySelector(".vb").style.backgroundImage="url("+((+t===11?"art/sc-back.jpg":+t===10?"art/xback.jpg":((backImg[t]&&backImg[t].src)||("art/back-"+t+".jpg"))))+")";
