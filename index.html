@@ -3407,7 +3407,6 @@ function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#h
   else{const d=hlDup(),tot=d.reduce((a,x)=>a+x[2]*HL_REC[x[3]],0),n=d.reduce((a,x)=>a+x[2],0);
     B.innerHTML=`<p class="note">Đổi thẻ trùng (luôn giữ lại 1 bản; thẻ ${UI(18)} khoá ở màn xem thẻ thì không bị tái chế) lấy ${UI(20)}: S ${HL_REC[0]} · SS ${HL_REC[1]} · SSR ${HL_REC[2]} · UR ${HL_REC[3]}.</p><div class="hlr"><b>${n} thẻ dư</b><em>+${tot} ${UI(20)}</em></div><button class="cta" id="hlRec" ${n?"":"disabled"}>${UI(23)} Tái chế tất cả thẻ dư</button>`;
     $("hlRec").onclick=()=>{xmS();hlDup().forEach(([t,i,c])=>{if(t===10)ST.cnt[10][i]-=c;else if(i===10)ST.ex[t]-=c;else ST.cnt[t][i]-=c});ST.dia+=tot;save();renderHud();try{renderAll()}catch(e){}toast("♻️ +"+tot+" 💎");hlRender("rc")}}}
-try{if(DEMO&&!ST.mailUser){ST.mailUser="demo";ST.nick="Demo";save()}}catch(e){}
 try{$("d-skb").innerHTML=UI(15)+" Kỹ năng";$("d-dif").innerHTML=UI(6)+" Thường";new MutationObserver(()=>{const r=$("d-rules");if(r.classList.contains("on")&&/[⚡⚙️🔥🌫️📖💎⭐🔒✉️😌⚔️]/.test(r.innerHTML))r.innerHTML=uiTxt(r.innerHTML)}).observe($("d-rules"),{attributes:true,attributeFilter:["class"]})}catch(e){}
 let dBossOn=0;
 function hlOpen(){hlRender(ST.nv>=3?"pw":"nw");$("hall").classList.add("on")}function hlClose(){$("hall").classList.remove("on")}
@@ -3920,18 +3919,36 @@ const wr=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
 const hex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
 async function hash(pw,salt){const d=new TextEncoder().encode(salt+":"+pw);if(window.crypto&&crypto.subtle){try{return hex(await crypto.subtle.digest("SHA-256",d))}catch(e){}}let h=5381;for(const c of salt+":"+pw)h=((h<<5)+h+c.charCodeAt(0))|0;return"f"+h}
 const ADMIN="admin";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",SC={mails:[],claims:new Set()};
+const em=u=>u.toLowerCase()+"@thapgioi.game";
+async function sbf(path,o,tk){o=o||{};const h=Object.assign({apikey:SBK,"Content-Type":"application/json"},o.headers||{});h.Authorization="Bearer "+(tk||SBK);const r=await fetch(SBU+path,Object.assign({},o,{headers:h}));let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,s:r.status,j}}
+async function tok(){const x=ST.sb;if(!x)return null;if(Date.now()<x.exp)return x.at;const r=await sbf("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:x.rt})});if(!r.ok){ST.sb=null;save();return null}x.at=r.j.access_token;x.rt=r.j.refresh_token;x.exp=Date.now()+(r.j.expires_in-30)*1e3;save();return x.at}
+async function rq(path,o){try{return await sbf(path,o,await tok())}catch(e){return{ok:false,s:0,j:null}}}
+async function SBreg(u,pw,nick){let x;try{x=await sbf("/auth/v1/signup",{method:"POST",body:JSON.stringify({email:em(u),password:pw,data:{username:u.toLowerCase(),nick:nick||u}})})}catch(e){return null}
+ if(!x.ok){const m=JSON.stringify(x.j||"");if(/already|registered/i.test(m))return{err:"Tên đăng nhập đã tồn tại."};if(/Database error|reserved|rieng/i.test(m))return{err:"Tên đăng nhập không hợp lệ hoặc được dành riêng."};if(x.s===429)return{err:"Thử lại sau ít phút."};return{err:"Không đăng ký được ("+x.s+")."}}
+ return{ok:1,user:u}}
+async function SBlogin(u,pw){let x;try{x=await sbf("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:em(u),password:pw})})}catch(e){return null}
+ if(!x.ok)return{err:x.s===400?"Sai tên đăng nhập hoặc mật khẩu.":"Không đăng nhập được ("+x.s+")."};
+ const j=x.j;ST.sb={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in-30)*1e3,id:j.user.id};
+ const p=await sbf("/rest/v1/profiles?id=eq."+j.user.id+"&select=username,nick,is_admin",{},ST.sb.at),pr=p.ok&&p.j&&p.j[0];
+ if(!pr){ST.sb=null;return{err:"Không tải được hồ sơ người chơi."}}
+ ST.sb.admin=!!pr.is_admin;sbf("/rest/v1/profiles?id=eq."+j.user.id,{method:"PATCH",body:JSON.stringify({last_seen:new Date().toISOString()})},ST.sb.at).catch(()=>{});
+ await BE.refresh();return{ok:1,user:pr.username,nick:pr.nick}}
 const BE={
- async register(u,pw,nick){await BE.ready;const o=rd(),k=u.toLowerCase();if(o.users[k])return{err:"Tên đăng nhập đã tồn tại."};const salt=Math.random().toString(36).slice(2);o.users[k]={name:u,nick:(nick||u).slice(0,16),salt,hash:await hash(pw,salt),claimed:{},ts:Date.now()};wr(o);BE.mirror(k);return{ok:1,user:u}},
- async login(u,pw){await BE.ready;const o=rd(),r=o.users[u.toLowerCase()];if(!r||r.hash!==await hash(pw,r.salt))return{err:"Sai tên đăng nhập hoặc mật khẩu."};r.last=Date.now();wr(o);BE.mirror(u.toLowerCase());return{ok:1,user:r.name,nick:r.nick||r.name}},
+ async lreg(u,pw,nick){await BE.ready;const o=rd(),k=u.toLowerCase();if(o.users[k])return{err:"Tên đăng nhập đã tồn tại."};const salt=Math.random().toString(36).slice(2);o.users[k]={name:u,nick:(nick||u).slice(0,16),salt,hash:await hash(pw,salt),claimed:{},ts:Date.now()};wr(o);BE.mirror(k);return{ok:1,user:u}},
+ async llogin(u,pw){await BE.ready;const o=rd(),r=o.users[u.toLowerCase()];if(!r||r.hash!==await hash(pw,r.salt))return{err:"Sai tên đăng nhập hoặc mật khẩu."};r.last=Date.now();wr(o);BE.mirror(u.toLowerCase());return{ok:1,user:r.name,nick:r.nick||r.name}},
  setNick(u,n){const o=rd(),r=o.users[(u||"").toLowerCase()];if(!r||!n)return;r.nick=String(n).slice(0,16);wr(o);BE.mirror(u.toLowerCase())},
- players(){return Object.values(rd().users).map(r=>({name:r.name,nick:r.nick||r.name,ts:r.ts,last:r.last||r.ts})).sort((a,b)=>b.last-a.last)},
+ async players(){if(ST.sb){const x=await rq("/rest/v1/profiles?select=username,nick,created_at,last_seen&order=last_seen.desc&limit=200");if(x.ok&&Array.isArray(x.j))return x.j.map(r=>({name:r.username,nick:r.nick,ts:Date.parse(r.created_at),last:Date.parse(r.last_seen)}))}return Object.values(rd().users).map(r=>({name:r.name,nick:r.nick||r.name,ts:r.ts,last:r.last||r.ts})).sort((a,b)=>b.last-a.last)},
  async mirror(k){try{if(!window.claude||!claude.use)return;const db=await claude.use("db");if(!db)return;const r=rd().users[k];if(r)await db.doc("players/"+k).set({name:r.name,nick:r.nick||r.name,ts:r.ts,last:r.last||r.ts})}catch(e){}},
  async remote(){try{if(!window.claude||!claude.use)return[];const db=await claude.use("db");if(!db)return[];const q=await db.collection("players").get();return q.docs.map(d=>d.data())}catch(e){return[]}},
- isAdmin:u=>!!u&&u.toLowerCase()===ADMIN,
- inbox(u){const o=rd(),r=o.users[(u||"").toLowerCase()];if(!r)return[];return o.mails.filter(m=>m.to==="*"||m.to.toLowerCase()===u.toLowerCase()).map(m=>Object.assign({},m,{done:!!r.claimed[m.id]})).sort((a,b)=>b.ts-a.ts)},
- claim(u,id){const o=rd(),r=o.users[u.toLowerCase()],m=o.mails.find(x=>x.id===id);if(!r||!m||r.claimed[id])return null;if(m.to!=="*"&&m.to.toLowerCase()!==u.toLowerCase())return null;r.claimed[id]=1;wr(o);return{gem:m.gem|0,packs:m.packs|0}},
- send(from,to,t,b,gem,packs){if(!BE.isAdmin(from))return{err:"Không có quyền."};const o=rd();to=to.trim();if(to!=="*"&&!o.users[to.toLowerCase()])return{err:"Không tìm thấy người chơi «"+to+"»."};o.mails.push({id:"m_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),to,ic:"🎁",t,b,gem,packs,ts:Date.now(),from});wr(o);return{ok:1}},
- sent(){return rd().mails.filter(m=>m.from).sort((a,b)=>b.ts-a.ts).slice(0,5)}
+ async register(u,pw,nick){await BE.ready;const r=await SBreg(u,pw,nick);return r||BE.lreg(u,pw,nick)},
+ async login(u,pw){await BE.ready;const r=await SBlogin(u,pw);if(r)return r;ST.sb=null;return BE.llogin(u,pw)},
+ isAdmin:u=>ST.sb?!!ST.sb.admin:(!!u&&u.toLowerCase()===ADMIN),
+ async refresh(){if(!ST.sb)return;const a=await rq("/rest/v1/mails?select=*&order=created_at.desc&limit=60"),c=await rq("/rest/v1/mail_claims?select=mail_id");if(a.ok&&Array.isArray(a.j))SC.mails=a.j.map(m=>({id:m.id,ic:"🎁",t:m.title,b:m.body,gem:m.gems,packs:m.packs,ts:Date.parse(m.created_at),to:m.to_user,from:m.from_user}));if(c.ok&&Array.isArray(c.j))SC.claims=new Set(c.j.map(x=>x.mail_id))},
+ inbox(u){if(ST.sb){const me=(u||"").toLowerCase();return SC.mails.filter(m=>m.to==="*"||m.to===me).map(m=>Object.assign({},m,{done:SC.claims.has(m.id)})).sort((a,b)=>b.ts-a.ts)}const o=rd(),r=o.users[(u||"").toLowerCase()];if(!r)return[];return o.mails.filter(m=>m.to==="*"||m.to.toLowerCase()===u.toLowerCase()).map(m=>Object.assign({},m,{done:!!r.claimed[m.id]})).sort((a,b)=>b.ts-a.ts)},
+ async claim(u,id){if(ST.sb){const x=await rq("/rest/v1/rpc/claim_mail",{method:"POST",body:JSON.stringify({p_mail:id})});if(!x.ok||!x.j)return null;SC.claims.add(id);return{gem:x.j.gem|0,packs:x.j.packs|0}}const o=rd(),r=o.users[u.toLowerCase()],m=o.mails.find(x=>x.id===id);if(!r||!m||r.claimed[id])return null;if(m.to!=="*"&&m.to.toLowerCase()!==u.toLowerCase())return null;r.claimed[id]=1;wr(o);return{gem:m.gem|0,packs:m.packs|0}},
+ async send(from,to,t,b,gem,packs){if(ST.sb){if(!ST.sb.admin)return{err:"Không có quyền."};to=to.trim().toLowerCase();if(to!=="*"){const q=await rq("/rest/v1/profiles?username=eq."+encodeURIComponent(to)+"&select=id");if(!q.ok||!q.j||!q.j.length)return{err:"Không tìm thấy người chơi «"+to+"»."}}const x=await rq("/rest/v1/mails",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({to_user:to,title:t,body:b,gems:gem,packs,from_user:ST.mailUser})});if(!x.ok)return{err:"Gửi thất bại ("+x.s+")."};await BE.refresh();return{ok:1}}if(!BE.isAdmin(from))return{err:"Không có quyền."};const o=rd();to=to.trim();if(to!=="*"&&!o.users[to.toLowerCase()])return{err:"Không tìm thấy người chơi «"+to+"»."};o.mails.push({id:"m_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),to,ic:"🎁",t,b,gem,packs,ts:Date.now(),from});wr(o);return{ok:1}},
+ sent(){if(ST.sb)return SC.mails.filter(m=>m.from).slice(0,5);return rd().mails.filter(m=>m.from).sort((a,b)=>b.ts-a.ts).slice(0,5)}
 };
 BE.ready=(async()=>{try{const o=rd();if(!o.users.demo){const salt="demoseed";o.users.demo={name:"demo",nick:"Demo",salt,hash:await hash("demo123",salt),claimed:{},ts:Date.now()};wr(o)}}catch(e){}})();
 const CODES={THAPGIOI:300,GIANGSINH:500,TRIEUHON26:1000,KYNANG:500,SANHTHAPGIOI:600};
@@ -3945,7 +3962,7 @@ const rw=m=>[m.gem?"+"+m.gem+" 💎":"",m.packs?"+"+m.packs+" 🎁 gói":""].fil
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ago=ts=>{const d=Math.max(0,Date.now()-ts)/6e4;return d<1?"vừa xong":d<60?Math.floor(d)+" phút trước":d<1440?Math.floor(d/60)+" giờ trước":Math.floor(d/1440)+" ngày trước"};
 function render(){const o=$x("mbx"),on=!!ST.mailUser;o.classList.toggle("in",on);
- $x("mbNote").textContent="Bản thử: tài khoản và thư đang lưu trên thiết bị này; khi nối máy chủ thì dùng chung mọi thiết bị.";
+ $x("mbNote").textContent="Tài khoản và thư lưu trên máy chủ, dùng chung mọi thiết bị. Mất mạng thì tạm dùng bản trên thiết bị.";
  if(!on){mbDotUp();return}
  $x("mbWho").textContent="Tài khoản: "+ST.mailUser+(ST.nick&&ST.nick!==ST.mailUser?" · nick "+ST.nick:"")+(BE.isAdmin(ST.mailUser)?" · Quản trị":"");
  $x("mbAdmTab").style.display=BE.isAdmin(ST.mailUser)?"":"none";
@@ -3953,9 +3970,9 @@ function render(){const o=$x("mbx"),on=!!ST.mailUser;o.classList.toggle("in",on)
  $x("mbList").innerHTML=L.length?L.map(m=>`<div class="mbm${m.done?" done":""}"><span class="ic">${m.ic||"🎁"}</span><span class="tx"><b>${esc(m.t)}</b><small>${esc(m.b||"")}</small><em>${rw(m)}</em><small>${ago(m.ts)}</small></span><button type="button" data-m="${m.id}" ${m.done?"disabled":""}>${m.done?"Đã nhận":"Nhận"}</button></div>`).join(""):'<p style="text-align:center">Hòm thư trống.</p>';
  $x("mbAll").disabled=!n;$x("mbAll").style.display=L.length?"":"none";
  if(BE.isAdmin(ST.mailUser))$x("aLog").innerHTML=BE.sent().map(m=>`<div>${m.to==="*"?"Tất cả":esc(m.to)} · ${esc(m.t)} · ${rw(m)} · ${ago(m.ts)}</div>`).join("");
- if(BE.isAdmin(ST.mailUser)){const mp=new Map();BE.players().forEach(x=>mp.set(x.name.toLowerCase(),x));const dr=()=>{const L=[...mp.values()].sort((a,b)=>b.last-a.last);$x("aPn").textContent="("+L.length+")";$x("aPl").innerHTML=L.map(x=>`<div class="apl"><b>${esc(x.nick)}</b><small>@${esc(x.name)} · ${ago(x.last)}</small></div>`).join("")};dr();BE.remote().then(R=>{R.forEach(x=>{if(x&&x.name&&!mp.has(x.name.toLowerCase()))mp.set(x.name.toLowerCase(),x)});dr()})}
+ if(BE.isAdmin(ST.mailUser)){const mp=new Map();const dr=()=>{const L=[...mp.values()].sort((a,b)=>b.last-a.last);$x("aPn").textContent="("+L.length+")";$x("aPl").innerHTML=L.map(x=>`<div class="apl"><b>${esc(x.nick)}</b><small>@${esc(x.name)} · ${ago(x.last)}</small></div>`).join("")};dr();BE.players().then(L=>{L.forEach(x=>mp.set(x.name.toLowerCase(),x));dr()})}
  mbDotUp()}
-function open(){$x("mbx").classList.add("on");$x("mbx").setAttribute("aria-hidden","false");render()}
+function open(){$x("mbx").classList.add("on");$x("mbx").setAttribute("aria-hidden","false");render();BE.refresh().then(render)}
 function close(){$x("mbx").classList.remove("on");$x("mbx").setAttribute("aria-hidden","true")}
 $x("mbBtn").onclick=open;$x("mbClose").onclick=close;$x("mbx").addEventListener("click",e=>{if(e.target===$x("mbx"))close()});
 $x("mbMain").className="p-in";
@@ -3970,10 +3987,10 @@ async function auth(){const u=$x("mbUser").value.trim(),pw=$x("mbPass").value,e=
  if(authMode==="up"){const l=await BE.login(u,pw);ST.mailUser=l.user;ST.nick=l.nick}else{ST.mailUser=r.user;ST.nick=r.nick}
  save();$x("mbPass").value="";$x("mbPass2").value="";$x("mbNick").value="";render();toast("✉️ Xin chào "+ST.mailUser)}
 $x("mbDemoFill").onclick=()=>{$x("mbUser").value="demo";$x("mbPass").value="demo123"};$x("mbIn").onclick=auth;[$x("mbUser"),$x("mbPass"),$x("mbPass2")].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")auth()}));
-$x("mbOut").onclick=()=>{ST.mailUser="";save();$x("mbMain").className="p-in";document.querySelectorAll("#mbTabs button").forEach(b=>b.classList.toggle("on",b.dataset.p==="in"));render()};
-function claim(id){const r=BE.claim(ST.mailUser,id);if(r)give(r.gem,r.packs);return r}
-$x("mbList").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const r=claim(b.dataset.m);if(r)toast("🎁 "+rw(r));render()});
-$x("mbAll").onclick=()=>{let g=0,p=0;inbox().filter(m=>!m.done).forEach(m=>{const r=claim(m.id);if(r){g+=r.gem;p+=r.packs}});if(g||p)toast("🎁 "+rw({gem:g,packs:p}));render()};
+$x("mbOut").onclick=()=>{ST.mailUser="";ST.sb=null;SC.mails=[];SC.claims=new Set();save();$x("mbMain").className="p-in";document.querySelectorAll("#mbTabs button").forEach(b=>b.classList.toggle("on",b.dataset.p==="in"));render()};
+async function claim(id){const r=await BE.claim(ST.mailUser,id);if(r)give(r.gem,r.packs);return r}
+$x("mbList").addEventListener("click",async e=>{const b=e.target.closest("button[data-m]");if(!b)return;b.disabled=true;const r=await claim(b.dataset.m);if(r)toast("🎁 "+rw(r));render()});
+$x("mbAll").onclick=async()=>{let g=0,p=0;for(const m of inbox().filter(m=>!m.done)){const r=await claim(m.id);if(r){g+=r.gem;p+=r.packs}}if(g||p)toast("🎁 "+rw({gem:g,packs:p}));render()};
 document.querySelectorAll("#mbTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#mbTabs button").forEach(x=>x.classList.toggle("on",x===b));$x("mbMain").className="p-"+b.dataset.p});
 function redeem(){const c=$x("mbCI").value.trim().toUpperCase().replace(/\s+/g,""),m=$x("mbCM");m.className="mbmsg";
  if(!c){m.textContent="Hãy nhập mã quà.";return}
@@ -3981,10 +3998,10 @@ function redeem(){const c=$x("mbCI").value.trim().toUpperCase().replace(/\s+/g,"
  if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}
  mb().codes[c]=1;give(CODES[c]);m.className="mbmsg ok";m.textContent="🎉 Đổi mã thành công: +"+CODES[c]+" 💎";$x("mbCI").value="";toast("🎟️ +"+CODES[c]+" 💎")}
 $x("mbCB").onclick=redeem;$x("mbCI").addEventListener("keydown",e=>{if(e.key==="Enter")redeem()});
-$x("aSend").onclick=()=>{const m=$x("aM");m.className="mbmsg";const to=$x("aTo").value.trim(),t=$x("aT").value.trim(),b=$x("aB").value.trim(),g=Math.max(0,Math.min(1e6,+$x("aG").value|0)),p=Math.max(0,Math.min(100,+$x("aP").value|0));
+$x("aSend").onclick=async()=>{const m=$x("aM");m.className="mbmsg";const to=$x("aTo").value.trim(),t=$x("aT").value.trim(),b=$x("aB").value.trim(),g=Math.max(0,Math.min(1e6,+$x("aG").value|0)),p=Math.max(0,Math.min(100,+$x("aP").value|0));
  if(!to){m.textContent="Nhập tên người nhận hoặc * để gửi tất cả.";return}if(!t){m.textContent="Nhập tiêu đề.";return}if(!g&&!p){m.textContent="Hãy cho ít nhất 1 phần thưởng.";return}
- const r=BE.send(ST.mailUser,to,t,b,g,p);if(r.err){m.textContent=r.err;return}m.className="mbmsg ok";m.textContent="✅ Đã gửi thư tới "+(to==="*"?"tất cả người chơi":to);$x("aT").value="";$x("aB").value="";render()};
-setAuth("in");mbDotUp();
+ const r=await BE.send(ST.mailUser,to,t,b,g,p);if(r.err){m.textContent=r.err;return}m.className="mbmsg ok";m.textContent="✅ Đã gửi thư tới "+(to==="*"?"tất cả người chơi":to);$x("aT").value="";$x("aB").value="";render()};
+setAuth("in");mbDotUp();if(ST.sb&&ST.mailUser)BE.refresh().then(()=>{render()});if(DEMO&&!ST.mailUser)BE.login("demo","demo123").then(r=>{if(r&&r.ok){ST.mailUser=r.user;ST.nick=r.nick;save();render()}});
 })();
 </script>
 </body></html>
