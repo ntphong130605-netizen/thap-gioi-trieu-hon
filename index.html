@@ -3331,10 +3331,10 @@ function dResult(){
   if(D.boss){const b=D.boss,fr=1-Math.max(0,b.u.hp)/b.max,tier=b.u.hp<=0?3:fr>=.5?2:fr>=.2?1:0,h=hlS();let g=0;for(let k=h.bt;k<tier;k++)g+=HL_BR[k];if(tier>h.bt)h.bt=tier;if(tier>=3)ST.bossK=(ST.bossK|0)+1;try{badgeChk()}catch(e){}ST.dia+=g;ST.fought++;if(win){ST.wins++;h.ww++}save();renderHud();sfx(win?"r2":"done");dMusStop();
     $("d-res").innerHTML=`<div class="rb ${tier>=3?"w":"l"}"><div class="bsp" style="width:90px;height:90px;background-position:${(dayNo()%6)*20}% 0"></div><h2>${b.nm}</h2><p>Đã gây ${Math.round(fr*100)}% HP boss · mốc ${tier}/3</p><p class="rw">${g?`Nhận +${g} 💎`:"Chưa đạt mốc mới"}</p><div class="bs">${h.bn<2?'<button data-a="again" class="hi">Thử lại</button>':""}<button data-a="exit">Thoát</button></div></div>`;$("d-res").classList.add("on");return}
   ST.fought++;{const q2=qState();q2.p.duel++;wqState().p.duel++}if(win){ST.wins++;hlS().ww++;if(D.noUR)hlS().nu=(hlS().nu|0)+1;q.p.win=1;wqState().p.win++}
-  if((q.f||0)<5){q.f=(q.f||0)+1;rw=Math.round((win?40:8)*DU_DIF[difv()].rw);ST.dia+=rw}
+  if((q.f||0)<5){q.f=(q.f||0)+1;ST.ws=win?(ST.ws|0)+1:0;rw=Math.round((win?40:8)*DU_DIF[difv()].rw*(win?1+Math.min(.5,.1*((ST.ws|0)-1)):1));ST.dia+=rw}else ST.ws=win?(ST.ws|0)+1:0;
   save();renderHud();renderQuest&&renderQuest();
   sfx(win?"r2":"done");dMusStop();
-  $("d-res").innerHTML=`<div class="rb ${win?"w":"l"}"><h2>${win?"Chiến thắng!":"Thất bại"}</h2><p>${D.over.why}</p><p>Thẻ thưởng: bạn ${D.s.p.prz}/${DU_PR} · đối thủ ${D.s.o.prz}/${DU_PR}</p><p class="rw">${rw?`Nhận +${rw} 💎`:"Hôm nay đã hết lượt nhận thưởng"}</p><div class="bs"><button data-a="again" class="hi">Đấu lại</button><button data-a="exit">Thoát</button></div></div>`;
+  $("d-res").innerHTML=`<div class="rb ${win?"w":"l"}"><h2>${win?"Chiến thắng!":"Thất bại"}</h2><p>${D.over.why}</p><p>Thẻ thưởng: bạn ${D.s.p.prz}/${DU_PR} · đối thủ ${D.s.o.prz}/${DU_PR}</p><p class="rw">${rw?`Nhận +${rw} 💎`:"Hôm nay đã hết lượt nhận thưởng"}</p>${(ST.ws|0)>1?`<p>🔥 Chuỗi thắng ${ST.ws} (+${Math.min(50,10*(ST.ws-1))}% thưởng)</p>`:""}<div class="bs"><button data-a="again" class="hi">Đấu lại</button><button data-a="exit">Thoát</button></div></div>`;
   $("d-res").classList.add("on");
 }
 
