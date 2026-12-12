@@ -1398,7 +1398,7 @@ THEMES[0].cards.forEach((c,i)=>{c.sk=SK0[i]});
 const SK1=[["Dưa Đỏ Hải Đảo","Gieo hạt dưa trên đảo, hồi sức cho cả đội mỗi lượt."],["Chiếc Lọng Thần","Dựng lọng che chắn, giảm sát thương cho đồng đội."],["Trăm Trứng Một Bọc","Triệu hồi chim trắng hỗ trợ, tăng tốc độ cả đội."],["Rìu Đốn Củi Phá Xà","Bổ một nhát mạnh, gây thêm sát thương lên kẻ địch mạnh nhất."],["Lệ Cá Bống","Gọi cá thần, hồi sinh lực và thanh tẩy hiệu ứng xấu."],["Núi Tản Dựng Thành","Dựng núi chặn đường, địch phải bỏ một lượt tấn công."],["Dâng Nước Bảy Ngày","Triệu sóng lớn quét qua toàn bộ kẻ địch."],["Roi Sắt Bẻ Tre","Phi ngựa sắt, tấn công liên tiếp lên nhiều kẻ địch."],["Rồng Biển Hộ Thế","Rồng cuốn quanh, giảm sát thương và phản đòn cho cả đội."],["Hào Quang Mẫu Nghi","Ban phúc lành, cả đội hồi sinh lực và tăng sức mạnh."]];
 THEMES[1].cards.forEach((c,i)=>{c.sk=SK1[i]});
 
-const PXOK={};const pxUrl=(t,i)=>+t===10?"art/xq-"+i+".png":"art/px-"+PFX[t]+"-"+i+".png";
+const PXOK={};const EVSET=new Set(["0:10", "0:8", "0:9", "1:10", "1:8", "1:9", "10:7", "10:8", "2:10", "2:8", "2:9", "3:10", "3:8", "3:9", "4:10", "4:8", "4:9", "5:10", "5:8", "5:9", "6:10", "6:8", "6:9", "7:10", "7:8", "7:9", "8:10", "8:8", "8:9", "9:10", "9:8", "9:9"]);const pxUrl=(t,i)=>EVSET.has(t+":"+i)&&plusOf(t,i)>=PL_MAX?"art/evp-"+t+"-"+i+".png":+t===10?"art/xq-"+i+".png":"art/px-"+PFX[t]+"-"+i+".png";
 function probePx(t,i,cb){const k=t+":"+i;if(PXOK[k]!==undefined)return;PXOK[k]=false;const im=new Image();im.onload=()=>{PXOK[k]=true;cb&&cb()};im.src=pxUrl(t,i)}
 function capOff(){$("cap").classList.remove("on");const r=$("rspr");if(r)r.classList.remove("on")}
 function rsprShow(c){const r=$("rspr");if(!r||c.t==null||c.t<0)return;const k=c.t+":"+c.i;const go=()=>{r.style.setProperty("--fc",["#8fd3ff","#b79bff","#ffd166","#ff9ee8"][c.r]||"#ffd166");r.style.backgroundImage="url("+pxUrl(c.t,c.i)+")";r.classList.remove("on");void r.offsetWidth;r.classList.add("on")};if(PXOK[k])go();else{PXOK[k]=false;const im=new Image();im.onload=()=>{PXOK[k]=true;if($("cap").classList.contains("on"))go()};im.src=pxUrl(c.t,c.i)}}
@@ -2773,7 +2773,7 @@ function plSmash(t,i){const c=cardOf(t,i),L=plusOf(t,i);if(L>=PL_MAX)return null
   ST.dia-=cost;
   if(!ST.plb)ST.plb={};const kb=t+":"+i,rt=Math.min(100,PL_RATE[L]+(ST.plb[kb]|0));const ok=Math.random()*100<rt;if(ok){if(!ST.plus)ST.plus={};ST.plus[kb]=L+1;ST.plb[kb]=0}else ST.plb[kb]=(ST.plb[kb]|0)+1;ST.smashes=(ST.smashes|0)+1;save();return{ok,cost,lv:ok?L+1:L}}
 const evoCache={};let evoFr=null;
-function evoCard(t,i,cb){const k=t+":"+i;if(evoCache[k])return cb(evoCache[k]);
+function evoCard(t,i,cb){const k=t+":"+i;if(evoCache[k])return cb(evoCache[k]);if(EVSET.has(k))return cb("art/ev-"+t+"-"+i+".jpg");
   const ld=(s,f)=>{const m=new Image();m.onload=()=>f(m);m.onerror=()=>f(null);m.src=s};
   const go=fr=>ld(pxUrl(t,i),sp=>{const c=cardOf(t,i),E=EL[elOfC(c)]||EL[4],cv=document.createElement("canvas");cv.width=480;cv.height=672;const x=cv.getContext("2d");
     const hx=115,hy=147,hw=250,hh=410,cx=hx+hw/2,cy=hy+hh*.62;
@@ -2789,7 +2789,7 @@ function evoCard(t,i,cb){const k=t+":"+i;if(evoCache[k])return cb(evoCache[k]);
     x.textAlign="center";x.fillStyle="#fff1c4";x.font="700 14px 'Be Vietnam Pro',sans-serif";x.shadowColor="#000";x.shadowBlur=4;x.fillText(c.n,240,597,160);
     evoCache[k]=cv.toDataURL("image/png");cb(evoCache[k])});
   if(evoFr)go(evoFr);else ld("art/evo-frame.png",f=>{evoFr=f;go(f)})}
-function evoShow(t,i){evoCard(t,i,u=>{if(vKey&&vKey[0]===t&&vKey[1]===i)$("vimg").src=u})}
+function evoShow(t,i){evoCard(t,i,u=>{if(vKey&&vKey[0]===t&&vKey[1]===i){$("vimg").src=u;if(EVSET.has(t+":"+i))$("vpimg").src=pxUrl(t,i)}})}
 const teamPow=()=>teamCards().reduce((s,c)=>s+powOf(c),0);
 
 function renderEl(){const el=$("elcard");if(!el)return;const tc=teamCards(),mine=tc.map(c=>elOfC(c)).filter(x=>x>=0);
