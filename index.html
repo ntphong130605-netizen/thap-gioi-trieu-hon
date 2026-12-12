@@ -100,6 +100,11 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 .skbn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:40px;background:linear-gradient(90deg,rgba(10,8,30,.92),rgba(60,30,90,.92));border:2px solid #ffd166;box-shadow:0 0 30px #ffd16688;pointer-events:none;animation:skb 1.5s ease-out forwards}.skbn b{font:800 1.05rem "Noto Serif",serif;color:#ffe9a8;text-shadow:0 2px 6px #000;white-space:nowrap}.skbn.o{border-color:#ff7a8a;box-shadow:0 0 30px #ff7a8a88}
 @keyframes skb{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
 .sbook .bs button{min-width:120px;flex:none;height:auto}.sbook{max-height:86vh;display:flex;flex-direction:column}.sbl{overflow:auto;display:grid;gap:8px;margin:8px 0;text-align:left;padding-right:4px}.sbk{background:rgba(255,255,255,.05);border-radius:12px;padding:8px}.sbh small{opacity:.6}
+#hall{position:fixed;inset:0;z-index:8900;background:rgba(6,3,20,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}#hall.on{display:flex}
+.hlp{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#1a1240,#0c0824);border:1px solid #ffd16655;border-radius:18px;padding:16px;text-align:center}.hlp h2{margin:0 0 10px;font:800 1.2rem "Noto Serif",serif}
+.hltabs{display:flex;gap:6px;margin-bottom:10px}.hltabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid #ffffff25;background:#ffffff0d;color:#fff;font-size:.78rem}.hltabs button.on{background:#ffd16626;border-color:#ffd166}
+.hlr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#ffffff0a;margin:4px 0;text-align:left;font-size:.82rem}.hlr.mine{background:#ffd16622;outline:1px solid #ffd166}.hlr b{flex:1}.hlr em{font-style:normal;color:#ffd166}.hlr .n{width:22px;opacity:.7}
+.hlp .note{font-size:.74rem;opacity:.8;margin:6px 0}.hlp .cta{width:100%;margin-top:8px}
 .skic{display:inline-block;border-radius:50%;background:url(art/skill-atlas.webp);background-size:900% 800%;vertical-align:middle;margin-right:6px;flex:none}.dc .fl.stt{color:#ffb3f0;font-size:1rem}
 .dc .fl.dmg{color:#ff6b6b;font-size:1.5rem}.dc .fl.heal{color:#6bff9a}.dc .fl.shd,.dc .fl.sh{color:#7ad0ff}.dc .fl.en{color:#ffe27a}
 @keyframes dfl{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-34px)}}
@@ -1293,6 +1298,7 @@ h3.hd.sub{padding-bottom:18px}
     <div id="d-conf"><div class="rb"><h2>Bỏ trận?</h2><p>Bỏ cuộc sẽ tính là thua.</p><div class="bs"><button data-a="cno">Ở lại</button><button data-a="cyes">Bỏ cuộc</button></div></div></div>
   </div>
 
+<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><h2>🏯 Sảnh Thập Giới</h2><div class="hltabs"><button data-t="pw" class="on">⚔️ Chiến Lực</button><button data-t="bs">🐉 Boss</button><button data-t="rc">♻️ Tái chế</button></div><div id="hlBody"></div></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
  <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
   <div class="mbtabs" id="mbAuthTabs"><button data-a="in" class="on" type="button">Đăng nhập</button><button data-a="up" type="button">Đăng ký</button></div>
@@ -1317,6 +1323,7 @@ h3.hd.sub{padding-bottom:18px}
     <button class="av" id="avBtn" aria-label="Hồ sơ"><span class="lv" id="lvB">1</span></button>
     <div class="me"><b id="pname">Lữ khách</b><div class="xp"><i id="xpb" style="width:0"></i></div></div>
     <div class="sp"></div>
+    <button class="mute" id="hlBtn" aria-label="Sảnh Thập Giới" type="button">🏯</button>
     <button class="mute" id="mbBtn" aria-label="Hòm thư" type="button">✉️<b class="dot" id="mbDot"></b></button>
     <div class="dchip" aria-live="polite"><svg class="gm big" viewBox="0 0 24 24"><use href="#i-gem"/></svg><b id="dia">0</b><button id="plus" aria-label="Nạp kim cương">+</button></div>
   </header>
@@ -3297,16 +3304,44 @@ async function dBegin(){ // sau setup
 function dResult(){
   if(D.rewarded)return;D.rewarded=1;
   const win=D.over.w==="p",q=qState();let rw=0;
-  ST.fought++;{const q2=qState();q2.p.duel++;wqState().p.duel++}if(win){ST.wins++;q.p.win=1;wqState().p.win++}
+  if(D.boss){const b=D.boss,fr=1-Math.max(0,b.u.hp)/b.max,tier=b.u.hp<=0?3:fr>=.5?2:fr>=.2?1:0,h=hlS();let g=0;for(let k=h.bt;k<tier;k++)g+=HL_BR[k];if(tier>h.bt)h.bt=tier;ST.dia+=g;ST.fought++;if(win){ST.wins++;h.ww++}save();renderHud();sfx(win?"r2":"done");dMusStop();
+    $("d-res").innerHTML=`<div class="rb ${tier>=3?"w":"l"}"><h2>${b.nm}</h2><p>Đã gây ${Math.round(fr*100)}% HP boss · mốc ${tier}/3</p><p class="rw">${g?`Nhận +${g} 💎`:"Chưa đạt mốc mới"}</p><div class="bs">${h.bn<2?'<button data-a="again" class="hi">Thử lại</button>':""}<button data-a="exit">Thoát</button></div></div>`;$("d-res").classList.add("on");return}
+  ST.fought++;{const q2=qState();q2.p.duel++;wqState().p.duel++}if(win){ST.wins++;hlS().ww++;q.p.win=1;wqState().p.win++}
   if((q.f||0)<5){q.f=(q.f||0)+1;rw=win?40:8;ST.dia+=rw}
   save();renderHud();renderQuest&&renderQuest();
   sfx(win?"r2":"done");dMusStop();
   $("d-res").innerHTML=`<div class="rb ${win?"w":"l"}"><h2>${win?"Chiến thắng!":"Thất bại"}</h2><p>${D.over.why}</p><p>Thẻ thưởng: bạn ${D.s.p.prz}/${DU_PR} · đối thủ ${D.s.o.prz}/${DU_PR}</p><p class="rw">${rw?`Nhận +${rw} 💎`:"Hôm nay đã hết lượt nhận thưởng"}</p><div class="bs"><button data-a="again" class="hi">Đấu lại</button><button data-a="exit">Thoát</button></div></div>`;
   $("d-res").classList.add("on");
 }
+
+// ===== SẢNH THẬP GIỚI: Chiến Lực, Boss hằng ngày, Tái chế =====
+const HL_BOT=["Vô Danh Kiếm Khách","Lãnh Nguyệt Tiên Tử","Xích Viêm Ma Tôn","Thanh Vân Đạo Nhân","Huyền Minh Cổ Thần","Vong Xuyên Quỷ Soái","Cửu Thiên Lôi Đế","Hỗn Độn Tán Nhân"];
+const HL_BOSS=["Thiên Kiếp Cổ Long","Cửu U Minh Hoàng","Hỗn Độn Huyết Ma","Thái Cổ Trấn Giới Thú","Vạn Cổ Độc Tôn"];
+const HL_REC=[4,14,45,140],HL_BR=[20,45,80],weekNo=()=>Math.floor((dayNo()+3)/7);
+function hlS(){if(!ST.hl)ST.hl={};const h=ST.hl;if(h.w!==weekNo()){h.w=weekNo();h.ww=0;h.wc=0}if(h.d!==dayNo()){h.d=dayNo();h.bn=0;h.bt=0}return h}
+function hlPower(){xmS();const L=[];THEMES.forEach((T,t)=>{T.cards.forEach(c=>{if(ST.cnt[t][c.i]>0)L.push(powOf(effC(c)))});if(ST.ex[t]>0)L.push(powOf(effC(T.ex)))});XT.cards.forEach(c=>{if(ST.cnt[10][c.i]>0)L.push(powOf(effC(c)))});L.sort((a,b)=>b-a);return L.slice(0,6).reduce((a,b)=>a+b,0)+hlS().ww*120}
+function hlRank(){const me=hlPower(),w=weekNo(),rows=HL_BOT.map((n,k)=>{const r=Math.sin(w*97+k*31)*.5+.5;return{n,p:Math.round(900*(1+k*.2)*(.92+r*.16))}});rows.push({n:"Bạn",p:me,me:1});rows.sort((a,b)=>b.p-a.p);return rows}
+const hlRw=r=>r===1?150:r<=3?90:r<=6?50:25;
+function hlDup(){const o=[];xmS();THEMES.forEach((T,t)=>{T.cards.forEach(c=>{const n=ST.cnt[t][c.i]-1;if(n>0)o.push([t,c.i,n,c.r])});const n=ST.ex[t]-1;if(n>0)o.push([t,10,n,3])});XT.cards.forEach(c=>{const n=ST.cnt[10][c.i]-1;if(n>0)o.push([10,c.i,n,c.r])});return o}
+function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#hall .hltabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  if(tab==="pw"){const rows=hlRank(),rk=rows.findIndex(x=>x.me)+1;
+    B.innerHTML=`<p class="note">Chiến Lực = tổng sức mạnh 6 thẻ mạnh nhất (đã tính cấp đập) + 120 × số trận thắng tuần này (${h.ww}). Thưởng theo hạng, nhận 1 lần/tuần.</p>`+rows.map((x,k)=>`<div class="hlr${x.me?" mine":""}"><span class="n">${k+1}</span><b>${x.n}</b><em>${x.p}</em></div>`).join("")+`<button class="cta" id="hlClaim" ${h.wc?"disabled":""}>${h.wc?"Đã nhận tuần này":`Nhận thưởng hạng ${rk}: +${hlRw(rk)} 💎`}</button>`;
+    $("hlClaim").onclick=()=>{const r=hlRank().findIndex(x=>x.me)+1,g=hlRw(r);ST.dia+=g;h.wc=1;save();renderHud();toast("🏆 Hạng "+r+": +"+g+" 💎");hlRender("pw")}}
+  else if(tab==="bs"){const nm=HL_BOSS[dayNo()%5];
+    B.innerHTML=`<p class="note">Boss hôm nay: <b>${nm}</b> — HP gấp 2.2 lần, dùng kỹ năng Hoá Thần diện rộng. Không cần hạ gục: gây 20% HP +20💎, 50% +25💎, hạ gục +35💎 (tổng 80💎/ngày). Còn ${2-h.bn} lượt thử hôm nay. Mốc cao nhất đã đạt: ${h.bt}/3.</p><button class="cta" id="hlBoss" ${h.bn>=2?"disabled":""}>🐉 Khiêu chiến</button>`;
+    $("hlBoss").onclick=()=>{if(hlS().bn>=2)return;hlClose();dBossOn=1;ST.duelSeen=1;go("arena");dStart()}}
+  else{const d=hlDup(),tot=d.reduce((a,x)=>a+x[2]*HL_REC[x[3]],0),n=d.reduce((a,x)=>a+x[2],0);
+    B.innerHTML=`<p class="note">Đổi thẻ trùng (luôn giữ lại 1 bản) lấy 💎: S ${HL_REC[0]} · SS ${HL_REC[1]} · SSR ${HL_REC[2]} · UR ${HL_REC[3]}.</p><div class="hlr"><b>${n} thẻ dư</b><em>+${tot} 💎</em></div><button class="cta" id="hlRec" ${n?"":"disabled"}>♻️ Tái chế tất cả thẻ dư</button>`;
+    $("hlRec").onclick=()=>{xmS();hlDup().forEach(([t,i,c])=>{if(t===10)ST.cnt[10][i]-=c;else if(i===10)ST.ex[t]-=c;else ST.cnt[t][i]-=c});ST.dia+=tot;save();renderHud();try{renderAll()}catch(e){}toast("♻️ +"+tot+" 💎");hlRender("rc")}}}
+let dBossOn=0;
+function hlOpen(){hlRender("pw");$("hall").classList.add("on")}function hlClose(){$("hall").classList.remove("on")}
+$("hlBtn").onclick=hlOpen;$("hlClose").onclick=hlClose;$("hall").querySelector(".hltabs").onclick=e=>{const b=e.target.closest("button");if(b)hlRender(b.dataset.t)};
+function duBossSetup(){const h=hlS();h.bn++;const T=THEMES[dayNo()%10],ex=T.ex,nm=HL_BOSS[dayNo()%5];
+  const bc=Object.assign({},ex,{ev:1,n:nm,a:Math.round(ex.a*1.5),d:Math.round(ex.d*1.4),l:Math.round(ex.l*1.5)});const u=duUnit(bc);u.max=u.hp=Math.round(duMax(bc)*2.2);u.en=3;u.boss=1;
+  D.s.o.act=u;D.boss={u,max:u.max,nm};D.oname=nm}
 function dStart(){
   const pc=duPlayerCards(),oc=duOppCards(pc.cards);
-  duNew(pc.cards,oc);duAISetup();D.rewarded=0;D.realN=pc.real;
+  duNew(pc.cards,oc);duAISetup();if(dBossOn)duBossSetup();D.rewarded=0;D.realN=pc.real;
   $("d-res").classList.remove("on");dEl.classList.add("on");dFit();D.log=(pc.auto?"Bộ bài tự động: ":"Bộ bài của bạn: ")+pc.real+" nhân vật"+(pc.real<DU_DECK?" + hỗ trợ/Lính tập sự":"");
   D.dealN=1;dRender();dMusStart();
 }
@@ -3349,7 +3384,7 @@ dEl.addEventListener("click",async e=>{
     if(a==="rules"){dRules(false);return}if(a==="skb"){dSkillBook();return}
     if(a==="rclose"){$("d-rules").classList.remove("on");return}
     if(a==="rgo"){ST.duelSeen=1;save();$("d-rules").classList.remove("on");dStart();return}
-    if(a==="exit"){dMusStop();dEl.classList.remove("on");$("d-res").classList.remove("on");go("arena");return}
+    if(a==="exit"){dBossOn=0;dMusStop();dEl.classList.remove("on");$("d-res").classList.remove("on");go("arena");return}
     if(a==="again"){dStart();return}
     if(!D||D.over||D.busy&&a!=="x")return;
     const u=dSelUnit(),z=D.sel?D.sel.z:"";
