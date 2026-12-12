@@ -2238,20 +2238,28 @@ renderColl=function(){
   xcOn=false;$("coll").classList.remove("xcm");_rcoll();
   if(has)$("cchips").insertAdjacentHTML("beforeend",`<button class="tab xt" data-x="1" aria-selected="false">🎄 Giới hạn<small>${xmOwned()}/11</small></button>`)};
 function renderCollXm(){
-  const x=xmS(),n=xmOwned();$("coll").classList.add("xcm");
-  $("cchips").innerHTML=THEMES.map((t,i)=>`<button class="tab" data-i="${i}" aria-selected="false">${t.tab}<small>${uniq(i)}/10</small></button>`).join("")+`<button class="tab xt" data-x="1" aria-selected="true">🎄 Giới hạn<small>${n}/11</small></button>`;
+  const x=xmS(),n=[0,1,2,3,4,5,6,7,8,9].filter(i=>x.cnt[i]>0).length,own10=x.cnt[10]>0;$("coll").classList.add("xcm");
+  $("cchips").innerHTML=THEMES.map((t,i)=>`<button class="tab" data-i="${i}" aria-selected="false">${t.tab}<small>${uniq(i)}/10</small></button>`).join("")+`<button class="tab xt" data-x="1" aria-selected="true">🎄 Giới hạn<small>${xmOwned()}/11</small></button>`;
   $("coll").style.setProperty("--h",140);
-  $("ctitle").textContent=XMV.name+" · Giới hạn";$("cprog").style.width=THEMES.reduce((s,_,i)=>s+uniq(i),0)+"%";
-  $("cn").textContent=n;$("cn").closest(".ring").classList.toggle("done",n===11);$("gcnt").textContent=n+"/11";$("cring").style.strokeDasharray=(n/11*326.7)+" 326.7";
+  $("ctitle").textContent=XMV.name;$("cprog").style.width=THEMES.reduce((s,_,i)=>s+uniq(i),0)+"%";
+  $("cn").textContent=n;$("cn").closest(".ring").classList.toggle("done",n===10);$("gcnt").textContent=n+"/10";$("cring").style.strokeDasharray=(n/10*326.7)+" 326.7";
   $("cnote").textContent=(xmOn()?"🎄 Bộ giới hạn theo mùa · còn "+xmLeft()+" ngày":"🎄 Bộ giới hạn đã kết thúc")+" · Thẻ giữ vĩnh viễn, +1% chỉ số đội/thẻ";
-  const ok=x.rw.includes("set");
-  $("cmile").innerHTML=`<div class="trk"><div class="bar"><i style="width:${Math.min(10,[0,1,2,3,4,5,6,7,8,9].filter(i=>x.cnt[i]>0).length)*10}%"></i></div><div class="nd ${ok?"got":"lock"}" style="left:100%"><span class="orb">${ok?"✓":"🔒"}</span><b>10 thẻ thường</b><small>+500 💎</small></div></div>`;
-  $("cgrid").innerHTML=XMC.map((c,i)=>{const k=x.cnt[i],a="art/xn-"+i+".jpg",bc=BORDS[-1][i];
+  const MS=[[3,30],[6,80],[10,500]];
+  $("cmile").innerHTML='<div class="trk"><div class="bar"><i style="width:'+n*10+'%"></i></div>'+MS.map(([m,r])=>{const ok=n>=m,cl=m===10?x.rw.includes("set"):x.rw.includes("m"+m),L=m*10;
+    if(cl)return `<div class="nd got" style="left:${L}%"><span class="orb">✓</span><b>${m}/10</b><small>+${r} 💎</small><em>Đã nhận</em></div>`;
+    if(ok&&m!==10)return `<button class="nd claim ms xmclaim" style="left:${L}%" data-m="${m}" data-r="${r}"><span class="orb">${GEM}</span><b>${m}/10</b><small>+${r} 💎</small><em>Nhận</em></button>`;
+    return `<div class="nd lock" style="left:${L}%"><span class="orb">🔒</span><b>${m}/10</b><small>+${r} 💎</small></div>`}).join("")+'</div>';
+  $("cgrid").innerHTML=XMC.slice(0,10).map((c,i)=>{const k=x.cnt[i],a="art/xn-"+i+".jpg",bc=BORDS[-1][i];
     if(!k)return `<div class="slot off"><span class="sil" style="background-image:url(${a})"></span><span class="rr chip r${c[2]}">${RN[c[2]]}</span>?</div>`;
-    return `<button class="slot rf${c[2]}" data-x="${i}" style="border-color:${bc};background-image:url(${a})" aria-label="${c[0]}"><span class="rr chip r${c[2]}">${RN[c[2]]}</span>${k>1?`<span class="stz">×${k}</span>`:""}<span class="nm">${c[0]}</span></button>`}).join("");
-  $("exrow").innerHTML=""}
+    return `<button class="slot rf${c[2]}" data-x="${i}" style="border-color:${bc};background-image:url(${a})" aria-label="${c[0]}"><span class="rr chip r${c[2]}">${RN[c[2]]}</span>${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c[0]}</span></button>`}).join("");
+  const u=XMC[10];
+  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own10?`<button class="slot rf3" data-x="10" style="border-color:${BORDS[-1][10]};background-image:url(art/xn-10.jpg)" aria-label="${u[0]}"><span class="rr chip r3">UR</span><span class="nm">${u[0]}</span></button>`:`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${u[0]}</h3><p class="note" style="margin:0">${own10?"Đã sở hữu"+(x.cnt[10]>1?" ×"+x.cnt[10]:"")+".":"Thẻ UR chỉ có trong gói Giáng Sinh giới hạn, bảo hiểm sau 60 gói."}</p></div></div>`;
+  if($("frows"))$("frows").innerHTML=""}
+
 $("cchips").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;if(b.dataset.x){e.stopImmediatePropagation();xcOn=true;sfx("swish");renderColl()}else xcOn=false},true);
 $("cgrid").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest(".slot[data-x]");e.stopImmediatePropagation();if(b)xmView(+b.dataset.x)},true);
+$("cmile").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest(".xmclaim");e.stopImmediatePropagation();if(!b)return;const x=xmS(),m=+b.dataset.m,r=+b.dataset.r;if(x.rw.includes("m"+m))return;x.rw.push("m"+m);ST.dia+=r;save();renderHud();renderColl();toast("🎄 Nhận +"+r+" 💎");try{sfx("pop")}catch(_){}},true);
+$("exrow").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest("[data-x]");e.stopImmediatePropagation();if(b)xmView(+b.dataset.x)},true);
 $("xmr").onclick=e=>{if(e.target===$("xmr")||e.target.closest("[data-a=xx]"))$("xmr").classList.remove("on")};
 document.addEventListener("click",e=>{if(e.target.closest("#xmb"))xmOpen()});
 // ===== TRANG CHỦ: VÒNG 10 CỔNG THẬP GIỚI =====
@@ -3180,7 +3188,7 @@ function dStart(){
   $("d-res").classList.remove("on");dEl.classList.add("on");dFit();D.log=(pc.auto?"Bộ bài tự động: ":"Bộ bài của bạn: ")+pc.real+" nhân vật"+(pc.real<DU_DECK?" + hỗ trợ/Lính tập sự":"");
   D.dealN=1;dRender();dMusStart();
 }
-function pxPre(){for(let t=0;t<10;t++)for(let i=0;i<11;i++)probePx(t,i,()=>{if(window.D&&dEl.classList.contains("on"))dRender()})}
+function pxPre(){for(let t=0;t<11;t++)for(let i=0;i<11;i++)probePx(t,i,()=>{if(window.D&&dEl.classList.contains("on"))dRender()})}
 setTimeout(pxPre,2500);
 function dOpen(){pxPre();
   if(!ST.duelSeen){dRules(true);return}
