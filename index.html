@@ -96,6 +96,10 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 @keyframes dlu{40%{transform:translateY(-34px) scale(1.12)}}
 @keyframes dld{40%{transform:translateY(34px) scale(1.12)}}
 .dc .fl{position:absolute;left:0;right:0;top:30%;text-align:center;font:800 1.1rem "Noto Serif",serif;pointer-events:none;animation:dfl 1.1s ease-out forwards;text-shadow:0 2px 6px #000;z-index:3}
+.skp{margin-top:8px;text-align:left;display:grid;gap:6px}.skr{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06);opacity:.7}.skr.on{opacity:1;background:rgba(255,209,102,.15);outline:1px solid rgba(255,209,102,.5)}.skr b{font-size:.85rem}.skr em{font-style:normal;font-size:.65rem;color:#ffd166}.skr small{display:block;font-size:.7rem;line-height:1.3;opacity:.85}.skr .skm{opacity:.65}
+.skbn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:40px;background:linear-gradient(90deg,rgba(10,8,30,.92),rgba(60,30,90,.92));border:2px solid #ffd166;box-shadow:0 0 30px #ffd16688;pointer-events:none;animation:skb 1.5s ease-out forwards}.skbn b{font:800 1.05rem "Noto Serif",serif;color:#ffe9a8;text-shadow:0 2px 6px #000;white-space:nowrap}.skbn.o{border-color:#ff7a8a;box-shadow:0 0 30px #ff7a8a88}
+@keyframes skb{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.sbook .bs button{min-width:120px;flex:none;height:auto}.sbook{max-height:86vh;display:flex;flex-direction:column}.sbl{overflow:auto;display:grid;gap:8px;margin:8px 0;text-align:left;padding-right:4px}.sbk{background:rgba(255,255,255,.05);border-radius:12px;padding:8px}.sbh small{opacity:.6}
 .skic{display:inline-block;border-radius:50%;background:url(art/skill-atlas.webp);background-size:900% 800%;vertical-align:middle;margin-right:6px;flex:none}.dc .fl.stt{color:#ffb3f0;font-size:1rem}
 .dc .fl.dmg{color:#ff6b6b;font-size:1.5rem}.dc .fl.heal{color:#6bff9a}.dc .fl.shd,.dc .fl.sh{color:#7ad0ff}.dc .fl.en{color:#ffe27a}
 @keyframes dfl{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-34px)}}
@@ -1282,7 +1286,7 @@ h3.hd.sub{padding-bottom:18px}
   <div id="banner"></div><div id="xmm"><div id="xmbox"></div></div><div id="xmr"></div><div id="evm"><div class="eb" id="evbox"></div></div>
   <div id="dkov"><div class="dkb"><div class="dkh"><b>Xếp bộ bài</b><span id="dkn"></span><button id="dkx" aria-label="Đóng">✕</button></div><div class="dkscroll"><h4>Thẻ hỗ trợ · tối đa 6 lá, mỗi loại ≤ 2</h4><div id="dksup"></div><h4>Thẻ nhân vật · mỗi thẻ ≤ 2 bản (UR chỉ 1), tối đa 2 UR và 4 SSR. Chạm để thêm, chạm đủ để bỏ.</h4><div class="grid" id="dkgrid"></div></div><div class="dkf"><button class="cta sec" id="dkauto">Tự động</button><button class="cta sec" id="dkclr">Xóa hết</button><button class="cta" id="dksave">Lưu bộ bài</button></div></div></div>
   <div id="frov"><div class="frhd"><b>👥 Bạn bè</b><button id="frx" aria-label="Đóng">✕</button></div><div id="frtabs"><button data-t="fr" aria-pressed="true">Bạn bè</button><button data-t="find" aria-pressed="false">Tìm người</button></div><div id="frbody"></div></div>
-  <div id="duel"><div class="d-top"><button data-a="exitq">✕ Thoát</button><b id="d-turn"></b><button data-a="rules">Luật</button></div>
+  <div id="duel"><div class="d-top"><button data-a="exitq">✕ Thoát</button><b id="d-turn"></b><button data-a="skb">📖 Kỹ năng</button><button data-a="rules">Luật</button></div>
     <div class="d-side" id="d-opp"></div><div class="d-mid"><div id="d-log"></div></div><div class="d-side" id="d-me"></div>
     <div id="d-info"></div><div id="d-hand"></div><div id="d-bar"></div>
     <div id="d-res"></div><div id="d-rules"></div>
@@ -2645,6 +2649,10 @@ const pad=n=>"#"+String(n).padStart(4,"0");
 const fmtDate=ms=>{const d=new Date(ms);return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
 function addSer(t,i){const k=t+":"+i;ST.sc[k]=(ST.sc[k]||Math.floor(Math.random()*400)+10)+1;(ST.ser[k]=ST.ser[k]||[]).push([ST.sc[k],Date.now()]);return ST.sc[k]}
 let vKey=null;
+function skPanel(c,evo){const x=skxOf(c);
+  if(!x)return c.sk?`<div class="skp"><div class="skr"><div><b>${c.sk[0]}</b><small>${c.sk[1]}</small></div></div></div>`:"";
+  const row=(o,lab,on)=>`<div class="skr${on?" on":""}">${skIcon(o.ic,46)}<div><b>${o.n}</b> <em>${lab}</em><small>${o.d}</small><small class="skm">⚡${DU_COST[c.r]} · hồi ${o.c} lượt · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"} · ${o.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" ")}</small></div></div>`;
+  return `<div class="skp">${row(x.s,"Kỹ năng",!evo)}${row(x.e,"Hoá Thần +10",evo)}</div>`}
 function renderVStar(){
   const el=$("vstar");if(!el||!vKey)return;const [t,i]=vKey,L=plusOf(t,i),own=(i===10?ST.ex[t]:ST.cnt[t][i])>0,c=cardOf(t,i);
   if(!own){el.innerHTML="";return}
@@ -2671,7 +2679,7 @@ function openViewer(t,i){
     const vc=$("vcard");vc.className="rf"+c.r;vc.querySelector(".vb").style.backgroundImage="url("+((+t===10?"art/xback.jpg":((backImg[t]&&backImg[t].src)||("art/back-"+t+".jpg"))))+")";
     ST.seenC[k]=1;save();vKey=[t,i];renderVStar();vFlip=false;vZoom=false;$("vzoom").textContent="🔍 Phóng to";
     {const rc=i===10?"#ff9ee8":"#"+(RC[c.r]||0x9b87ff).toString(16).padStart(6,"0"),e=effC(c)||c,pi=$("vpimg");$("vpx").style.setProperty("--rc",rc);pi.style.display="";$("vpe").style.display="none";pi.onerror=()=>{pi.style.display="none";$("vpe").textContent=c.e||"✦";$("vpe").style.display="block"};pi.src=pxUrl(t,i);
-      $("vpxs").innerHTML=`⚔️ Công <b>${e.a}</b> · 🛡️ Thủ <b>${e.d}</b> · ✨ Linh <b>${e.l}</b>`;applyVMode()}
+      $("vpxs").innerHTML=`⚔️ Công <b>${e.a}</b> · 🛡️ Thủ <b>${e.d}</b> · ✨ Linh <b>${e.l}</b>`+skPanel(c,plusOf(t,i)>=PL_MAX);applyVMode()}
     $("viewer").classList.add("on");tiltV(.5,.5);if(plusOf(t,i)>=PL_MAX)evoShow(t,i)};
   if(ART[k]&&!artImg[k]){const im=new Image();im.onload=()=>{artImg[k]=im;go()};im.onerror=go;im.src=ART[k]}else go();
 }
@@ -3004,7 +3012,7 @@ function duOppCards(pc){
   const by=[[],[],[],[]];pool.forEach(c=>by[c.r].push(c));
   const cnt=[0,0,0,0];let ns=0;pc.forEach(c=>{if(c.sup)ns++;else cnt[c.r]++});
   const o=[];let ur=0;
-  for(let r=0;r<4;r++)for(let q=0;q<cnt[r];q++)o.push(by[r][duR(by[r].length)]);
+  for(let r=0;r<4;r++)for(let q=0;q<cnt[r];q++){let oc=by[r][duR(by[r].length)];if(r>=2&&EVSET.has(oc.t+":"+oc.i)&&Math.random()<(ST.wins>=20?.35:ST.wins>=8?.2:.08))oc=Object.assign({},oc,{ev:1,a:Math.round(oc.a*1.2),d:Math.round(oc.d*1.2),l:Math.round(oc.l*1.2)});o.push(oc)}
   duShuf(DU_SID.concat(DU_SID)).slice(0,ns).forEach(id=>o.push(duSupC(id)));
   return o;
 }
@@ -3250,6 +3258,7 @@ async function dDoAttack(side,kind){
   D.atk={k:kind,T:kind==="s"?T:"hit",col};
   await dLunge(side,kind);
   if(kind==="s"&&T!=="heal"&&T!=="shield"&&T!=="buff"){const a=dCtr(side+"a"),b=dCtr(duFoe(side)+"a");if(a&&b){dOrbFly(a,b,col,.28);await dwait(280)}}
+  if(kind==="s"&&sxA){dBanner(side,sxA);await dwait(750)}
   duAttack(side,kind);
   if(await dAfter())return;
   await dwait(900);
@@ -3307,6 +3316,15 @@ function dOpen(){pxPre();
   if(!ST.duelSeen){dRules(true);return}
   dStart();
 }
+function dSkillBook(){
+  const rows=[];Object.keys(SKX).forEach(k=>{const [t,i]=k.split(":").map(Number),c=cardOf(t,i),x=SKX[k];if(!c)return;
+    rows.push(`<div class="sbk"><div class="sbh"><b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i> <small>${t===10?"Giáng Sinh":THEMES[t].name||THEMES[t].tab||""}</small></div>
+    <div class="skr">${skIcon(x.s.ic,38)}<div><b>${x.s.n}</b><small>${x.s.d}</small><small class="skm">hồi ${x.s.c} · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"}</small></div></div>
+    <div class="skr">${skIcon(x.e.ic,38)}<div><b>${x.e.n}</b> <em>Hoá Thần</em><small>${x.e.d}</small><small class="skm">hồi ${x.e.c}</small></div></div></div>`)});
+  $("d-rules").innerHTML=`<div class="rb sbook"><h2>📖 Sổ Kỹ Năng</h2><div class="sbl">${rows.join("")}</div><div class="bs"><button data-a="rclose" class="hi">Đóng</button></div></div>`;
+  $("d-rules").classList.add("on");
+}
+function dBanner(side,sx){const el=document.createElement("div");el.className="skbn "+side;el.innerHTML=skIcon(sx.ic,54)+`<b>${sx.n}</b>`;dEl.appendChild(el);setTimeout(()=>el.remove(),1500)}
 function dRules(first){
   $("d-rules").innerHTML=`<div class="rb"><h2>Cách chơi đấu bàn</h2><ol>
   <li><b>Bộ bài</b> 20 lá: tự động hoặc tự xếp ở màn Đấu (mỗi thẻ ≤ 2 bản, UR chỉ 1; tối đa 2 UR và 4 SSR). Mỗi bên bốc 5 lá đầu.</li>
@@ -3328,7 +3346,7 @@ dEl.addEventListener("click",async e=>{
     if(a==="exitq"){$("d-conf").classList.add("on");return}
     if(a==="cno"){$("d-conf").classList.remove("on");return}
     if(a==="cyes"){$("d-conf").classList.remove("on");if(D&&!D.over){D.over={w:"o",why:"Bạn bỏ cuộc"};dResult()}return}
-    if(a==="rules"){dRules(false);return}
+    if(a==="rules"){dRules(false);return}if(a==="skb"){dSkillBook();return}
     if(a==="rclose"){$("d-rules").classList.remove("on");return}
     if(a==="rgo"){ST.duelSeen=1;save();$("d-rules").classList.remove("on");dStart();return}
     if(a==="exit"){dMusStop();dEl.classList.remove("on");$("d-res").classList.remove("on");go("arena");return}
