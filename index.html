@@ -1306,7 +1306,7 @@ h3.hd.sub{padding-bottom:18px}
     <div id="d-conf"><div class="rb"><h2>Bỏ trận?</h2><p>Bỏ cuộc sẽ tính là thua.</p><div class="bs"><button data-a="cno">Ở lại</button><button data-a="cyes">Bỏ cuộc</button></div></div></div>
   </div>
 
-<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on">⚔️ Chiến Lực</button><button data-t="bs">🐉 Boss</button><button data-t="rc">♻️ Tái chế</button><button data-t="ch">🎯 Tuần</button><button data-t="nw">🆕</button></div><div id="hlBody"></div></div></div>
+<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on">⚔️ Chiến Lực</button><button data-t="bs">🐉 Boss</button><button data-t="rc">♻️ Tái chế</button><button data-t="ch">🎯 Tuần</button><button data-t="nw">🆕</button><button data-t="sk">📖</button></div><div id="hlBody"></div></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
  <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
   <div class="mbtabs" id="mbAuthTabs"><button data-a="in" class="on" type="button">Đăng nhập</button><button data-a="up" type="button">Đăng ký</button></div>
@@ -3358,6 +3358,7 @@ function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#h
   else if(tab==="ch"){const C=[["aoe","Chấn Động Thập Giới","Tung 10 kỹ năng diện rộng",10,120],["bu","Hỏa Diễm Phản Phệ","Gây Bỏng 15 lần",15,120],["nu","Bản Lĩnh Tán Tu","Thắng 3 trận không dùng thẻ UR",3,150],["up","Tinh Luyện Đạo Pháp","Luyện kỹ năng 2 lần",2,150]];
     B.innerHTML=`<p class="note">Thử thách tuần (làm mới mỗi tuần).</p>`+C.map(([k,n,d,g,r])=>{const v=Math.min(g,h[k]|0),ok=v>=g,got=h.cl[k];return `<div class="hlr"><b>${n}<br><small style="font-weight:400;opacity:.75">${d} — ${v}/${g}</small></b>${got?"<em>✓</em>":`<button class="cta sec" data-ch="${k}" style="width:auto;margin:0;padding:6px 10px" ${ok?"":"disabled"}>+${r}💎</button>`}</div>`}).join("");
     B.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const c=C.find(x=>x[0]===b.dataset.ch);if(!c||h.cl[c[0]]||(h[c[0]]|0)<c[3])return;h.cl[c[0]]=1;ST.dia+=c[4];save();renderHud();toast("🎯 +"+c[4]+" 💎");hlRender("ch")})}
+  else if(tab==="sk"){B.innerHTML=`<div class="sbl" style="max-height:52vh;overflow:auto;display:grid;gap:8px;text-align:left">${skBookRows()}</div>`}
   else if(tab==="nw"){ST.nv=3;save();$("hlDot").style.display="none";
     B.innerHTML=`<div class="hln">${[["⚔️","Kỹ năng riêng cho thẻ SSR/UR","Xem trong màn xem thẻ (kéo xuống dưới tên) hoặc nút 📖 Kỹ năng khi đấu. UR đánh diện rộng, thẻ Hoá Thần (+10) dùng chiêu mạnh hơn."],["⭐","Luyện kỹ năng","Dùng thẻ trùng + 💎 để nâng kỹ năng Lv1→Lv5, tăng sát thương."],["🔥","Hồi chiêu & trạng thái","Bỏng, độc, đóng băng, vỡ giáp, hút máu, trảm sát…"],["😌","3 độ khó + sự kiện sân","Nút ⚙️ trên bàn đấu. Mỗi trận có thể có sự kiện ngẫu nhiên và cộng hưởng đồng hệ."],["🐉","Boss hằng ngày, Chiến Lực, Tái chế","Các tab ngay trong Sảnh này. Khoá 🔒 thẻ để không bị tái chế."],["🌌","Đột Phá Cảnh Giới","Thẻ SSR/UR đạt +10: chọn Kiếm Ý hoặc Đạo Tâm trong màn xem thẻ."],["🔥","Dẫn Nộ / Ngưng Khí","Từ lượt 6 trong trận: đánh đổi máu lấy sát thương, hoặc dựng khiên."],["🎁","Mã quà mới","Nhập trong ✉️ → Mã quà: KYNANG (+500💎), SANHTHAPGIOI (+600💎)."]].map(x=>`<div class="hlr"><span style="font-size:1.4rem">${x[0]}</span><b>${x[1]}<br><small style="font-weight:400;opacity:.8">${x[2]}</small></b></div>`).join("")}</div>`}
   else{const d=hlDup(),tot=d.reduce((a,x)=>a+x[2]*HL_REC[x[3]],0),n=d.reduce((a,x)=>a+x[2],0);
@@ -3392,12 +3393,14 @@ function dOpen(){pxPre();
   if(!ST.duelSeen){dRules(true);return}
   dStart();
 }
-function dSkillBook(){
+function skBookRows(){
   const rows=[];Object.keys(SKX).forEach(k=>{const [t,i]=k.split(":").map(Number),c=cardOf(t,i),x=SKX[k];if(!c)return;
     rows.push(`<div class="sbk"><div class="sbh"><b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i> <small>${t===10?"Giáng Sinh":THEMES[t].name||THEMES[t].tab||""}</small></div>
     <div class="skr">${skIcon(x.s.ic,38)}<div><b>${x.s.n}</b><small>${x.s.d}</small><small class="skm">hồi ${x.s.c} · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"}</small></div></div>
     <div class="skr">${skIcon(x.e.ic,38)}<div><b>${x.e.n}</b> <em>Hoá Thần</em><small>${x.e.d}</small><small class="skm">hồi ${x.e.c}</small></div></div></div>`)});
-  $("d-rules").innerHTML=`<div class="rb sbook"><h2>📖 Sổ Kỹ Năng</h2><div class="sbl">${rows.join("")}</div><div class="bs"><button data-a="rclose" class="hi">Đóng</button></div></div>`;
+  return rows.join("")}
+function dSkillBook(){
+  $("d-rules").innerHTML=`<div class="rb sbook"><h2>📖 Sổ Kỹ Năng</h2><div class="sbl">${skBookRows()}</div><div class="bs"><button data-a="rclose" class="hi">Đóng</button></div></div>`;
   $("d-rules").classList.add("on");
 }
 const SK_COL={burn:"#ff6a2a",poison:"#9be34a",freeze:"#7fd8ff",stun:"#ffe27a",pierce:"#e8eeff",execute:"#ff3b5c",drain:"#d6336c",heal:"#6bff9a",shield:"#7ad0ff",buff:"#ffb347",weaken:"#b18cff",break:"#ff9e5c"};
