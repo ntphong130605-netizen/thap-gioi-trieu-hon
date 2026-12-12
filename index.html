@@ -3191,7 +3191,7 @@ function dcHTML(u,z,o){
   if(D.phase==="setup"&&z[0]==="o")return `<div class="dc back ${o.cls||""}" data-z="${z}" style="--bc:#cbb8ff"></div>`;
   const c=u.c,a=dArt(c),pc=Math.max(0,u.hp/u.max*100);
   const sel=(D.sel&&D.sel.z===z?" sel":"")+(D.evoZ&&D.evoZ.includes(z)?" evt":"");
-  if(z[0]!=="h"&&PXOK[c.t+":"+c.i]){const sm=D.summon&&D.summon.includes(z)?" summon":"";return `<div class="dc px r${c.r}${sel}${sm} ${z[0]==="o"?"o":""} ${o.cls||""}" data-z="${z}" style="--bc:${DU_BC[c.r]};--dl:-${(z.charCodeAt(1)*.37+c.i*.23)%1.8}s"><div class="spr" style="background-image:url(${pxUrl(c.t,c.i)})"></div>
+  if(z[0]!=="h"&&PXOK[c.t+":"+c.i]){const sm=D.summon&&D.summon.includes(z)?" summon":"";return `<div class="dc px r${c.r}${sel}${sm} ${z[0]==="o"?"o":""} ${o.cls||""}" data-z="${z}" style="--bc:${DU_BC[c.r]};--dl:-${(z.charCodeAt(1)*.37+c.i*.23)%1.8}s"><div class="spr" style="${u.boss?"background:none":`background-image:url(${pxUrl(c.t,c.i)})`}">${u.boss?`<i style="display:block;height:100%;aspect-ratio:1;margin:0 auto;border-radius:50%;background:url(art/boss-atlas.webp) ${(dayNo()%6)*20}% 0/600% 100% no-repeat;box-shadow:0 0 18px #ff5a5a"></i>`:""}</div>
   <i class="en">${u.en?"⚡"+u.en:""}${u.cdl>0?"⏳"+u.cdl:""}</i><b class="st">${u.stun>0?(u.fz?"❄️":"💤"):""}${u.sh>0?"🛡":""}${u.bf>0?"🔥":""}${u.bn>0?"♨️":""}${u.ps>0?"☠️":""}${u.wk>0?"⬇️":""}${u.br>0?"💥":""}</b>
   <span class="nm">${c.n}</span><div class="hpb"><u style="width:${pc}%"></u></div><small class="hv">${Math.max(0,u.hp)+"/"+u.max}</small></div>`}
   return `<div class="dc r${c.r}${sel} ${o.cls||""}" data-z="${z}" style="--bc:${DU_BC[c.r]};${a?"background-image:url("+a+")":""}">${a?"":`<span class="emo">${c.e}</span>`}
