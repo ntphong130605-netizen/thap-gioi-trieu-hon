@@ -113,6 +113,34 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 .skl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;padding:4px 2px}.skl .cta{width:auto;padding:6px 10px;font-size:.72rem;margin:0}.skl em{font-style:normal;color:#ffd166}
 .hic{position:absolute;left:3px;top:3px;z-index:2;margin:0!important;border:1px solid #ffd166}
 .bsp{width:130px;height:130px;margin:0 auto;border-radius:50%;background:url(art/boss-atlas.webp);background-size:600% 100%;box-shadow:0 0 24px #ff6a6a77}
+
+/* ---- thiết kế lại Sảnh & nút xem thẻ ---- */
+.hlp{padding:0 0 14px;overflow:auto}.hlp .mbx-x{z-index:5;background:#0c0824aa;border-color:#ffd16666}
+.hlh{position:relative;margin:0;height:116px;border-radius:18px 18px 0 0;overflow:hidden;background:linear-gradient(135deg,#2a1560,#0c0824);display:block}
+.hlh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hlsh{position:absolute;inset:0;background:linear-gradient(180deg,#0c082426 0%,#0c08248c 55%,#0c0824 100%)}
+.hlh h2{position:absolute;left:14px;bottom:10px;right:14px;margin:0;text-align:left;font:800 1.15rem/1.2 "Noto Serif",serif;color:#ffd166;text-shadow:0 2px 10px #000,0 0 18px #000;z-index:2}
+.hltabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px;margin:0 0 8px;background:#0c0824d9;border-bottom:1px solid #ffd16640}
+.hltabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:9px;border:1px solid #ffd16626;background:#17103d;color:#9a8ec4;font-size:.6rem;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;min-width:0}
+.hltabs button i{font-style:normal;font-size:1.2rem;line-height:24px;height:24px}.hltabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.hltabs button.on{background:linear-gradient(180deg,#ffd1663d,#7c3aed47);border-color:#ffd166;color:#ffd166;font-weight:800}.hltabs button.on i{filter:drop-shadow(0 0 6px #ffd1668c)}.hltabs button.on::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;background:#ffd166;border-radius:2px}
+#hlBody{padding:0 12px}.hrk{display:grid;gap:5px}
+.hlr.rk{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;min-height:46px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,#16103a,#110c2e);border:1px solid #ffd16624;margin:0}
+.hlr.rk .rkm{min-width:0}.hlr.rk b{display:flex;align-items:center;gap:6px;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hlr.rk em{font-size:.8rem;font-weight:700;color:#ffd166;min-width:42px;text-align:right}
+.pbar{height:6px;border-radius:99px;background:#09061b;margin-top:4px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#ffd166)}
+.md{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#8d80b8}
+.md.m1{background:linear-gradient(135deg,#ffe28a,#d98218);color:#0c0824;box-shadow:0 0 0 1px #fff0b8}.md.m2{background:linear-gradient(135deg,#e2e8f0,#7c8aa3);color:#0c0824}.md.m3{background:linear-gradient(135deg,#f59e0b,#7c2d12);color:#fff7ed}
+.hlr.rk.mine{background:linear-gradient(90deg,#ffd16638,#38bdf824 55%,#16103af2);border:1.5px solid #ffd166;box-shadow:inset 0 0 12px #ffd1662e}.hlr.rk.mine b{color:#ffd166}
+.hlr.rk b u{text-decoration:none;font-size:.58rem;padding:1px 5px;border-radius:4px;background:#ffd166;color:#0c0824;font-weight:800}
+.hlp .cta.claim,#hlBody .cta{height:44px;border-radius:11px;font-size:.9rem;font-weight:800;letter-spacing:.3px;background:linear-gradient(180deg,#ffe082,#f59e0b 55%,#b45309);color:#0c0824;border:1px solid #fff3c4;box-shadow:0 4px 14px #f59e0b6b;margin-top:10px;padding:0 16px}
+#hlBody .cta:disabled{background:#1c1542;border-color:#9a8ec440;color:#6d6294;box-shadow:none}
+#hlBody .cta.sec{height:auto;background:#241a5a;color:#ffd166;border-color:#ffd16655;box-shadow:none;margin:0}
+#viewer .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 14px;width:100%;max-width:420px;margin:0 auto}
+#viewer .row .cta{min-width:0;height:42px;padding:0 5px;border-radius:11px;font-size:.74rem;line-height:1.1;font-weight:700;background:#1c1447;color:#ffd166;border:1px solid #ffd16673;box-shadow:none;white-space:nowrap;overflow:hidden}
+#viewer .row #vlock{background:#171138;color:#cbd5e1;border-color:#94a3b859}
+#viewer .row #vlock.lkd{background:#ffd16629;color:#ffd166;border-color:#ffd166}
+#viewer .row #vclose{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:20;flex:none;width:42px;height:42px;padding:0;border-radius:50%;font-size:1rem;background:#ef44442b;color:#fca5a5;border-color:#f8717173}
 .skic{display:inline-block;border-radius:50%;background:url(art/skill-atlas.webp);background-size:900% 800%;vertical-align:middle;margin-right:6px;flex:none}.dc .fl.stt{color:#ffb3f0;font-size:1rem}
 .dc .fl.dmg{color:#ff6b6b;font-size:1.5rem}.dc .fl.heal{color:#6bff9a}.dc .fl.shd,.dc .fl.sh{color:#7ad0ff}.dc .fl.en{color:#ffe27a}
 @keyframes dfl{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-34px)}}
@@ -1306,7 +1334,7 @@ h3.hd.sub{padding-bottom:18px}
     <div id="d-conf"><div class="rb"><h2>Bỏ trận?</h2><p>Bỏ cuộc sẽ tính là thua.</p><div class="bs"><button data-a="cno">Ở lại</button><button data-a="cyes">Bỏ cuộc</button></div></div></div>
   </div>
 
-<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on">⚔️ Chiến Lực</button><button data-t="bs">🐉 Boss</button><button data-t="rc">♻️ Tái chế</button><button data-t="ch">🎯 Tuần</button><button data-t="nw">🆕</button><button data-t="sk">📖</button></div><div id="hlBody"></div></div></div>
+<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><img src="art/hall-bg.webp?v=2" alt="" onerror="this.style.display='none'"><div class="hlsh"></div><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on"><i>⚔️</i><span>Lực</span></button><button data-t="bs"><i>🐉</i><span>Boss</span></button><button data-t="rc"><i>♻️</i><span>Tái chế</span></button><button data-t="ch"><i>🎯</i><span>Tuần</span></button><button data-t="nw"><i>🆕</i><span>Mới</span></button><button data-t="sk"><i>📖</i><span>Kỹ năng</span></button></div><div id="hlBody"></div></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
  <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
   <div class="mbtabs" id="mbAuthTabs"><button data-a="in" class="on" type="button">Đăng nhập</button><button data-a="up" type="button">Đăng ký</button></div>
@@ -1438,7 +1466,7 @@ h3.hd.sub{padding-bottom:18px}
 
   <div id="summary"></div>
   <div id="battle"></div>
-  <div id="viewer"><div id="vwrap"><div id="vpx"><span class="pxg"></span><span class="pxr"></span><span class="pxp"></span><img id="vpimg" alt=""><span id="vpe"></span></div><div id="vcard"><div class="vf"><img id="vimg" alt=""><div class="shine"></div></div><div class="vb"></div></div></div><div id="vname"></div><div id="vser" class="note"></div><div id="vpxs"></div><div id="vstar"></div><div class="row"><button class="cta sec" id="vmode">🃏 Xem thẻ</button><button class="cta sec" id="vflip">↻ Lật thẻ</button><button class="cta sec" id="vlock">🔓 Khoá thẻ</button><button class="cta sec" id="vzoom">🔍 Phóng to</button><button class="cta sec" id="vclose">Đóng</button></div></div>
+  <div id="viewer"><div id="vwrap"><div id="vpx"><span class="pxg"></span><span class="pxr"></span><span class="pxp"></span><img id="vpimg" alt=""><span id="vpe"></span></div><div id="vcard"><div class="vf"><img id="vimg" alt=""><div class="shine"></div></div><div class="vb"></div></div></div><div id="vname"></div><div id="vser" class="note"></div><div id="vpxs"></div><div id="vstar"></div><div class="row"><button class="cta sec" id="vmode">🃏 Xem thẻ</button><button class="cta sec" id="vflip">↻ Lật thẻ</button><button class="cta sec" id="vlock">🔓 Khoá thẻ</button><button class="cta sec" id="vzoom">🔍 Phóng to</button><button class="cta sec" id="vclose" aria-label="Đóng">✕</button></div></div>
   <div id="toast" role="status"></div>
 </div>
 
@@ -2675,7 +2703,7 @@ function skPanel(c,evo){const x=skxOf(c);
 function bkUI(c,evo){if(!evo)return"";const k=c.t+":"+c.i,b=ST.bk&&ST.bk[k],have=(c.i===10?ST.ex[c.t]:ST.cnt[c.t][c.i])|0;if(b)return `<div class="skl"><span>🌌 <b>Đột Phá Cảnh Giới</b>: ${b==='s'?"Kiếm Ý (+12% Công, kỹ năng xuyên 20% Thủ)":"Đạo Tâm (+18% Máu, miễn khống lượt đầu)"}</span></div>`;const ok=have-1>=3&&ST.dia>=1000;return `<div class="skl" style="flex-wrap:wrap"><span>🌌 <b>Đột Phá Cảnh Giới</b> (1 lần/thẻ · 3 thẻ trùng + 1000💎)</span><button class="cta sec" data-bk="s" ${ok?"":"disabled"}>⚔️ Kiếm Ý</button><button class="cta sec" data-bk="d" ${ok?"":"disabled"}>🛡️ Đạo Tâm</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||!vKey)return;const [t,i]=vKey,k=t+":"+i,have=(i===10?ST.ex[t]:ST.cnt[t][i])|0;if((ST.bk&&ST.bk[k])||plusOf(t,i)<PL_MAX||have-1<3||ST.dia<1000)return;if(i===10)ST.ex[t]-=3;else ST.cnt[t][i]-=3;ST.dia-=1000;if(!ST.bk)ST.bk={};ST.bk[k]=b.dataset.bk;save();renderHud();sfx("god");toast("🌌 Đột phá cảnh giới thành công!");$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),true)});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sklUp");if(!b||!vKey)return;const [t,i]=vKey,L=slOf(t,i),have=(i===10?ST.ex[t]:ST.cnt[t][i])|0,need=L+1,dc=100*(L+1);if(L>=SL_MAX||have-1<need||ST.dia<dc)return;if(i===10)ST.ex[t]-=need;else ST.cnt[t][i]-=need;ST.dia-=dc;if(!ST.sl)ST.sl={};ST.sl[t+":"+i]=L+1;hlS().up++;try{badgeChk()}catch(e){}save();renderHud();sfx("god");toast("⭐ Kỹ năng lên Lv "+(L+1));$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),plusOf(t,i)>=PL_MAX)});
-function renderLock(){const b=$("vlock");if(!b||!vKey)return;const on=ST.lk&&ST.lk[vKey[0]+":"+vKey[1]];b.textContent=on?"🔒 Đã khoá":"🔓 Khoá thẻ"}
+function renderLock(){const b=$("vlock");if(!b||!vKey)return;const on=ST.lk&&ST.lk[vKey[0]+":"+vKey[1]];b.classList.toggle("lkd",!!on);b.textContent=on?"🔒 Đã khoá":"🔓 Khoá thẻ"}
 $("vlock").onclick=()=>{if(!vKey)return;if(!ST.lk)ST.lk={};const k=vKey[0]+":"+vKey[1];if(ST.lk[k])delete ST.lk[k];else ST.lk[k]=1;save();renderLock();toast(ST.lk[k]?"🔒 Thẻ được giữ lại, không bị tái chế":"🔓 Đã mở khoá")};
 function renderVStar(){renderLock();
   const el=$("vstar");if(!el||!vKey)return;const [t,i]=vKey,L=plusOf(t,i),own=(i===10?ST.ex[t]:ST.cnt[t][i])>0,c=cardOf(t,i);
@@ -3350,7 +3378,7 @@ const lk=(t,i)=>!!(ST.lk&&ST.lk[t+":"+i]);
 function hlDup(){const o=[];xmS();THEMES.forEach((T,t)=>{T.cards.forEach(c=>{const n=ST.cnt[t][c.i]-(lk(t,c.i)?0:1);if(n>0&&!lk(t,c.i))o.push([t,c.i,n,c.r])});const n=ST.ex[t]-1;if(n>0&&!lk(t,10))o.push([t,10,n,3])});XT.cards.forEach(c=>{const n=ST.cnt[10][c.i]-1;if(n>0&&!lk(10,c.i))o.push([10,c.i,n,c.r])});return o}
 function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#hall .hltabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   if(tab==="pw"){const rows=hlRank(),rk=rows.findIndex(x=>x.me)+1;
-    B.innerHTML=`<p class="note">Chiến Lực = tổng sức mạnh 6 thẻ mạnh nhất (đã tính cấp đập) + 120 × số trận thắng tuần này (${h.ww}). Thưởng theo hạng, nhận 1 lần/tuần.</p>`+rows.map((x,k)=>`<div class="hlr${x.me?" mine":""}"><span class="n">${k+1}</span><b>${x.n}</b><em>${x.p}</em></div>`).join("")+`<button class="cta" id="hlClaim" ${h.wc?"disabled":""}>${h.wc?"Đã nhận tuần này":`Nhận thưởng hạng ${rk}: +${hlRw(rk)} 💎`}</button>`;
+    const mx=Math.max(...rows.map(x=>x.p));B.innerHTML=`<p class="note">Chiến Lực = tổng sức mạnh 6 thẻ mạnh nhất (đã tính cấp đập) + 120 × số trận thắng tuần này (${h.ww}). Thưởng theo hạng, nhận 1 lần/tuần.</p><div class="hrk">`+rows.map((x,k)=>`<div class="hlr rk${x.me?" mine":""}"><span class="md m${k<3?k+1:0}">${k+1}</span><div class="rkm"><b>${x.n}</b><div class="pbar"><i style="width:${Math.round(x.p/mx*100)}%"></i></div></div><em>${x.p}</em></div>`).join("")+`</div><button class="cta claim" id="hlClaim" ${h.wc?"disabled":""}>${h.wc?"✓ Đã nhận tuần này":`🏆 Nhận thưởng hạng ${rk}: +${hlRw(rk)} 💎`}</button>`;
     $("hlClaim").onclick=()=>{const r=hlRank().findIndex(x=>x.me)+1,g=hlRw(r);ST.dia+=g;h.wc=1;save();renderHud();toast("🏆 Hạng "+r+": +"+g+" 💎");hlRender("pw")}}
   else if(tab==="bs"){const nm=HL_BOSS[dayNo()%6];
     B.innerHTML=`<div class="bsp" style="background-position:${(dayNo()%6)*20}% 0"></div><p class="note">Boss hôm nay: <b>${nm}</b> — HP gấp 2.2 lần, dùng kỹ năng Hoá Thần diện rộng. Không cần hạ gục: gây 20% HP +20💎, 50% +25💎, hạ gục +35💎 (tổng 80💎/ngày). Còn ${2-h.bn} lượt thử hôm nay. Mốc cao nhất đã đạt: ${h.bt}/3.</p><button class="cta" id="hlBoss" ${h.bn>=2?"disabled":""}>🐉 Khiêu chiến</button>`;
