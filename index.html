@@ -105,6 +105,10 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 .hltabs{display:flex;gap:6px;margin-bottom:10px}.hltabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid #ffffff25;background:#ffffff0d;color:#fff;font-size:.78rem}.hltabs button.on{background:#ffd16626;border-color:#ffd166}
 .hlr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#ffffff0a;margin:4px 0;text-align:left;font-size:.82rem}.hlr.mine{background:#ffd16622;outline:1px solid #ffd166}.hlr b{flex:1}.hlr em{font-style:normal;color:#ffd166}.hlr .n{width:22px;opacity:.7}
 .hlp .note{font-size:.74rem;opacity:.8;margin:6px 0}.hlp .cta{width:100%;margin-top:8px}
+.skfl{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 25%,var(--fc) 140%);mix-blend-mode:screen;animation:skfl .9s ease-out forwards}.skfl.ev{background:radial-gradient(circle at 50% 45%,#fff8 0%,var(--fc) 70%);animation-duration:1.4s}@keyframes skfl{0%{opacity:0}18%{opacity:.75}100%{opacity:0}}
+.skbn{border-color:var(--fc,#ffd166)!important;box-shadow:0 0 30px var(--fc,#ffd166)!important}.skbn.ev{padding:12px 26px 12px 14px;font-size:1.2em;background:linear-gradient(90deg,#2a1500e6,#7a3a00e6,#2a1500e6)}.skbn.ev b{font-size:1.3rem;letter-spacing:.03em}
+#duel .amb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.7}
+@keyframes mpop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}.hlp,.mbp,#d-rules .rb,#d-res .rb,#d-conf .rb{animation:mpop .28s cubic-bezier(.2,.9,.3,1.1)}
 .skic{display:inline-block;border-radius:50%;background:url(art/skill-atlas.webp);background-size:900% 800%;vertical-align:middle;margin-right:6px;flex:none}.dc .fl.stt{color:#ffb3f0;font-size:1rem}
 .dc .fl.dmg{color:#ff6b6b;font-size:1.5rem}.dc .fl.heal{color:#6bff9a}.dc .fl.shd,.dc .fl.sh{color:#7ad0ff}.dc .fl.en{color:#ffe27a}
 @keyframes dfl{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-34px)}}
@@ -3265,7 +3269,7 @@ async function dDoAttack(side,kind){
   D.atk={k:kind,T:kind==="s"?T:"hit",col};
   await dLunge(side,kind);
   if(kind==="s"&&T!=="heal"&&T!=="shield"&&T!=="buff"){const a=dCtr(side+"a"),b=dCtr(duFoe(side)+"a");if(a&&b){dOrbFly(a,b,col,.28);await dwait(280)}}
-  if(kind==="s"&&sxA){dBanner(side,sxA);await dwait(750)}
+  if(kind==="s"&&sxA){dBanner(side,sxA,au.c.ev);await dwait(au.c.ev?1100:750)}
   duAttack(side,kind);
   if(await dAfter())return;
   await dwait(900);
@@ -3339,6 +3343,11 @@ $("hlBtn").onclick=hlOpen;$("hlClose").onclick=hlClose;$("hall").querySelector("
 function duBossSetup(){const h=hlS();h.bn++;const T=THEMES[dayNo()%10],ex=T.ex,nm=HL_BOSS[dayNo()%5];
   const bc=Object.assign({},ex,{ev:1,n:nm,a:Math.round(ex.a*1.5),d:Math.round(ex.d*1.4),l:Math.round(ex.l*1.5)});const u=duUnit(bc);u.max=u.hp=Math.round(duMax(bc)*2.2);u.en=3;u.boss=1;
   D.s.o.act=u;D.boss={u,max:u.max,nm};D.oname=nm}
+
+(function(){const cv=document.createElement("canvas");cv.className="amb";dEl.insertBefore(cv,dEl.firstChild);const x=cv.getContext("2d");let W=0,H=0;const P=Array.from({length:38},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.02+Math.random()*.05,s:Math.random()*6,h:Math.random()<.5?45:190}));
+function fit(){W=cv.width=dEl.clientWidth||300;H=cv.height=dEl.clientHeight||500}
+function tick(t){if(dEl.classList.contains("on")&&!reduce){if(cv.width!==dEl.clientWidth||cv.height!==dEl.clientHeight)fit();x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v/60;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const px=(p.x+Math.sin(t/1800+p.s)*.02)*W,py=p.y*H,a=.25+.35*Math.sin(t/700+p.s);x.fillStyle=`hsla(${p.h},90%,70%,${Math.max(0,a)})`;x.beginPath();x.arc(px,py,p.r,0,6.3);x.fill()})}requestAnimationFrame(tick)}
+requestAnimationFrame(tick)})();
 function dStart(){
   const pc=duPlayerCards(),oc=duOppCards(pc.cards);
   duNew(pc.cards,oc);duAISetup();if(dBossOn)duBossSetup();D.rewarded=0;D.realN=pc.real;
@@ -3359,7 +3368,8 @@ function dSkillBook(){
   $("d-rules").innerHTML=`<div class="rb sbook"><h2>📖 Sổ Kỹ Năng</h2><div class="sbl">${rows.join("")}</div><div class="bs"><button data-a="rclose" class="hi">Đóng</button></div></div>`;
   $("d-rules").classList.add("on");
 }
-function dBanner(side,sx){const el=document.createElement("div");el.className="skbn "+side;el.innerHTML=skIcon(sx.ic,54)+`<b>${sx.n}</b>`;dEl.appendChild(el);setTimeout(()=>el.remove(),1500)}
+const SK_COL={burn:"#ff6a2a",poison:"#9be34a",freeze:"#7fd8ff",stun:"#ffe27a",pierce:"#e8eeff",execute:"#ff3b5c",drain:"#d6336c",heal:"#6bff9a",shield:"#7ad0ff",buff:"#ffb347",weaken:"#b18cff",break:"#ff9e5c"};
+function dBanner(side,sx,ev){const col=SK_COL[sx.f[0]]||"#ffd166",fl=document.createElement("div");fl.className="skfl"+(ev?" ev":"");fl.style.setProperty("--fc",col);dEl.appendChild(fl);setTimeout(()=>fl.remove(),ev?1400:900);if(ev)dShake(8);const el=document.createElement("div");el.className="skbn "+side+(ev?" ev":"");el.style.setProperty("--fc",col);el.innerHTML=skIcon(sx.ic,54)+`<b>${sx.n}</b>`;dEl.appendChild(el);setTimeout(()=>el.remove(),1500)}
 function dRules(first){
   $("d-rules").innerHTML=`<div class="rb"><h2>Cách chơi đấu bàn</h2><ol>
   <li><b>Bộ bài</b> 20 lá: tự động hoặc tự xếp ở màn Đấu (mỗi thẻ ≤ 2 bản, UR chỉ 1; tối đa 2 UR và 4 SSR). Mỗi bên bốc 5 lá đầu.</li>
