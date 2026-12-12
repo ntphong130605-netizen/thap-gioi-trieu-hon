@@ -988,7 +988,8 @@ h3.hd.sub{padding-bottom:18px}
 /* v110: khoá chạm UI nền khi đang mở thẻ + nút Bỏ qua mới */
 .imm #tabs,.imm #sethead,.imm #pkpBtn,.imm #sc,.imm #bottom,.imm #hint,.imm .evb,.imm #perks{pointer-events:none!important}
 #skip{touch-action:manipulation}#skip,#skip:active{top:auto!important;right:auto!important;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:42px;padding:0 20px 0 16px;border-radius:21px;border:1px solid rgba(218,178,92,.55);background:rgba(11,20,17,.74);animation:skipP 3.2s ease-in-out infinite;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f4e7c5;font:600 .9rem "Be Vietnam Pro",sans-serif;letter-spacing:.02em;box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;white-space:nowrap}
-#skip::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5l9 7-9 7zM13 5l9 7-9 7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5l9 7-9 7zM13 5l9 7-9 7z'/%3E%3C/svg%3E") center/contain no-repeat}
+#skip::before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4e7c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5h8.5l2.5 2.5-2.5 2.5H7'/%3E%3Cpath d='M9.5 11.5h7.5l3 3-3 3h-5.5'/%3E%3Cpath d='M3 14.5h4.5' opacity='.65'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(218,178,92,.6))}
+#skip{outline:1px solid rgba(218,178,92,.28);outline-offset:-4px;letter-spacing:.05em}
 #skip::after{content:"";position:absolute;inset:-8px -10px}
 #skip:active{animation:none;filter:brightness(1.3);transform:translateX(-50%) scale(.96);border-color:rgba(240,204,118,.9)}@keyframes skipP{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 10px rgba(218,178,92,.1)}50%{box-shadow:0 5px 20px rgba(0,0,0,.55),inset 0 0 18px rgba(218,178,92,.28)}}
 
@@ -1642,12 +1643,13 @@ const pendGod={};
 
 let th=(ST.fav>=0&&ST.fav<10&&ST.fav!==null)?ST.fav:0,phase=0,t0=0,prog=0,auto=false,down=false,startX=0,startY=0,lastX=0,lastY=0,downT=0,moved=0,dragDx=0;
 let beam,blade,camD=0,autoPrev=false,autoFrom=0,autoT=0,ripN=0,ringM,ring2,renderer,scene,cam,packG,body,foilMat,pivot,pts,pv,glow,spec,stars,aura,tearGlow,floorM,backT,pool=[];
-let camZ=8,CAMY=1.9,LOOKY=1.45,PACKY=.35,CARDY=1.55,SC=1.6;
+var camPush=0,camPT=0,prevH=0,prevCZ=0,immT=-9e9,wasImm=false;let camZ=8,CAMY=1.9,LOOKY=1.45,PACKY=.35,CARDY=1.55,SC=1.6;
 let PR=1,fpsN=0,fpsT=0,tearSnd=false,zb=0,stripGeo,scr,scrV=[],cur=0,curF=0,dis=[],info=[],isGod=false,held=0,lockUntil=0,shake=0,px=0,py=0,hover=false,tX=0,tY=0,lastT=0,res={};
 const PK=1.3;
 const easeIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const app=$("app"),busy=()=>phase>=1&&phase<=8;
+try{new MutationObserver(()=>{const on=app.classList.contains("imm");if(on&&!wasImm)immT=performance.now();wasImm=on}).observe(app,{attributes:true,attributeFilter:["class"]})}catch(_){}
 
 // ================= TIỆN ÍCH GIAO DIỆN =================
 let toastT;
@@ -2065,6 +2067,8 @@ function init(){
     const fitm=h<innerHeight*.9&&app.dataset.screen==="home";if(fitm)camZ=Math.max(2.9/(.728*asp),h<320?5.7:6.4);const land=w>innerHeight*1.2&&innerHeight<=520;if(land){camZ*=.8;cam.setViewOffset(w,h,(Math.min(.34*w,260)-80)/2,0,w,h)}else cam.clearViewOffset();cam.updateProjectionMatrix();
     const vh=.728*camZ,vw=vh*asp;SC=Math.min(.6*vh/CH,.88*vw/CW);
     CARDY=LOOKY+.04*vh;PACKY=LOOKY-PK+.1;
+    if(app.classList.contains("imm")&&performance.now()-immT<600&&prevH&&Math.abs(h-prevH)>8){camPush=Math.max(-2,Math.min(8,h*prevCZ/prevH-camZ));camPT=performance.now()}
+    prevH=h;prevCZ=camZ;
   };
   window.__size=size;size();addEventListener("resize",size);try{new ResizeObserver(size).observe(wrap)}catch(e){}
 
@@ -2366,7 +2370,7 @@ function loop(now){
   // máy quay: thị sai nhẹ + rung
   shake*=Math.pow(.02,dt/1000);
   cam.position.x=lerp(cam.position.x,(phase<=1&&(down||hover)?px*.3:0),1-Math.exp(-dt/260))+(Math.random()-.5)*shake;
-  {const _s=$("stage");if(_s.clientWidth!==window.__lw||_s.clientHeight!==window.__lh)window.__size&&window.__size()}cam.position.y=CAMY+(Math.random()-.5)*shake;camD+=((phase<=1?prog*.5:0)-camD)*(1-Math.exp(-dt/140));cam.position.z=camZ-camD;cam.lookAt(0,LOOKY,0);
+  {const _s=$("stage");if(_s.clientWidth!==window.__lw||_s.clientHeight!==window.__lh)window.__size&&window.__size()}cam.position.y=CAMY+(Math.random()-.5)*shake;camD+=((phase<=1?prog*.5:0)-camD)*(1-Math.exp(-dt/140));{const _k=Math.min(1,(performance.now()-camPT)/1100),_e=1-Math.pow(1-_k,3);cam.position.z=camZ-camD+camPush*(1-_e)}cam.lookAt(0,LOOKY,0);
   if(beam&&phase>=2)beam.material.opacity*=Math.pow(.03,dt/1000);
   floorM.material.opacity=.55+Math.sin(s*1.6)*.12;ringM.material.opacity=.45+Math.sin(s*2.2)*.2;ring2.material.opacity=.3+Math.sin(s*1.4+1)*.15;ringM.rotation.z+=dt*.0003;ring2.rotation.z-=dt*.00018;
 
