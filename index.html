@@ -3229,6 +3229,7 @@ function dInfo(){
   const sx=skNow(c);
   if(sx){const k=SKX[c.t+":"+c.i].k;el.innerHTML=`<b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i>${c.ev?' <i class="chip r3">HOÁ THẦN</i>':""} <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}${u.cdl>0?" · hồi "+u.cdl:""}${duSyn(u)?" · cộng hưởng +"+Math.round(duSyn(u)*100)+"% Linh":""}</span><p>${skIcon(sx.ic,34)}<b>${sx.n}</b> (⚡${DU_COST[c.r]} · hồi ${sx.c} lượt · ${k==="aoe"?"diện rộng":"1 mục tiêu"}): ${sx.d}<br><small>${sx.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" · ")}</small></p>`}
   else el.innerHTML=`<b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i> <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}</span><p><b>${c.sk[0]}</b> (⚡${DU_COST[c.r]}): ${c.sk[1]}</p>`;
+  {const st=[];if(u.stun>0)st.push(u.fz?"❄️ Đóng băng (mất lượt)":"💤 Choáng (mất lượt)");if(u.bn>0)st.push("♨️ Bỏng "+u.bn+" lượt (−7% máu/lượt)");if(u.ps>0)st.push("☠️ Độc "+u.ps+" lượt (−5%/lượt)");if(u.wk>0)st.push("⬇️ Suy yếu "+u.wk+" lượt (−25% sát thương)");if(u.br>0)st.push("💥 Vỡ giáp "+u.br+" lượt (+25% sát thương nhận)");if(u.sh>0)st.push("🛡 Khiên "+u.sh);if(u.bf>0)st.push("🔥 Tăng lực");if(st.length)el.innerHTML+=`<p style="color:#ffb3f0"><small>${st.join(" · ")}</small></p>`}
   el.classList.add("on");
 }
 function dBar(){
