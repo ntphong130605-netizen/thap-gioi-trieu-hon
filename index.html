@@ -111,6 +111,7 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 @keyframes mpop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}.hlp,.mbp,#d-rules .rb,#d-res .rb,#d-conf .rb{animation:mpop .28s cubic-bezier(.2,.9,.3,1.1)}
 .hlh{margin:-16px -16px 10px;height:110px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,transparent 40%,#0c0824 100%),url(art/hall-bg.webp) center/cover;display:flex;align-items:flex-end;justify-content:center}.hlh h2{margin:0 0 6px;text-shadow:0 2px 10px #000,0 0 18px #000}
 .skl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;padding:4px 2px}.skl .cta{width:auto;padding:6px 10px;font-size:.72rem;margin:0}.skl em{font-style:normal;color:#ffd166}
+.hic{position:absolute;left:3px;top:3px;z-index:2;margin:0!important;border:1px solid #ffd166}
 .skic{display:inline-block;border-radius:50%;background:url(art/skill-atlas.webp);background-size:900% 800%;vertical-align:middle;margin-right:6px;flex:none}.dc .fl.stt{color:#ffb3f0;font-size:1rem}
 .dc .fl.dmg{color:#ff6b6b;font-size:1.5rem}.dc .fl.heal{color:#6bff9a}.dc .fl.shd,.dc .fl.sh{color:#7ad0ff}.dc .fl.en{color:#ffe27a}
 @keyframes dfl{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-34px)}}
@@ -3191,6 +3192,7 @@ function dcHTML(u,z,o){
   return `<div class="dc r${c.r}${sel} ${o.cls||""}" data-z="${z}" style="--bc:${DU_BC[c.r]};${a?"background-image:url("+a+")":""}">${a?"":`<span class="emo">${c.e}</span>`}
   <i class="en">${u.en?"⚡"+u.en:""}</i><b class="st">${u.stun>0?(u.fz?"❄️":"💤"):""}${u.sh>0?"🛡":""}${u.bf>0?"🔥":""}${u.bn>0?"♨️":""}${u.ps>0?"☠️":""}${u.wk>0?"⬇️":""}${u.br>0?"💥":""}</b>
   ${o.cost?`<em class="cs">⚡${DU_COST[c.r]}</em>`:""}
+  ${o.hand&&skxOf(c)?skIcon(skNow(c).ic,22).replace('class="skic"','class="skic hic"'):""}
   <span class="nm">${c.n}</span><div class="hpb"><u style="width:${pc}%"></u></div><small class="hv">${o.hand?`${c.a}·${c.d}·${c.l}`:Math.max(0,u.hp)+"/"+u.max}</small></div>`;
 }
 function dRender(){
