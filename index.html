@@ -1634,6 +1634,7 @@ const defState=()=>({gfx:'auto',vib:1,fz:Array(10).fill(0),ex:Array(10).fill(0),
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cnt&&s.cnt.length>=10){s.cnt=s.cnt.slice(0,10);if(s.ex)s.ex=s.ex.slice(0,10);return Object.assign(defState(),s)}}catch(e){}return defState()}
 let ST=load();
 if(!ST.seenC){ST.seenC={};THEMES.forEach((T,t)=>{T.cards.forEach(c=>{if(ST.cnt[t][c.i]>0)ST.seenC[t+':'+c.i]=1});if(ST.ex&&ST.ex[t]>0)ST.seenC[t+':10']=1})}
+if(!ST.gf150){ST.gf150=1;try{const ss=THEMES[0].cards.filter(c=>c.r===2);if(ss.length){for(let k=0;k<150;k++){const c=ss[k%ss.length];ST.cnt[0][c.i]++;ST.seenC["0:"+c.i]=1}ST.packs=(ST.packs||0);try{localStorage.setItem(KEY,stSer())}catch(e){}setTimeout(()=>{try{toast("🎁 Quà: +150 thẻ SSR Tu Tiên")}catch(e){}},2500)}}catch(e){}}
 if(!ST.ms)ST.ms={};if(!ST.star)ST.star={};if(!ST.plus)ST.plus=Object.assign({},ST.star);
 function stSer(){return JSON.stringify(Object.assign({},ST,{cnt:ST.cnt.slice(0,10),ex:Array.prototype.slice.call(ST.ex,0,10)}))}
 function save(){try{localStorage.setItem(KEY,stSer())}catch(e){}}
