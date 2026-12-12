@@ -1304,7 +1304,7 @@ h3.hd.sub{padding-bottom:18px}
     <div id="d-conf"><div class="rb"><h2>Bỏ trận?</h2><p>Bỏ cuộc sẽ tính là thua.</p><div class="bs"><button data-a="cno">Ở lại</button><button data-a="cyes">Bỏ cuộc</button></div></div></div>
   </div>
 
-<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on">⚔️ Chiến Lực</button><button data-t="bs">🐉 Boss</button><button data-t="rc">♻️ Tái chế</button><button data-t="ch">🎯 Tuần</button></div><div id="hlBody"></div></div></div>
+<div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on">⚔️ Chiến Lực</button><button data-t="bs">🐉 Boss</button><button data-t="rc">♻️ Tái chế</button><button data-t="ch">🎯 Tuần</button><button data-t="nw">🆕</button></div><div id="hlBody"></div></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
  <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
   <div class="mbtabs" id="mbAuthTabs"><button data-a="in" class="on" type="button">Đăng nhập</button><button data-a="up" type="button">Đăng ký</button></div>
@@ -1329,7 +1329,7 @@ h3.hd.sub{padding-bottom:18px}
     <button class="av" id="avBtn" aria-label="Hồ sơ"><span class="lv" id="lvB">1</span></button>
     <div class="me"><b id="pname">Lữ khách</b><div class="xp"><i id="xpb" style="width:0"></i></div></div>
     <div class="sp"></div>
-    <button class="mute" id="hlBtn" aria-label="Sảnh Thập Giới" type="button">🏯</button>
+    <button class="mute" id="hlBtn" aria-label="Sảnh Thập Giới" type="button">🏯<b class="dot" id="hlDot"></b></button>
     <button class="mute" id="mbBtn" aria-label="Hòm thư" type="button">✉️<b class="dot" id="mbDot"></b></button>
     <div class="dchip" aria-live="polite"><svg class="gm big" viewBox="0 0 24 24"><use href="#i-gem"/></svg><b id="dia">0</b><button id="plus" aria-label="Nạp kim cương">+</button></div>
   </header>
@@ -3349,12 +3349,14 @@ function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#h
   else if(tab==="ch"){const C=[["aoe","Chấn Động Thập Giới","Tung 10 kỹ năng diện rộng",10,120],["bu","Hỏa Diễm Phản Phệ","Gây Bỏng 15 lần",15,120],["nu","Bản Lĩnh Tán Tu","Thắng 3 trận không dùng thẻ UR",3,150],["up","Tinh Luyện Đạo Pháp","Luyện kỹ năng 2 lần",2,150]];
     B.innerHTML=`<p class="note">Thử thách tuần (làm mới mỗi tuần).</p>`+C.map(([k,n,d,g,r])=>{const v=Math.min(g,h[k]|0),ok=v>=g,got=h.cl[k];return `<div class="hlr"><b>${n}<br><small style="font-weight:400;opacity:.75">${d} — ${v}/${g}</small></b>${got?"<em>✓</em>":`<button class="cta sec" data-ch="${k}" style="width:auto;margin:0;padding:6px 10px" ${ok?"":"disabled"}>+${r}💎</button>`}</div>`}).join("");
     B.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const c=C.find(x=>x[0]===b.dataset.ch);if(!c||h.cl[c[0]]||(h[c[0]]|0)<c[3])return;h.cl[c[0]]=1;ST.dia+=c[4];save();renderHud();toast("🎯 +"+c[4]+" 💎");hlRender("ch")})}
+  else if(tab==="nw"){ST.nv=2;save();$("hlDot").style.display="none";
+    B.innerHTML=`<div class="hln">${[["⚔️","Kỹ năng riêng cho thẻ SSR/UR","Xem trong màn xem thẻ (kéo xuống dưới tên) hoặc nút 📖 Kỹ năng khi đấu. UR đánh diện rộng, thẻ Hoá Thần (+10) dùng chiêu mạnh hơn."],["⭐","Luyện kỹ năng","Dùng thẻ trùng + 💎 để nâng kỹ năng Lv1→Lv5, tăng sát thương."],["🔥","Hồi chiêu & trạng thái","Bỏng, độc, đóng băng, vỡ giáp, hút máu, trảm sát…"],["😌","3 độ khó + sự kiện sân","Nút ⚙️ trên bàn đấu. Mỗi trận có thể có sự kiện ngẫu nhiên và cộng hưởng đồng hệ."],["🐉","Boss hằng ngày, Chiến Lực, Tái chế","Các tab ngay trong Sảnh này. Khoá 🔒 thẻ để không bị tái chế."]].map(x=>`<div class="hlr"><span style="font-size:1.4rem">${x[0]}</span><b>${x[1]}<br><small style="font-weight:400;opacity:.8">${x[2]}</small></b></div>`).join("")}</div>`}
   else{const d=hlDup(),tot=d.reduce((a,x)=>a+x[2]*HL_REC[x[3]],0),n=d.reduce((a,x)=>a+x[2],0);
     B.innerHTML=`<p class="note">Đổi thẻ trùng (luôn giữ lại 1 bản; thẻ 🔒 khoá ở màn xem thẻ thì không bị tái chế) lấy 💎: S ${HL_REC[0]} · SS ${HL_REC[1]} · SSR ${HL_REC[2]} · UR ${HL_REC[3]}.</p><div class="hlr"><b>${n} thẻ dư</b><em>+${tot} 💎</em></div><button class="cta" id="hlRec" ${n?"":"disabled"}>♻️ Tái chế tất cả thẻ dư</button>`;
     $("hlRec").onclick=()=>{xmS();hlDup().forEach(([t,i,c])=>{if(t===10)ST.cnt[10][i]-=c;else if(i===10)ST.ex[t]-=c;else ST.cnt[t][i]-=c});ST.dia+=tot;save();renderHud();try{renderAll()}catch(e){}toast("♻️ +"+tot+" 💎");hlRender("rc")}}}
 let dBossOn=0;
-function hlOpen(){hlRender("pw");$("hall").classList.add("on")}function hlClose(){$("hall").classList.remove("on")}
-$("hlBtn").onclick=hlOpen;$("hlClose").onclick=hlClose;$("hall").querySelector(".hltabs").onclick=e=>{const b=e.target.closest("button");if(b)hlRender(b.dataset.t)};
+function hlOpen(){hlRender(ST.nv>=2?"pw":"nw");$("hall").classList.add("on")}function hlClose(){$("hall").classList.remove("on")}
+$("hlDot").style.display=ST.nv>=2?"none":"block";$("hlBtn").onclick=hlOpen;$("hlClose").onclick=hlClose;$("hall").querySelector(".hltabs").onclick=e=>{const b=e.target.closest("button");if(b)hlRender(b.dataset.t)};
 function duBossSetup(){const h=hlS();h.bn++;const T=THEMES[dayNo()%10],ex=T.ex,nm=HL_BOSS[dayNo()%5];
   const bc=Object.assign({},ex,{ev:1,n:nm,a:Math.round(ex.a*1.5),d:Math.round(ex.d*1.4),l:Math.round(ex.l*1.5)});const u=duUnit(bc);u.max=u.hp=Math.round(duMax(bc)*2.2);u.en=3;u.boss=1;
   D.s.o.act=u;D.boss={u,max:u.max,nm};D.oname=nm}
