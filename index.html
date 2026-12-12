@@ -985,6 +985,13 @@ h3.hd.sub{padding-bottom:18px}
 #app.wait #tearX{display:block}
 #app.wait #spark{opacity:.5}
 #app.wait #skip{display:none}
+/* v110: khoá chạm UI nền khi đang mở thẻ + nút Bỏ qua mới */
+.imm #tabs,.imm #sethead,.imm #pkpBtn,.imm #sc,.imm #bottom,.imm #hint,.imm .evb,.imm #perks{pointer-events:none!important}
+#skip{touch-action:manipulation}#skip,#skip:active{top:auto!important;right:auto!important;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:42px;padding:0 20px 0 16px;border-radius:21px;border:1px solid rgba(218,178,92,.55);background:rgba(11,20,17,.74);animation:skipP 3.2s ease-in-out infinite;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f4e7c5;font:600 .9rem "Be Vietnam Pro",sans-serif;letter-spacing:.02em;box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+#skip::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5l9 7-9 7zM13 5l9 7-9 7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5l9 7-9 7zM13 5l9 7-9 7z'/%3E%3C/svg%3E") center/contain no-repeat}
+#skip::after{content:"";position:absolute;inset:-8px -10px}
+#skip:active{animation:none;filter:brightness(1.3);transform:translateX(-50%) scale(.96);border-color:rgba(240,204,118,.9)}@keyframes skipP{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 0 10px rgba(218,178,92,.1)}50%{box-shadow:0 5px 20px rgba(0,0,0,.55),inset 0 0 18px rgba(218,178,92,.28)}}
+
 #app.wait #hint{bottom:calc(86px + env(safe-area-inset-bottom,0px));font-size:1.08rem;font-weight:700;color:#ffe8a0;letter-spacing:.3px;z-index:6}
 /* v88 home layout: free area for the 3D pack */
 #tabs{display:none!important}
@@ -1272,7 +1279,7 @@ h3.hd.sub{padding-bottom:18px}
       <div id="perks"></div><div class="btns"><button class="cta" id="go">Xé gói</button><button class="cta sec" id="go10">Mở 10 gói</button></div>
       <div id="odds"></div>
     </div>
-    <div id="rui"><div id="cnt"></div><button id="skip">Bỏ qua ⏭</button><div id="cap"></div><div id="rspr"></div><div id="tip"></div></div>
+    <div id="rui"><div id="cnt"></div><button id="skip" type="button">Bỏ qua</button><div id="cap"></div><div id="rspr"></div><div id="tip"></div></div>
   </section>
 
   <section id="coll" class="screen"><div class="panel"><div class="in">
@@ -2167,6 +2174,8 @@ function evOpen(){const E=evS();$("evbox").innerHTML=`<div class="eh"><h3>${EVT.
  <div class="ex">Cách nhận 🏮: mỗi gói mở +1 · thẻ SS +3 · thẻ SSR/UR +6 · thắng ải Tháp Thử Thách +4.</div><div style="padding:10px 14px 0"><button class="cta sec" id="evx" style="width:100%">Đóng</button></div>`;$("evm").classList.add("on")}
 $("evm").onclick=e=>{if(e.target===$("evm")||e.target.id==="evx"){$("evm").classList.remove("on");return}
  const b=e.target.closest("[data-r]");if(!b||b.disabled)return;const E=evS(),k=+b.dataset.r,r=EVT.R.find(x=>x[0]===k);if(!r||E.tk<k||E.cl.includes(k))return;E.cl.push(k);r[3]();save();renderHud();renderPerks();evOpen();toast("🏮 Nhận: "+r[2]);try{sfx("pop")}catch(_){}};
+var _imT=0;document.addEventListener("pointerdown",()=>{if(app.classList.contains("imm"))_imT=performance.now()},true);
+document.addEventListener("click",e=>{if((app.classList.contains("imm")||performance.now()-_imT<450)&&e.target.closest("#evb,#xmb,.evb,#pkpBtn,.scb,.tab,#perks")){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener("click",e=>{if(e.target.closest("#evb"))evOpen()});
 // ================= SỰ KIỆN GIÁNG SINH =================
 const XMV={id:"xm26",name:"Giáng Sinh Triệu Hồn",s:"2026-12-12",e:"2027-01-03",price:40};
