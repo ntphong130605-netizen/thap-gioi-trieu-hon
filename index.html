@@ -144,6 +144,13 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 .rb .bs button{min-width:130px;white-space:nowrap}
 .mbdemo{margin-top:10px;font-size:.78rem;color:#b9aee0;text-align:center}.mbdemo b{color:#ffd166}.mbdemo button{margin-left:6px;border:1px solid #ffd16688;background:#1c1447;color:#ffd166;border-radius:8px;padding:3px 9px;font-size:.74rem}
 .apl{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin-top:4px;border-radius:8px;background:#16103a;font-size:.8rem}.apl small{color:#9a8ec4}
+#scm{position:absolute;inset:0;z-index:94;display:none;align-items:center;justify-content:center;background:rgba(6,3,10,.9);padding:12px;backdrop-filter:blur(4px)}#scm.on{display:flex}
+#scbox{width:min(100%,430px);max-height:94%;overflow:auto;border-radius:20px;background:linear-gradient(#17100a,#0d0714);border:1px solid rgba(255,200,100,.5);box-shadow:0 0 40px rgba(200,60,60,.3);padding:12px 12px 14px;color:#fff}
+.scim{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0}.scim img:first-child{height:210px;filter:drop-shadow(0 0 14px rgba(255,200,100,.55))}.scim img:last-child{height:180px;border-radius:8px;border:1px solid #ffd16688;box-shadow:0 0 16px rgba(160,80,200,.4)}
+.scn{margin:6px 2px;font-size:.8rem;line-height:1.5;color:#e8dcc8;text-align:center}.scn b{color:#ffd166}
+.scks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.scks div{border:1px solid;border-radius:10px;padding:7px 9px;background:#1b1128}.scks small{display:block;font-size:.66rem;color:#bfb4d4;line-height:1.3;margin-top:2px}
+.scb2 .scp{display:inline-block;width:18px;height:26px;background:url(art/sc-pack.webp) center/contain no-repeat;flex:none;filter:drop-shadow(0 0 4px #ffd166)}
+.pchips.four .scb2{grid-column:1/-1}.scb2{background:linear-gradient(90deg,#2a1608,#1a0a24)!important;border-color:#ffd166aa!important}
 .uic{display:inline-block;vertical-align:-.28em;width:1.3em;height:1.3em;background:url(art/ui-icons.webp) no-repeat;background-size:600% 400%;font-style:normal;flex:none}
 .hltabs button i.uic{width:26px;height:26px;display:block;filter:saturate(.75) brightness(.8)}.hltabs button.on i.uic{filter:drop-shadow(0 0 6px #ffd16699)}
 .hli{display:inline-grid;place-items:center;width:44px;flex:none}.hli .uic{width:40px;height:40px}
@@ -1334,7 +1341,7 @@ h3.hd.sub{padding-bottom:18px}
   <div id="cine"><div class="art"></div><div class="rays"></div><div class="vig"></div></div>
   <div id="stage" aria-label="Gói thẻ 3D"></div>
   <div id="flash"></div><div id="cin"></div><div id="shock"></div>
-  <div id="banner"></div><div id="xmm"><div id="xmbox"></div></div><div id="xmr"></div><div id="evm"><div class="eb" id="evbox"></div></div>
+  <div id="banner"></div><div id="scm"><div id="scbox"></div></div><div id="xmm"><div id="xmbox"></div></div><div id="xmr"></div><div id="evm"><div class="eb" id="evbox"></div></div>
   <div id="dkov"><div class="dkb"><div class="dkh"><b>Xếp bộ bài</b><span id="dkn"></span><button id="dkx" aria-label="Đóng">✕</button></div><div class="dkscroll"><h4>Thẻ hỗ trợ · tối đa 6 lá, mỗi loại ≤ 2</h4><div id="dksup"></div><h4>Thẻ nhân vật · mỗi thẻ ≤ 2 bản (UR chỉ 1), tối đa 2 UR và 4 SSR. Chạm để thêm, chạm đủ để bỏ.</h4><div class="grid" id="dkgrid"></div></div><div class="dkf"><button class="cta sec" id="dkauto">Tự động</button><button class="cta sec" id="dkclr">Xóa hết</button><button class="cta" id="dksave">Lưu bộ bài</button></div></div></div>
   <div id="frov"><div class="frhd"><b>👥 Bạn bè</b><button id="frx" aria-label="Đóng">✕</button></div><div id="frtabs"><button data-t="fr" aria-pressed="true">Bạn bè</button><button data-t="find" aria-pressed="false">Tìm người</button></div><div id="frbody"></div></div>
   <div id="duel"><div class="d-top"><button data-a="exitq">✕ Thoát</button><b id="d-turn"></b><button data-a="dif" id="d-dif">⚙️</button><button data-a="skb" id="d-skb">📖 Kỹ năng</button><button data-a="rules">Luật</button></div>
@@ -2236,7 +2243,7 @@ function fmtT(ms){ms=Math.max(0,ms);const m=Math.ceil(ms/6e4),h=Math.floor(m/60)
 function renderPerks(){const el=$("perks");if(!el)return;freeTick();const pt=ST.pity||0,sp=spotT(),T=THEMES[sp];
   const pct=Math.min(100,pt/PITY_HARD*100),soft=pt>=PITY_SOFT;
   const fr=ST.freeN>0,left=FREE_H-(Date.now()-ST.freeT);
-  el.innerHTML=`<div class="pchips${evOn()&&(xmOn()||xmOwned())?" three":evOn()||xmOn()||xmOwned()?" two":""}">${evBanner()}${xmBanner()}<div class="spot${th===sp?" me":""}" id="spot" data-t="${sp}">⭐ <b>${T.tab}</b> · SSR ×2${th===sp?" ✓":""}</div></div><div class="pk-row"><div class="pty${soft?" hot":""}"><div class="pty-t"><span>${soft?"🔥 Tỉ lệ SSR đang tăng":"Bảo hiểm SSR"}</span><b>${pt}/${PITY_HARD}</b></div><div class="pty-b"><i style="width:${pct}%"></i><u style="left:${PITY_SOFT/PITY_HARD*100}%"></u></div></div>
+  el.innerHTML=`<div class="pchips${(evOn()?1:0)+((xmOn()||xmOwned())?1:0)>=2?" three four":evOn()||xmOn()||xmOwned()?" three":" two"}">${evBanner()}${xmBanner()}${scBanner()}<div class="spot${th===sp?" me":""}" id="spot" data-t="${sp}">⭐ <b>${T.tab}</b> · SSR ×2${th===sp?" ✓":""}</div></div><div class="pk-row"><div class="pty${soft?" hot":""}"><div class="pty-t"><span>${soft?"🔥 Tỉ lệ SSR đang tăng":"Bảo hiểm SSR"}</span><b>${pt}/${PITY_HARD}</b></div><div class="pty-b"><i style="width:${pct}%"></i><u style="left:${PITY_SOFT/PITY_HARD*100}%"></u></div></div>
   <button class="frb${fr?" on":""}" id="frb" ${fr&&phase===0?"":"disabled"}>${fr?"🎁 Gói miễn phí ×"+ST.freeN:"🎁 "+fmtT(left)}</button></div>`}
 setInterval(()=>{if(phase===0&&$("perks")&&app.dataset.screen==="home")renderPerks()},20000);
 const BADGES=[["p1","🎴","Tân Binh","Mở 1 gói",()=>ST.packs>=1,20],["p10","📦","Săn Thẻ","Mở 10 gói",()=>ST.packs>=10,50],["p50","🔥","Nghiện Gói","Mở 50 gói",()=>ST.packs>=50,150],["p150","🌋","Thần Gói","Mở 150 gói",()=>ST.packs>=150,400],
@@ -2319,6 +2326,17 @@ const xmLeft=()=>Math.max(0,Math.ceil((new Date(XMV.e+"T00:00:00")-Date.now())/8
 function xmPick(){const x=xmS(),R=Math.random();x.pity=(x.pity|0)+1;
   if(R<.001){x.pity=0;return 10}
   if(R<.135)return[7,8,9][rnd2(3)];if(R<.45)return[3,5,6][rnd2(3)];return[0,1,2,4][rnd2(4)]}
+/* ===== PACK GIỚI HẠN: TỨ CỰC CHÍ TÔN ===== */
+const SCV={id:"sc26",name:"Tứ Cực Chí Tôn",soon:true};
+const SCK=[["Nhân Vương","#d9b45a","Hoàng đế áo đen thêu vàng, rồng xanh ngọc hộ thân."],["Ma Đế","#a06bd8","Chúa tể bóng tối, khí tím cuộn quanh rùa đen và rắn."],["Chân Thần","#f3e3a0","Nữ thần tóc bạc áo vàng kim, hổ trắng kề bên."],["Yêu Chủ","#f08aa8","Nữ chủ tóc hồng, phượng hoàng đỏ bay quanh váy lụa."]];
+function scBanner(){return `<button class="evb scb2" id="scb2" type="button"><i class="scp"></i> <span><b>${SCV.name}</b><br><span class="evd">${SCV.soon?"sắp ra mắt":"giới hạn"}</span></span></button>`}
+function scOpen(){$("scbox").innerHTML=`<div class="xh"><h3>${SCV.name}</h3><button class="xcl" data-a="close" aria-label="Đóng" type="button">✕</button></div>
+ <div class="scim"><img src="art/sc-pack.webp" alt="Vỏ gói Tứ Cực Chí Tôn"><img src="art/sc-back.jpg" alt="Mặt sau thẻ"></div>
+ <p class="scn"><b>GÓI GIỚI HẠN</b> · bộ sưu tập đặc biệt<br>Bốn vị chí tôn, bốn thần thú thượng cổ, những lá thẻ mạnh hơn cả UR.</p>
+ <div class="scks">${SCK.map(k=>`<div style="border-color:${k[1]}"><b style="color:${k[1]}">${k[0]}</b><small>${k[2]}</small></div>`).join("")}</div>
+ <div class="xnote">${SCV.soon?"<b>Sắp ra mắt.</b> Vỏ gói và mặt sau thẻ đã xong, đang hoàn thiện thẻ nhân vật, thần thú và hợp nhất.":""}</div>`;$("scm").classList.add("on")}
+$("scm").onclick=e=>{if(e.target===$("scm")||e.target.closest('[data-a="close"]'))$("scm").classList.remove("on")};
+document.addEventListener("click",e=>{if(e.target.closest("#scb2"))scOpen()});
 function xmBanner(){if(!xmOn()&&!xmOwned())return"";const x=xmS(),fr=xmOn()&&x.last!==xmDay();
   return `<button class="evb xmb" id="xmb" type="button">🎄 <span><b>${XMV.name}</b><br><span class="evd">${xmOn()?"còn "+xmLeft()+" ngày":"đã kết thúc"}</span>${fr?" <em>🎁</em>":""}</span><div class="evp"><i style="width:${xmOwned()/11*100}%"></i></div><b>${xmOwned()}/11</b></button>`}
 function xmOpenPacks(n,free){const x=xmS();if(!xmOn()){toast("Sự kiện đã kết thúc");return}
