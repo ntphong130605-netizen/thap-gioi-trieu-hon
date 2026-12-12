@@ -3083,7 +3083,7 @@ function duSkillX(side,u,t,sx,v){
   if(u.c.bks)v+=Math.round(t.c.d*.12*DU_DM);
   const tg=aoe?[t,...F.bench.slice()]:[t];let tot=0;if(side==="p"&&aoe)hlS().aoe=(hlS().aoe|0)+1;
   tg.forEach((x,k)=>{
-    let d=v*pm*(k?.6:1)*(D.evn===3&&D.n>=4?1.25:1);
+    let d=v*pm*(k?.6:1)*(D.evn===3&&D.n>=4?1.25:1)*(side==="p"?(D.f.md==="r"?1.35:D.f.md==="c"?.85:1):1);
     if(fx.includes("execute")&&x.hp<x.max*.35)d*=2;
     if(fx.includes("pierce"))d*=1.1;
     tot+=duHurt(fo,x,Math.round(d),fx.includes("pierce"));if(side==="p"&&fx.includes("burn"))hlS().bu=(hlS().bu|0)+1;
@@ -3110,7 +3110,7 @@ function duAttack(side,kind){
   D.log=`${c.n} dùng «${name}»`;
   if(kind==="n"){duHurt(duFoe(side),t,duBase(u,t,"n"))}
   else{
-    u.en-=cost;const v=duBase(u,t,"s"),sx0=skNow(c);if(sx0){duSkillX(side,u,t,sx0,v);u.cdl=Math.max(1,sx0.c+(duSideOf(u)==="o"&&!u.boss?DU_DIF[difv()].cd:0))}else{const T=skType(c.sk[1]);
+    u.en-=cost;const v=duBase(u,t,"s"),sx0=skNow(c);if(sx0){duSkillX(side,u,t,sx0,v);u.cdl=Math.max(1,sx0.c+(duSideOf(u)==="o"&&!u.boss?DU_DIF[difv()].cd:0))-(side==="p"&&D.f.md==="r"?1:0);if(u.cdl<0)u.cdl=0}else{const T=skType(c.sk[1]);
     if(T.k==="aoe"){duHurt(duFoe(side),t,Math.round(v*.8));F.bench.slice().forEach(b=>{duHurt(duFoe(side),b,Math.round(v*.3))});if(T.stun){t.stun=1;duEv(duPos(duFoe(side),t),"stun",0)}}
     else if(T.k==="stun"){duHurt(duFoe(side),t,Math.round(v*.9));t.stun=1;duEv(duPos(duFoe(side),t),"stun",0)}
     else if(T.k==="heal"){const h=c.l*3+30;[u,...S.bench].forEach((x,k)=>{const g=Math.min(x.max-x.hp,k?Math.round(h/2):h);if(g>0){x.hp+=g;duEv(duPos(side,x),"heal",g)}});duHurt(duFoe(side),t,Math.round(v*.4))}
@@ -3248,6 +3248,7 @@ function dBar(){
       B.push(["en","Gắn ⚡"+(D.f.en?" (đã dùng)":""),0,!!D.f.en]);
       if(z==="pa"){
         B.push(["atkn","Đánh thường",0,u.stun>0]);
+        if(D.n>=6&&!D.f.md){B.push(["rage","🔥 Dẫn Nộ"+((D.rg|0)>=2?" (hết)":""),0,(D.rg|0)>=2||u.hp<5]);B.push(["calm","🌫️ Ngưng Khí",0,false])}
         const cost=DU_COST[u.c.r];B.push(["atks","Kỹ năng ⚡"+cost+(u.cdl>0?" · hồi "+u.cdl:""),1,u.stun>0||u.en<cost||u.cdl>0]);
       }else B.push(["rt","Rút lui −1⚡",0,!!D.f.rt||!D.s.p.act||D.s.p.act.en<1]);
     }
@@ -3408,6 +3409,7 @@ function dRules(first){
   <li><b>Sân</b>: 1 thẻ chính (đang đánh) + tối đa 3 thẻ băng ghế (chờ). Hạ thẻ đối thủ để lấy <b>thẻ thưởng</b>; lấy đủ 3 là thắng.</li>
   <li><b>Mỗi lượt</b>: bốc 1 lá → đặt tối đa 2 thẻ ra băng ghế → gắn 1 năng lượng ⚡ lên thẻ bất kỳ → <b>đánh</b> (đánh xong là hết lượt).</li>
   <li><b>Đánh thường</b> không tốn năng lượng. <b>Kỹ năng</b> mạnh hơn nhiều, tốn ⚡ 1/2/3/4 theo S/SS/SSR/UR.</li>
+  <li><b>Linh Khí Chi Đỉnh</b> (từ lượt 6): 🔥 Dẫn Nộ (tốn 20% máu, kỹ năng +35%, hồi chiêu −1, tối đa 2 lần/trận) hoặc 🌫️ Ngưng Khí (khiên 15% máu, giải 1 debuff, kỹ năng −15%).</li>
   <li><b>Độ khó</b>: nút ⚙️ trên cùng (đổi lúc chuẩn bị): Dễ 😌 / Thường / Khó 🔥, thưởng ×0.75 / ×1 / ×1.4. <b>Sự kiện sân đấu</b> ngẫu nhiên hiện cạnh số lượt. <b>Cộng hưởng</b>: mỗi thẻ cùng hệ trên sân +6% Linh cho thẻ ra trận.</li>
   <li><b>SSR/UR có kỹ năng riêng</b>: SSR đánh 1 mục tiêu, UR đánh diện rộng (cả băng ghế). Kỹ năng có <b>hồi chiêu</b> vài lượt. Thẻ <b>Hoá Thần (+10)</b> dùng kỹ năng mạnh hơn. Hiệu ứng: ♨️ bỏng, ☠️ độc, ⬇️ suy yếu, 💥 vỡ giáp, ❄️ đóng băng, 🩸 hút máu, ⚔️ trảm sát (gấp đôi nếu địch dưới 35% máu), 🗡️ xuyên khiên.</li>
   <li><b>Rút lui</b>: đổi thẻ chính với thẻ băng ghế, tốn 1⚡ của thẻ chính, 1 lần/lượt.</li>
@@ -3434,6 +3436,10 @@ dEl.addEventListener("click",async e=>{
     if(D.turn!=="p"||D.phase!=="main")return;
     if(a==="sup"&&z[0]==="h"){if(duSupport("p",+z.slice(1))){const id=u.sup;D.sel=null;D.atk={k:"n",T:"hit"};sfx(id==="s0"?"d_draw":id==="s1"?"d_heal":id==="s2"?"d_en":id==="s3"?"swish":"d_buff");if(id==="s0")D.drawn=D.s.p.hand.length-1;dRender();dFx()}else toast("Không dùng được thẻ này lúc này");return}
     if(a==="evo"&&z[0]==="h"){const tg=duEvoTargets("p",u);if(tg.length){D.evo={hi:+z.slice(1)};D.evoZ=tg;D.log="Chạm vào thẻ sáng trên sân để tiến hóa";dRender()}return}
+    if((a==="rage"||a==="calm")&&D.turn==="p"&&!D.busy&&!D.f.md){const au=D.s.p.act;if(!au||D.n<6)return;
+      if(a==="rage"){const c=Math.round(au.hp*.2);if((D.rg|0)>=2||au.hp-c<1)return;au.hp-=c;D.rg=(D.rg|0)+1;D.f.md="r";duEv("pa","stt","−"+c+"🔥Dẫn Nộ");D.log="Dẫn Nộ: mất "+c+" máu, kỹ năng lượt này +35%"}
+      else{au.sh+=Math.round(au.max*.15);["bn","ps","wk","br"].some(k=>{if(au[k]>0){au[k]=0;return true}});D.f.md="c";duEv("pa","shd",Math.round(au.max*.15));D.log="Ngưng Khí: nhận khiên, giải 1 debuff, kỹ năng lượt này −15%"}
+      sfx("d_buff");dRender();dFx();return}
     if(a==="en"&&u){if(duEnergy("p",u)){sfx("d_en");D.log="Gắn năng lượng cho "+u.c.n;dRender();dFx()}return}
     if(a==="rt"&&z[1]==="b"){if(duRetreat("p",+z.slice(2))){D.sel=null;sfx("swish");D.log="Rút lui, đổi thẻ chính";dRender()}return}
     if(a==="atkn"){D.sel=null;await dDoAttack("p","n");return}
