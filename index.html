@@ -2200,7 +2200,7 @@ const xmOwned=()=>(ST.xm&&ST.xm.id===XMV.id)?ST.xm.cnt.slice(0,11).filter(n=>n>0
 const xmBonus=()=>xmOwned()*.01;
 const xmLeft=()=>Math.max(0,Math.ceil((new Date(XMV.e+"T00:00:00")-Date.now())/864e5));
 function xmPick(){const x=xmS(),R=Math.random();x.pity=(x.pity|0)+1;
-  if(x.pity>=60||R<.015){x.pity=0;return 10}
+  if(R<.001){x.pity=0;return 10}
   if(R<.135)return[7,8,9][rnd2(3)];if(R<.45)return[3,5,6][rnd2(3)];return[0,1,2,4][rnd2(4)]}
 function xmBanner(){if(!xmOn()&&!xmOwned())return"";const x=xmS(),fr=xmOn()&&x.last!==xmDay();
   return `<button class="evb xmb" id="xmb" type="button">🎄 <span><b>${XMV.name}</b><br><span class="evd">${xmOn()?"còn "+xmLeft()+" ngày":"đã kết thúc"}</span>${fr?" <em>🎁</em>":""}</span><div class="evp"><i style="width:${xmOwned()/11*100}%"></i></div><b>${xmOwned()}/11</b></button>`}
@@ -2223,9 +2223,9 @@ function xmOpen(){const x=xmS(),on=xmOn(),fr=on&&x.last!==xmDay(),own=xmOwned();
   <div class="xs"><span>${on?"Còn "+xmLeft()+" ngày":"Sự kiện đã kết thúc"}</span><span>Sưu tập <b>${own}/11</b></span><span>Đội hình <b>+${Math.round(xmBonus()*100)}%</b></span></div>
   <div class="xbar"><i style="width:${own/11*100}%"></i></div>
   <div class="xg2">${XMC.map((c,i)=>{const n=x.cnt[i];return n>0?`<button class="xc r${c[2]}" data-i="${i}" type="button"><img src="art/xn-${i}.jpg" alt=""><span class="chip r${c[2]}">${RN[c[2]]}</span>${n>1?`<em>×${n}</em>`:""}<b>${c[0]}</b></button>`:`<div class="xc off"><span>?</span><b>${i===10?"UR bí ẩn":"???"}</b></div>`}).join("")}</div>
-  <div class="xnote">Bộ giới hạn <b>11 thẻ</b> (10 thẻ thường + 1 thẻ UR). Đủ 10 thẻ thường: <b>+500 💎</b>. Mỗi thẻ sưu tập <b>+1% chỉ số toàn đội</b> (tối đa +11%, giữ vĩnh viễn). Thẻ trùng đổi ra 💎. Tỉ lệ: UR 1,5% (bảo hiểm 60 gói) · SSR 12% · SS 31,5% · S 55%.</div>
+  <div class="xnote">Bộ giới hạn <b>11 thẻ</b> (10 thẻ thường + 1 thẻ UR). Đủ 10 thẻ thường: <b>+500 💎</b>. Mỗi thẻ sưu tập <b>+1% chỉ số toàn đội</b> (tối đa +11%, giữ vĩnh viễn). Thẻ trùng đổi ra 💎. Tỉ lệ: UR 0,1% · SSR 12% · SS 31,5% · S 56,4%. Thẻ trùng cũng có thể đập (+1…+10) trong mục Sưu tập.</div>
   <div class="xact"><button class="cta sec" data-a="free" type="button" ${fr?"":"disabled"}>🎁 Gói miễn phí hôm nay</button><button class="cta" data-a="p1" type="button" ${on&&ST.dia>=XMV.price?"":"disabled"}>Mở 1 gói · ${XMV.price} 💎</button><button class="cta" data-a="p10" type="button" ${on&&ST.dia>=XMV.price*10?"":"disabled"}>Mở 10 gói · ${XMV.price*10} 💎</button></div>
-  <div class="xpity">Bảo hiểm UR: ${x.pity|0}/60 · Bạn có 💎 ${ST.dia}</div>`;$("xmm").classList.add("on")}
+  <div class="xpity">Tỉ lệ UR: 0,1% mỗi gói · Bạn có 💎 ${ST.dia}</div>`;$("xmm").classList.add("on")}
 function xmGo(n){if(busy()||phase!==0)return;if(app.dataset.screen!=="home")go("home");xmSel={th:th};applyTheme();reset();renderHome();setTimeout(()=>{if(n===10?ST.dia>=XMV.price*10:canOpen())showPick(n,false);else toast("Không đủ 💎")},250)}
 $("xmm").onclick=e=>{if(e.target===$("xmm")){$("xmm").classList.remove("on");return}const b=e.target.closest("[data-a],[data-i]");if(!b)return;const a=b.dataset.a;
   if(a==="close")$("xmm").classList.remove("on");else if(a==="free"||a==="p1"||a==="p10"){$("xmm").classList.remove("on");xmGo(a==="p10"?10:1)}else if(b.dataset.i!=null)xmView(+b.dataset.i)};
@@ -2253,13 +2253,13 @@ function renderCollXm(){
     if(!k)return `<div class="slot off"><span class="sil" style="background-image:url(${a})"></span><span class="rr chip r${c[2]}">${RN[c[2]]}</span>?</div>`;
     return `<button class="slot rf${c[2]}" data-x="${i}" style="border-color:${bc};background-image:url(${a})" aria-label="${c[0]}"><span class="rr chip r${c[2]}">${RN[c[2]]}</span>${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c[0]}</span></button>`}).join("");
   const u=XMC[10];
-  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own10?`<button class="slot rf3" data-x="10" style="border-color:${BORDS[-1][10]};background-image:url(art/xn-10.jpg)" aria-label="${u[0]}"><span class="rr chip r3">UR</span><span class="nm">${u[0]}</span></button>`:`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${u[0]}</h3><p class="note" style="margin:0">${own10?"Đã sở hữu"+(x.cnt[10]>1?" ×"+x.cnt[10]:"")+".":"Thẻ UR chỉ có trong gói Giáng Sinh giới hạn, bảo hiểm sau 60 gói."}</p></div></div>`;
+  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own10?`<button class="slot rf3" data-x="10" style="border-color:${BORDS[-1][10]};background-image:url(art/xn-10.jpg)" aria-label="${u[0]}"><span class="rr chip r3">UR</span><span class="nm">${u[0]}</span></button>`:`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${u[0]}</h3><p class="note" style="margin:0">${own10?"Đã sở hữu"+(x.cnt[10]>1?" ×"+x.cnt[10]:"")+".":"Thẻ UR chỉ có trong gói Giáng Sinh giới hạn, tỉ lệ 0,1% mỗi gói."}</p></div></div>`;
   if($("frows"))$("frows").innerHTML=""}
 
 $("cchips").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;if(b.dataset.x){e.stopImmediatePropagation();xcOn=true;sfx("swish");renderColl()}else xcOn=false},true);
-$("cgrid").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest(".slot[data-x]");e.stopImmediatePropagation();if(b)xmView(+b.dataset.x)},true);
+$("cgrid").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest(".slot[data-x]");e.stopImmediatePropagation();if(b)openViewer(10,+b.dataset.x)},true);
 $("cmile").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest(".xmclaim");e.stopImmediatePropagation();if(!b)return;const x=xmS(),m=+b.dataset.m,r=+b.dataset.r;if(x.rw.includes("m"+m))return;x.rw.push("m"+m);ST.dia+=r;save();renderHud();renderColl();toast("🎄 Nhận +"+r+" 💎");try{sfx("pop")}catch(_){}},true);
-$("exrow").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest("[data-x]");e.stopImmediatePropagation();if(b)xmView(+b.dataset.x)},true);
+$("exrow").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest("[data-x]");e.stopImmediatePropagation();if(b)openViewer(10,+b.dataset.x)},true);
 $("xmr").onclick=e=>{if(e.target===$("xmr")||e.target.closest("[data-a=xx]"))$("xmr").classList.remove("on")};
 document.addEventListener("click",e=>{if(e.target.closest("#xmb"))xmOpen()});
 // ===== TRANG CHỦ: VÒNG 10 CỔNG THẬP GIỚI =====
@@ -2580,9 +2580,9 @@ function renderVStar(){
   st=(l,k,ic)=>`<div class="vsx"><span>${ic} ${l}</span><b>${Math.round(c[k]*m0)}</b>${L<PL_MAX?`<em>→</em><b class="up">${Math.round(c[k]*m1)}</b>`:""}</div>`;
   const stats=`<div class="vsp"><div class="vsg">${st("Công","a","⚔️")}${st("Thủ","d","🛡️")}${st("Linh","l","✨")}</div>`;
   if(L>=PL_MAX){el.innerHTML=eh+pips+stats+`<div class="vsm">✦ ĐÃ TIẾN HOÁ · +${Math.round((m0-1)*100)}% chỉ số</div></div>`;return}
-  const cost=plCost(c,L),have=ST.dia,rate=PL_RATE[L],ok=have>=cost;
-  el.innerHTML=eh+pips+stats+`<div class="vsmt"><div class="${ok?"":"lack"}"><small>Chi phí đập (💎)</small><b>${cost} 💎</b><small style="display:block;opacity:.7">Bạn có ${have} 💎</small></div><div><small>Tỉ lệ thành công</small><b>${rate}%</b></div></div>
-  <button class="vsb" id="vsup" ${ok?"":"disabled"}>🔨 ĐẬP THẺ → +${L+1}${L+1>=PL_MAX?" · TIẾN HOÁ":""}</button></div><div class="vsy">Mỗi lần đập tốn 💎 (S 100 · SS 150 · SSR 200 · UR 500, nhân ×1 ở +1 … ×10 ở +10). Thất bại: mất 💎 nhưng giữ nguyên cấp. Mỗi cấp +${Math.round(PL_PCT*100)}% chỉ số · đạt +${PL_MAX} tiến hoá (+${Math.round(EVO_PCT*100)}%).</div>`;
+  const cost=plCost(c,L),have=ST.dia,pb=(ST.plb&&ST.plb[t+":"+i])|0,rate=Math.min(100,PL_RATE[L]+pb),ok=have>=cost;
+  el.innerHTML=eh+pips+stats+`<div class="vsmt"><div class="${ok?"":"lack"}"><small>Chi phí đập (💎)</small><b>${cost} 💎</b><small style="display:block;opacity:.7">Bạn có ${have} 💎</small></div><div><small>Tỉ lệ thành công</small><b>${rate}%</b>${pb?`<small style="display:block;color:#9df0b0">gồm +${pb}% từ lần xịt</small>`:""}</div></div>
+  <button class="vsb" id="vsup" ${ok?"":"disabled"}>🔨 ĐẬP THẺ → +${L+1}${L+1>=PL_MAX?" · TIẾN HOÁ":""}</button></div><div class="vsy">Mỗi lần đập tốn 💎 (S 100 · SS 150 · SSR 200 · UR 500, nhân ×1 ở +1 … ×10 ở +10). Thất bại: mất 💎, giữ nguyên cấp và +1% tỉ lệ cho lần đập kế tiếp (cộng dồn, thành công thì về 0). Mỗi cấp +${Math.round(PL_PCT*100)}% chỉ số · đạt +${PL_MAX} tiến hoá (+${Math.round(EVO_PCT*100)}%).</div>`;
 }
 let vMode="px";
 function applyVMode(){$("vwrap").classList.toggle("px",vMode==="px");$("vflip").style.display=$("vzoom").style.display=vMode==="px"?"none":"";$("vmode").textContent=vMode==="px"?"🃏 Xem thẻ":"🧍 Mô hình"}
@@ -2771,7 +2771,7 @@ const teamCards=()=>{const cs=ST.team.filter(keyOK).map(k=>effC(cardOf(...k.spli
 const spareOf=(t,i)=>(i===10?ST.ex[t]:ST.cnt[t][i])-1;
 function plSmash(t,i){const c=cardOf(t,i),L=plusOf(t,i);if(L>=PL_MAX)return null;if(!((i===10?ST.ex[t]:ST.cnt[t][i])>0))return null;const cost=plCost(c,L);if(ST.dia<cost)return null;
   ST.dia-=cost;
-  const ok=Math.random()*100<PL_RATE[L];if(ok){if(!ST.plus)ST.plus={};ST.plus[t+":"+i]=L+1}ST.smashes=(ST.smashes|0)+1;save();return{ok,cost,lv:ok?L+1:L}}
+  if(!ST.plb)ST.plb={};const kb=t+":"+i,rt=Math.min(100,PL_RATE[L]+(ST.plb[kb]|0));const ok=Math.random()*100<rt;if(ok){if(!ST.plus)ST.plus={};ST.plus[kb]=L+1;ST.plb[kb]=0}else ST.plb[kb]=(ST.plb[kb]|0)+1;ST.smashes=(ST.smashes|0)+1;save();return{ok,cost,lv:ok?L+1:L}}
 const evoCache={};let evoFr=null;
 function evoCard(t,i,cb){const k=t+":"+i;if(evoCache[k])return cb(evoCache[k]);
   const ld=(s,f)=>{const m=new Image();m.onload=()=>f(m);m.onerror=()=>f(null);m.src=s};
