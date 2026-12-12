@@ -1224,7 +1224,7 @@ h3.hd.sub{padding-bottom:18px}
 #mbx{position:fixed;inset:0;z-index:9000;background:rgba(6,3,20,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
 #mbx.on{display:flex}
 .mbp{position:relative;width:100%;max-width:400px;max-height:86vh;overflow:auto;background:linear-gradient(160deg,#241a52,#130d30);border:1.5px solid #ffd16688;border-radius:20px;padding:20px 16px 16px;box-shadow:0 20px 60px #000a,0 0 30px #ffd16622 inset;color:#efe9ff}
-.mbx-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:1rem;padding:0}
+.mbx-x{z-index:3;position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:1rem;padding:0}
 .mbp h2{margin:0;font-size:1.15rem;color:#ffe08a}.mbp h3{margin:4px 0;font-size:1rem;color:#ffe08a}.mbp p{margin:6px 0 12px;font-size:.82rem;color:#c9bff0;line-height:1.45}
 .mbico{font-size:2.4rem;text-align:center;filter:drop-shadow(0 4px 8px #000a)}#mbLogin,#mbCode{text-align:center}
 .mbp label{display:block;text-align:left;font-size:.78rem;color:#c9bff0}.mbp input{width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid #ffffff30;background:#0d0820;color:#fff;font:inherit;font-size:.95rem;outline:none}.mbp input:focus{border-color:#ffd166}
@@ -1236,6 +1236,11 @@ h3.hd.sub{padding-bottom:18px}
 .mbm{display:flex;gap:10px;align-items:center;padding:10px;margin-bottom:8px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1c}.mbm.done{opacity:.5}.mbm .ic{font-size:1.7rem;flex:none}.mbm .tx{flex:1;min-width:0}.mbm b{display:block;font-size:.88rem;color:#fff}.mbm small{display:block;color:#b7acea;font-size:.74rem;line-height:1.35;margin-top:2px}.mbm em{font-style:normal;color:#ffe08a;font-weight:800;font-size:.8rem}
 .mbm button{flex:none;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:.8rem;color:#2a1700;background:linear-gradient(180deg,#ffe08a,#ffb347)}.mbm.done button{background:#ffffff1a;color:#bbb}
 .mbrow{display:flex;gap:8px;align-items:stretch}.mbrow input{margin-top:12px;text-align:center;letter-spacing:.12em;font-weight:800;text-transform:uppercase}.mbrow .mbbtn{width:auto;padding:0 18px}
+
+.mbtabs button{font-size:.82rem}.mbnote{font-size:.7rem!important;color:#8d83bd!important;margin:12px 0 0!important}
+.mbp textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #ffffff30;background:#0d0820;color:#fff;font:inherit;font-size:.9rem;outline:none;resize:none}
+#mbAdm{display:none}#mbMain.p-adm #mbAdm{display:block}#mbAdm h3{text-align:left}#mbAdm p{margin:2px 0 10px}.mbrow2{display:flex;gap:8px;margin-top:8px}.mbrow2 label{flex:1}
+#aLog{margin-top:10px;font-size:.72rem;color:#a99fd8;text-align:left}#aLog div{padding:5px 0;border-top:1px solid #ffffff14}
 </style>
 </head>
 <body>
@@ -1271,15 +1276,25 @@ h3.hd.sub{padding-bottom:18px}
     <div id="d-conf"><div class="rb"><h2>Bỏ trận?</h2><p>Bỏ cuộc sẽ tính là thua.</p><div class="bs"><button data-a="cno">Ở lại</button><button data-a="cyes">Bỏ cuộc</button></div></div></div>
   </div>
 
-<div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
- <div id="mbLogin"><div class="mbico">📮</div><h2>Đăng nhập hòm thư</h2><p>Đăng nhập để mở hòm thư và nhận quà. Quà và tiến trình lưu trên thiết bị này.</p>
-  <label>Tên đăng nhập hoặc email<input id="mbUser" maxlength="40" autocomplete="off" autocapitalize="none" placeholder="vd: lukhach@email.com"></label>
-  <button class="mbbtn" id="mbIn" type="button">Đăng nhập</button><div class="mberr" id="mbErr"></div></div>
+<div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
+ <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
+  <div class="mbtabs" id="mbAuthTabs"><button data-a="in" class="on" type="button">Đăng nhập</button><button data-a="up" type="button">Đăng ký</button></div>
+  <label>Tên đăng nhập<input id="mbUser" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3-20 ký tự: chữ, số, _"></label>
+  <label style="margin-top:10px">Mật khẩu<input id="mbPass" type="password" maxlength="40" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"></label>
+  <label id="mbPass2L" style="margin-top:10px;display:none">Nhập lại mật khẩu<input id="mbPass2" type="password" maxlength="40" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></label>
+  <button class="mbbtn" id="mbIn" type="button">Đăng nhập</button><div class="mberr" id="mbErr"></div>
+  <p class="mbnote" id="mbNote"></p></div>
  <div id="mbMain"><div class="mbh"><div><h2>✉️ Hòm thư</h2><small id="mbWho"></small></div><button class="mbout" id="mbOut" type="button">Đăng xuất</button></div>
-  <div class="mbtabs"><button data-p="in" class="on" type="button">Thư <i id="mbN"></i></button><button data-p="code" type="button">Mã quà</button></div>
+  <div class="mbtabs" id="mbTabs"><button data-p="in" class="on" type="button">Thư <i id="mbN"></i></button><button data-p="code" type="button">Mã quà</button><button data-p="adm" id="mbAdmTab" type="button" style="display:none">Gửi quà</button></div>
   <div id="mbIn2"><div id="mbList"></div><button class="mbbtn" id="mbAll" type="button">Nhận tất cả</button></div>
   <div id="mbCode"><div class="mbico">🎟️</div><h3>Nhập mã quà tặng</h3><p>Mã gồm chữ và số, không phân biệt hoa thường. Mỗi mã chỉ dùng một lần.</p>
    <div class="mbrow"><input id="mbCI" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="NHẬP MÃ"><button class="mbbtn" id="mbCB" type="button">Đổi</button></div><div class="mbmsg" id="mbCM"></div></div>
+  <div id="mbAdm"><h3>📤 Gửi quà cho người chơi</h3><p>Chỉ tài khoản quản trị thấy mục này.</p>
+   <label>Gửi tới<input id="aTo" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="Tên người chơi, hoặc * = tất cả"></label>
+   <label style="margin-top:8px">Tiêu đề<input id="aT" maxlength="40" autocomplete="off" placeholder="vd: Quà đền bù bảo trì"></label>
+   <label style="margin-top:8px">Nội dung<textarea id="aB" maxlength="160" rows="2" placeholder="Lời nhắn cho người chơi"></textarea></label>
+   <div class="mbrow2"><label>Kim cương 💎<input id="aG" type="number" min="0" max="1000000" value="100" inputmode="numeric"></label><label>Gói miễn phí 🎁<input id="aP" type="number" min="0" max="100" value="0" inputmode="numeric"></label></div>
+   <button class="mbbtn" id="aSend" type="button">Gửi thư</button><div class="mbmsg" id="aM"></div><div id="aLog"></div></div>
  </div></div></div>
   <header id="hud">
     <button class="av" id="avBtn" aria-label="Hồ sơ"><span class="lv" id="lvB">1</span></button>
@@ -3678,37 +3693,72 @@ $("sets").addEventListener("click",function(e){const b=e.target.closest(".prow")
 
 
 (function(){
-const MAILS=[{id:"m_welcome",ic:"🎊",t:"Chào mừng lữ khách",b:"Quà chào mừng bạn đến với Thập Giới Triệu Hồn.",gem:200},
-{id:"m_xm26",ic:"🎄",t:"Quà Giáng Sinh Triệu Hồn",b:"Sự kiện Giáng Sinh diễn ra đến 03/01/2027. Chúc bạn mở được thẻ UR!",gem:500},
-{id:"m_thanks",ic:"💌",t:"Thư tri ân người chơi",b:"Cảm ơn bạn đã đồng hành cùng chúng mình.",gem:300}];
+/* ===== Lớp máy chủ (BE). Hiện tại chạy giả lập trên thiết bị; khi có Firebase/Supabase chỉ cần thay các hàm trong BE. ===== */
+const SK="xgt_srv_demo";
+const rd=()=>{try{const o=JSON.parse(localStorage.getItem(SK));if(o&&o.users)return o}catch(e){}return{users:{},mails:[{id:"m_welcome",to:"*",ic:"🎊",t:"Chào mừng lữ khách",b:"Quà chào mừng bạn đến với Thập Giới Triệu Hồn.",gem:200,packs:0,ts:Date.now()}]}};
+const wr=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
+const hex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hash(pw,salt){const d=new TextEncoder().encode(salt+":"+pw);if(window.crypto&&crypto.subtle){try{return hex(await crypto.subtle.digest("SHA-256",d))}catch(e){}}let h=5381;for(const c of salt+":"+pw)h=((h<<5)+h+c.charCodeAt(0))|0;return"f"+h}
+const ADMIN="admin";
+const BE={
+ async register(u,pw){const o=rd(),k=u.toLowerCase();if(o.users[k])return{err:"Tên đăng nhập đã tồn tại."};const salt=Math.random().toString(36).slice(2);o.users[k]={name:u,salt,hash:await hash(pw,salt),claimed:{},ts:Date.now()};wr(o);return{ok:1,user:u}},
+ async login(u,pw){const o=rd(),r=o.users[u.toLowerCase()];if(!r||r.hash!==await hash(pw,r.salt))return{err:"Sai tên đăng nhập hoặc mật khẩu."};return{ok:1,user:r.name}},
+ isAdmin:u=>!!u&&u.toLowerCase()===ADMIN,
+ inbox(u){const o=rd(),r=o.users[(u||"").toLowerCase()];if(!r)return[];return o.mails.filter(m=>m.to==="*"||m.to.toLowerCase()===u.toLowerCase()).map(m=>Object.assign({},m,{done:!!r.claimed[m.id]})).sort((a,b)=>b.ts-a.ts)},
+ claim(u,id){const o=rd(),r=o.users[u.toLowerCase()],m=o.mails.find(x=>x.id===id);if(!r||!m||r.claimed[id])return null;if(m.to!=="*"&&m.to.toLowerCase()!==u.toLowerCase())return null;r.claimed[id]=1;wr(o);return{gem:m.gem|0,packs:m.packs|0}},
+ send(from,to,t,b,gem,packs){if(!BE.isAdmin(from))return{err:"Không có quyền."};const o=rd();to=to.trim();if(to!=="*"&&!o.users[to.toLowerCase()])return{err:"Không tìm thấy người chơi «"+to+"»."};o.mails.push({id:"m_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),to,ic:"🎁",t,b,gem,packs,ts:Date.now(),from});wr(o);return{ok:1}},
+ sent(){return rd().mails.filter(m=>m.from).sort((a,b)=>b.ts-a.ts).slice(0,5)}
+};
 const CODES={THAPGIOI:300,GIANGSINH:500,TRIEUHON26:1000};
 const $x=id=>document.getElementById(id);
 const mb=()=>{if(!ST.mbx)ST.mbx={cl:{},codes:{}};return ST.mbx};
-const unread=()=>MAILS.filter(m=>!mb().cl[m.id]).length;
-window.mbDotUp=function(){const d=$x("mbDot");if(d)d.style.display=(ST.mailUser&&unread())||(!ST.mailUser)?"block":"none"};
-function render(){const o=$x("mbx"),on=!!ST.mailUser;o.classList.toggle("in",on);if(!on)return;
- $x("mbWho").textContent="Tài khoản: "+ST.mailUser;const n=unread();$x("mbN").textContent=n||"";
- $x("mbList").innerHTML=MAILS.map(m=>{const d=mb().cl[m.id];return `<div class="mbm${d?" done":""}"><span class="ic">${m.ic}</span><span class="tx"><b>${m.t}</b><small>${m.b}</small><em>+${m.gem} 💎</em></span><button type="button" data-m="${m.id}" ${d?"disabled":""}>${d?"Đã nhận":"Nhận"}</button></div>`}).join("");
- $x("mbAll").disabled=!n;mbDotUp()}
-function give(g){ST.dia+=g;save();try{renderHud()}catch(e){}try{sfx("coin")}catch(e){}}
-function claim(id){const m=MAILS.find(x=>x.id===id);if(!m||mb().cl[id])return 0;mb().cl[id]=1;give(m.gem);return m.gem}
-function open(){$x("mbx").classList.add("on");$x("mbx").setAttribute("aria-hidden","false");$x("mbMain").className=($x("mbMain").className.match(/p-\w+/)||["p-in"])[0];render()}
+let authMode="in";
+const inbox=()=>ST.mailUser?BE.inbox(ST.mailUser):[];
+window.mbDotUp=function(){const d=$x("mbDot");if(d)d.style.display=(!ST.mailUser||inbox().some(m=>!m.done))?"block":"none"};
+function give(g,pk){ST.dia+=g|0;if(pk)ST.freeN=(ST.freeN||0)+(pk|0);save();try{renderHud()}catch(e){}try{sfx("coin")}catch(e){}}
+const rw=m=>[m.gem?"+"+m.gem+" 💎":"",m.packs?"+"+m.packs+" 🎁 gói":""].filter(Boolean).join(" · ");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago=ts=>{const d=Math.max(0,Date.now()-ts)/6e4;return d<1?"vừa xong":d<60?Math.floor(d)+" phút trước":d<1440?Math.floor(d/60)+" giờ trước":Math.floor(d/1440)+" ngày trước"};
+function render(){const o=$x("mbx"),on=!!ST.mailUser;o.classList.toggle("in",on);
+ $x("mbNote").textContent="Bản thử: tài khoản và thư đang lưu trên thiết bị này; khi nối máy chủ thì dùng chung mọi thiết bị.";
+ if(!on){mbDotUp();return}
+ $x("mbWho").textContent="Tài khoản: "+ST.mailUser+(BE.isAdmin(ST.mailUser)?" · Quản trị":"");
+ $x("mbAdmTab").style.display=BE.isAdmin(ST.mailUser)?"":"none";
+ const L=inbox(),n=L.filter(m=>!m.done).length;$x("mbN").textContent=n||"";
+ $x("mbList").innerHTML=L.length?L.map(m=>`<div class="mbm${m.done?" done":""}"><span class="ic">${m.ic||"🎁"}</span><span class="tx"><b>${esc(m.t)}</b><small>${esc(m.b||"")}</small><em>${rw(m)}</em><small>${ago(m.ts)}</small></span><button type="button" data-m="${m.id}" ${m.done?"disabled":""}>${m.done?"Đã nhận":"Nhận"}</button></div>`).join(""):'<p style="text-align:center">Hòm thư trống.</p>';
+ $x("mbAll").disabled=!n;$x("mbAll").style.display=L.length?"":"none";
+ if(BE.isAdmin(ST.mailUser))$x("aLog").innerHTML=BE.sent().map(m=>`<div>${m.to==="*"?"Tất cả":esc(m.to)} · ${esc(m.t)} · ${rw(m)} · ${ago(m.ts)}</div>`).join("");
+ mbDotUp()}
+function open(){$x("mbx").classList.add("on");$x("mbx").setAttribute("aria-hidden","false");render()}
 function close(){$x("mbx").classList.remove("on");$x("mbx").setAttribute("aria-hidden","true")}
 $x("mbBtn").onclick=open;$x("mbClose").onclick=close;$x("mbx").addEventListener("click",e=>{if(e.target===$x("mbx"))close()});
 $x("mbMain").className="p-in";
-$x("mbIn").onclick=()=>{const v=$x("mbUser").value.trim();if(v.length<3){$x("mbErr").textContent="Nhập ít nhất 3 ký tự.";return}if(!/^[\w.@+\-]{3,40}$/.test(v)){$x("mbErr").textContent="Chỉ dùng chữ, số và . _ - @ +";return}$x("mbErr").textContent="";ST.mailUser=v;save();render();toast("✉️ Đã đăng nhập hòm thư")};
-$x("mbUser").addEventListener("keydown",e=>{if(e.key==="Enter")$x("mbIn").click()});
-$x("mbOut").onclick=()=>{ST.mailUser="";save();$x("mbUser").value="";render();mbDotUp()};
-$x("mbList").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const g=claim(b.dataset.m);if(g)toast("🎁 +"+g+" 💎");render()});
-$x("mbAll").onclick=()=>{let t=0;MAILS.forEach(m=>t+=claim(m.id));if(t)toast("🎁 Đã nhận +"+t+" 💎");render()};
-document.querySelectorAll(".mbtabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mbtabs button").forEach(x=>x.classList.toggle("on",x===b));$x("mbMain").className="p-"+b.dataset.p});
+function setAuth(m){authMode=m;document.querySelectorAll("#mbAuthTabs button").forEach(b=>b.classList.toggle("on",b.dataset.a===m));$x("mbPass2L").style.display=m==="up"?"block":"none";$x("mbIn").textContent=m==="up"?"Tạo tài khoản":"Đăng nhập";$x("mbPass").autocomplete=m==="up"?"new-password":"current-password";$x("mbErr").textContent=""}
+document.querySelectorAll("#mbAuthTabs button").forEach(b=>b.onclick=()=>setAuth(b.dataset.a));
+async function auth(){const u=$x("mbUser").value.trim(),pw=$x("mbPass").value,e=$x("mbErr");e.textContent="";
+ if(!/^\w{3,20}$/.test(u)){e.textContent="Tên đăng nhập 3-20 ký tự: chữ, số hoặc _ .";return}
+ if(pw.length<6){e.textContent="Mật khẩu ít nhất 6 ký tự.";return}
+ if(authMode==="up"&&pw!==$x("mbPass2").value){e.textContent="Hai mật khẩu chưa khớp.";return}
+ $x("mbIn").disabled=true;const r=authMode==="up"?await BE.register(u,pw):await BE.login(u,pw);$x("mbIn").disabled=false;
+ if(r.err){e.textContent=r.err;return}
+ if(authMode==="up"){const l=await BE.login(u,pw);ST.mailUser=l.user}else ST.mailUser=r.user;
+ save();$x("mbPass").value="";$x("mbPass2").value="";render();toast("✉️ Xin chào "+ST.mailUser)}
+$x("mbIn").onclick=auth;[$x("mbUser"),$x("mbPass"),$x("mbPass2")].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")auth()}));
+$x("mbOut").onclick=()=>{ST.mailUser="";save();$x("mbMain").className="p-in";document.querySelectorAll("#mbTabs button").forEach(b=>b.classList.toggle("on",b.dataset.p==="in"));render()};
+function claim(id){const r=BE.claim(ST.mailUser,id);if(r)give(r.gem,r.packs);return r}
+$x("mbList").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const r=claim(b.dataset.m);if(r)toast("🎁 "+rw(r));render()});
+$x("mbAll").onclick=()=>{let g=0,p=0;inbox().filter(m=>!m.done).forEach(m=>{const r=claim(m.id);if(r){g+=r.gem;p+=r.packs}});if(g||p)toast("🎁 "+rw({gem:g,packs:p}));render()};
+document.querySelectorAll("#mbTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#mbTabs button").forEach(x=>x.classList.toggle("on",x===b));$x("mbMain").className="p-"+b.dataset.p});
 function redeem(){const c=$x("mbCI").value.trim().toUpperCase().replace(/\s+/g,""),m=$x("mbCM");m.className="mbmsg";
  if(!c){m.textContent="Hãy nhập mã quà.";return}
  if(!(c in CODES)){m.textContent="Mã không hợp lệ hoặc đã hết hạn.";return}
  if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}
  mb().codes[c]=1;give(CODES[c]);m.className="mbmsg ok";m.textContent="🎉 Đổi mã thành công: +"+CODES[c]+" 💎";$x("mbCI").value="";toast("🎟️ +"+CODES[c]+" 💎")}
 $x("mbCB").onclick=redeem;$x("mbCI").addEventListener("keydown",e=>{if(e.key==="Enter")redeem()});
-mbDotUp();
+$x("aSend").onclick=()=>{const m=$x("aM");m.className="mbmsg";const to=$x("aTo").value.trim(),t=$x("aT").value.trim(),b=$x("aB").value.trim(),g=Math.max(0,Math.min(1e6,+$x("aG").value|0)),p=Math.max(0,Math.min(100,+$x("aP").value|0));
+ if(!to){m.textContent="Nhập tên người nhận hoặc * để gửi tất cả.";return}if(!t){m.textContent="Nhập tiêu đề.";return}if(!g&&!p){m.textContent="Hãy cho ít nhất 1 phần thưởng.";return}
+ const r=BE.send(ST.mailUser,to,t,b,g,p);if(r.err){m.textContent=r.err;return}m.className="mbmsg ok";m.textContent="✅ Đã gửi thư tới "+(to==="*"?"tất cả người chơi":to);$x("aT").value="";$x("aB").value="";render()};
+setAuth("in");mbDotUp();
 })();
 </script>
 </body></html>
