@@ -2671,7 +2671,9 @@ function skPanel(c,evo){const x=skxOf(c);
   const row=(o,lab,on)=>`<div class="skr${on?" on":""}">${skIcon(o.ic,46)}<div><b>${o.n}</b> <em>${lab}</em><small>${o.d}</small><small class="skm">⚡${DU_COST[c.r]} · hồi ${o.c} lượt · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"} · ${o.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" ")}</small></div></div>`;
   const L=slOf(c.t,c.i),have=(c.i===10?ST.ex[c.t]:ST.cnt[c.t][c.i])|0,need=L+1,dc=100*(L+1),can=L<SL_MAX&&have-1>=need&&ST.dia>=dc;
   const up=ST.cnt&&(have>0)?`<div class="skl"><span>⭐ Luyện kỹ năng <b>Lv ${L}/${SL_MAX}</b> (+${SLB[L]}% sát thương)</span>${L<SL_MAX?`<button class="cta sec" id="sklUp" ${can?"":"disabled"}>⬆️ ${need} thẻ trùng + ${dc}💎</button>`:"<em>Tối đa</em>"}</div>`:"";
-  return `<div class="skp">${row(x.s,"Kỹ năng",!evo)}${row(x.e,"Hoá Thần +10",evo)}${up}</div>`}
+  return `<div class="skp">${row(x.s,"Kỹ năng",!evo)}${row(x.e,"Hoá Thần +10",evo)}${up}${bkUI(c,evo)}</div>`}
+function bkUI(c,evo){if(!evo)return"";const k=c.t+":"+c.i,b=ST.bk&&ST.bk[k],have=(c.i===10?ST.ex[c.t]:ST.cnt[c.t][c.i])|0;if(b)return `<div class="skl"><span>🌌 <b>Đột Phá Cảnh Giới</b>: ${b==='s'?"Kiếm Ý (+12% Công, kỹ năng xuyên 20% Thủ)":"Đạo Tâm (+18% Máu, miễn khống lượt đầu)"}</span></div>`;const ok=have-1>=3&&ST.dia>=1000;return `<div class="skl" style="flex-wrap:wrap"><span>🌌 <b>Đột Phá Cảnh Giới</b> (1 lần/thẻ · 3 thẻ trùng + 1000💎)</span><button class="cta sec" data-bk="s" ${ok?"":"disabled"}>⚔️ Kiếm Ý</button><button class="cta sec" data-bk="d" ${ok?"":"disabled"}>🛡️ Đạo Tâm</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||!vKey)return;const [t,i]=vKey,k=t+":"+i,have=(i===10?ST.ex[t]:ST.cnt[t][i])|0;if((ST.bk&&ST.bk[k])||plusOf(t,i)<PL_MAX||have-1<3||ST.dia<1000)return;if(i===10)ST.ex[t]-=3;else ST.cnt[t][i]-=3;ST.dia-=1000;if(!ST.bk)ST.bk={};ST.bk[k]=b.dataset.bk;save();renderHud();sfx("god");toast("🌌 Đột phá cảnh giới thành công!");$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),true)});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sklUp");if(!b||!vKey)return;const [t,i]=vKey,L=slOf(t,i),have=(i===10?ST.ex[t]:ST.cnt[t][i])|0,need=L+1,dc=100*(L+1);if(L>=SL_MAX||have-1<need||ST.dia<dc)return;if(i===10)ST.ex[t]-=need;else ST.cnt[t][i]-=need;ST.dia-=dc;if(!ST.sl)ST.sl={};ST.sl[t+":"+i]=L+1;hlS().up++;try{badgeChk()}catch(e){}save();renderHud();sfx("god");toast("⭐ Kỹ năng lên Lv "+(L+1));$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),plusOf(t,i)>=PL_MAX)});
 function renderLock(){const b=$("vlock");if(!b||!vKey)return;const on=ST.lk&&ST.lk[vKey[0]+":"+vKey[1]];b.textContent=on?"🔒 Đã khoá":"🔓 Khoá thẻ"}
 $("vlock").onclick=()=>{if(!vKey)return;if(!ST.lk)ST.lk={};const k=vKey[0]+":"+vKey[1];if(ST.lk[k])delete ST.lk[k];else ST.lk[k]=1;save();renderLock();toast(ST.lk[k]?"🔒 Thẻ được giữ lại, không bị tái chế":"🔓 Đã mở khoá")};
@@ -2875,7 +2877,7 @@ const plusOf=(t,i)=>(ST.plus&&ST.plus[t+":"+i])|0;
 const starOf=plusOf;
 const PL_DIA=[100,150,200,500],plCost=(c,L)=>PL_DIA[c.r]*(L+1);
 const scaleC=(c,m,st)=>Object.assign({},c,{a:Math.round(c.a*m),d:Math.round(c.d*m),l:Math.round(c.l*m),_st:st||c._st||0});
-const SET_PCT=.05;const effC=c=>{if(!c||c.sup||c.t==null||c.t<0)return c;const st=starOf(c.t,c.i),sb=ST.done&&ST.done[c.t]?SET_PCT:0;if(!(st||sb))return c;const o=scaleC(c,1+PL_PCT*st+sb+(st>=PL_MAX?EVO_PCT:0),st);if(st>=PL_MAX&&EVSET.has(c.t+":"+c.i))o.ev=1;return o};
+const SET_PCT=.05;const effC=c=>{if(!c||c.sup||c.t==null||c.t<0)return c;const st=starOf(c.t,c.i),sb=ST.done&&ST.done[c.t]?SET_PCT:0;if(!(st||sb))return c;const o=scaleC(c,1+PL_PCT*st+sb+(st>=PL_MAX?EVO_PCT:0),st);if(st>=PL_MAX&&EVSET.has(c.t+":"+c.i))o.ev=1;const bk=ST.bk&&ST.bk[c.t+":"+c.i];if(bk&&st>=PL_MAX){if(bk==="s"){o.a=Math.round(o.a*1.12);o.bks=1}else o.bkd=1}return o};
 const synOf=cs=>{const m={};cs.forEach(c=>{m[c.t]=(m[c.t]||0)+1});return c=>{const n=m[c.t]||0;return n>=3?.18:n>=2?.08:0}};
 const synName=cs=>{const m={};cs.forEach(c=>{m[c.t]=(m[c.t]||0)+1});const e=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];return e&&e[1]>=2?{t:+e[0],n:e[1],p:e[1]>=3?18:8}:null};
 const teamCards=()=>{const cs=ST.team.filter(keyOK).map(k=>effC(cardOf(...k.split(":"))));const f=synOf(cs),xb=1+xmBonus();return cs.map(c=>{const b=f(c),m=(1+b)*xb;return m>1.0001?scaleC(c,m,c._st):c})};
@@ -3002,7 +3004,7 @@ $("vibseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;ST.vib=+
 // ===================== ĐẤU BÀN TCG (luật gọn: bốc bài, năng lượng, băng ghế, thẻ thưởng) =====================
 const DU_COST=[1,2,3,4],DU_PR=3,DU_BENCH=3,DU_DECK=20,DU_BC=["#8fe3cf","#9b87ff","#ffd166","#ff9ee8"];
 let D=null;
-const duR=n=>Math.floor(Math.random()*n),duMax=c=>100+c.d*4+c.l*2,duFoe=s=>s==="p"?"o":"p";
+const duR=n=>Math.floor(Math.random()*n),duMax=c=>Math.round((100+c.d*4+c.l*2)*(c.bkd?1.18:1)),duFoe=s=>s==="p"?"o":"p";
 const duShuf=a=>{for(let i=a.length-1;i>0;i--){const j=duR(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const DU_FILL={n:"Lính tập sự",e:"兵",r:0,i:-1,t:-1,a:8,d:8,l:8,sk:["Đòn Tập Sự","Tấn công mục tiêu phía trước."]};
 const DU_SUPD={s0:{n:"Bốc Thẻ",e:"🃏",d:"Bốc 1 lá (2 lá nếu tay dưới 4)"},s1:{n:"Thuốc Hồi",e:"🧪",d:"Hồi 40 HP cho thẻ yếu nhất"},s2:{n:"Nạp Năng Lượng",e:"🔋",d:"Gắn thêm 1⚡ (tối đa 4/thẻ)"},s3:{n:"Đổi Chỗ",e:"🔄",d:"Đổi thẻ chính, miễn phí"},s4:{n:"Phá Hiệu Ứng",e:"🌀",d:"Xóa khiên và buff của thẻ chính địch, giải choáng cho bạn"}};
@@ -3078,6 +3080,7 @@ function duKO(side,u,isAct){ // side = bên bị hạ
 function duPromote(side,bi){const S=D.s[side];if(!S.bench[bi]||S.act)return false;S.act=S.bench.splice(bi,1)[0];D.need=null;return true}
 function duSkillX(side,u,t,sx,v){
   const fo=duFoe(side),F=D.s[fo],S=D.s[side],fx=sx.f,aoe=SKX[u.c.t+":"+u.c.i].k==="aoe",pm=([0,.6,.85,1,1.15,1.3][sx.p]||1)*(side==="p"?1+SLB[slOf(u.c.t,u.c.i)]/100:1);
+  if(u.c.bks)v+=Math.round(t.c.d*.12*DU_DM);
   const tg=aoe?[t,...F.bench.slice()]:[t];let tot=0;if(side==="p"&&aoe)hlS().aoe=(hlS().aoe|0)+1;
   tg.forEach((x,k)=>{
     let d=v*pm*(k?.6:1)*(D.evn===3&&D.n>=4?1.25:1);
@@ -3085,7 +3088,7 @@ function duSkillX(side,u,t,sx,v){
     if(fx.includes("pierce"))d*=1.1;
     tot+=duHurt(fo,x,Math.round(d),fx.includes("pierce"));if(side==="p"&&fx.includes("burn"))hlS().bu=(hlS().bu|0)+1;
     const z=duPos(fo,x);
-    if(k===0&&(fx.includes("stun")||fx.includes("freeze"))){x.stun=1;x.fz=fx.includes("freeze")?1:0;duEv(z,"stun",0)}
+    if(k===0&&(fx.includes("stun")||fx.includes("freeze"))){if(x.c.bkd&&!x.bkU){x.bkU=1;duEv(z,"stt","🛡️Miễn khống")}else{x.stun=1;x.fz=fx.includes("freeze")?1:0;duEv(z,"stun",0)}}
     if(fx.includes("burn")){x.bn=3;duEv(z,"stt","♨️")}
     if(fx.includes("poison")){x.ps=4;duEv(z,"stt","☠️")}
     if(fx.includes("weaken")){x.wk=2;duEv(z,"stt","⬇️")}
