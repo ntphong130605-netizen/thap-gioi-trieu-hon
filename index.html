@@ -110,6 +110,7 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 #duel .amb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.7}
 @keyframes mpop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}.hlp,.mbp,#d-rules .rb,#d-res .rb,#d-conf .rb{animation:mpop .28s cubic-bezier(.2,.9,.3,1.1)}
 .hlh{margin:-16px -16px 10px;height:110px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,transparent 40%,#0c0824 100%),url(art/hall-bg.webp) center/cover;display:flex;align-items:flex-end;justify-content:center}.hlh h2{margin:0 0 6px;text-shadow:0 2px 10px #000,0 0 18px #000}
+.skl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;padding:4px 2px}.skl .cta{width:auto;padding:6px 10px;font-size:.72rem;margin:0}.skl em{font-style:normal;color:#ffd166}
 .skic{display:inline-block;border-radius:50%;background:url(art/skill-atlas.webp);background-size:900% 800%;vertical-align:middle;margin-right:6px;flex:none}.dc .fl.stt{color:#ffb3f0;font-size:1rem}
 .dc .fl.dmg{color:#ff6b6b;font-size:1.5rem}.dc .fl.heal{color:#6bff9a}.dc .fl.shd,.dc .fl.sh{color:#7ad0ff}.dc .fl.en{color:#ffe27a}
 @keyframes dfl{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-34px)}}
@@ -2661,10 +2662,14 @@ const pad=n=>"#"+String(n).padStart(4,"0");
 const fmtDate=ms=>{const d=new Date(ms);return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
 function addSer(t,i){const k=t+":"+i;ST.sc[k]=(ST.sc[k]||Math.floor(Math.random()*400)+10)+1;(ST.ser[k]=ST.ser[k]||[]).push([ST.sc[k],Date.now()]);return ST.sc[k]}
 let vKey=null;
+const slOf=(t,i)=>(ST.sl&&ST.sl[t+":"+i])|0,SL_MAX=5;
 function skPanel(c,evo){const x=skxOf(c);
   if(!x)return c.sk?`<div class="skp"><div class="skr"><div><b>${c.sk[0]}</b><small>${c.sk[1]}</small></div></div></div>`:"";
   const row=(o,lab,on)=>`<div class="skr${on?" on":""}">${skIcon(o.ic,46)}<div><b>${o.n}</b> <em>${lab}</em><small>${o.d}</small><small class="skm">⚡${DU_COST[c.r]} · hồi ${o.c} lượt · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"} · ${o.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" ")}</small></div></div>`;
-  return `<div class="skp">${row(x.s,"Kỹ năng",!evo)}${row(x.e,"Hoá Thần +10",evo)}</div>`}
+  const L=slOf(c.t,c.i),have=(c.i===10?ST.ex[c.t]:ST.cnt[c.t][c.i])|0,need=L+1,dc=100*(L+1),can=L<SL_MAX&&have-1>=need&&ST.dia>=dc;
+  const up=ST.cnt&&(have>0)?`<div class="skl"><span>⭐ Luyện kỹ năng <b>Lv ${L}/${SL_MAX}</b> (+${L*8}% sát thương)</span>${L<SL_MAX?`<button class="cta sec" id="sklUp" ${can?"":"disabled"}>⬆️ ${need} thẻ trùng + ${dc}💎</button>`:"<em>Tối đa</em>"}</div>`:"";
+  return `<div class="skp">${row(x.s,"Kỹ năng",!evo)}${row(x.e,"Hoá Thần +10",evo)}${up}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sklUp");if(!b||!vKey)return;const [t,i]=vKey,L=slOf(t,i),have=(i===10?ST.ex[t]:ST.cnt[t][i])|0,need=L+1,dc=100*(L+1);if(L>=SL_MAX||have-1<need||ST.dia<dc)return;if(i===10)ST.ex[t]-=need;else ST.cnt[t][i]-=need;ST.dia-=dc;if(!ST.sl)ST.sl={};ST.sl[t+":"+i]=L+1;save();renderHud();sfx("god");toast("⭐ Kỹ năng lên Lv "+(L+1));$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),plusOf(t,i)>=PL_MAX)});
 function renderLock(){const b=$("vlock");if(!b||!vKey)return;const on=ST.lk&&ST.lk[vKey[0]+":"+vKey[1]];b.textContent=on?"🔒 Đã khoá":"🔓 Khoá thẻ"}
 $("vlock").onclick=()=>{if(!vKey)return;if(!ST.lk)ST.lk={};const k=vKey[0]+":"+vKey[1];if(ST.lk[k])delete ST.lk[k];else ST.lk[k]=1;save();renderLock();toast(ST.lk[k]?"🔒 Thẻ được giữ lại, không bị tái chế":"🔓 Đã mở khoá")};
 function renderVStar(){renderLock();
@@ -3069,7 +3074,7 @@ function duKO(side,u,isAct){ // side = bên bị hạ
 }
 function duPromote(side,bi){const S=D.s[side];if(!S.bench[bi]||S.act)return false;S.act=S.bench.splice(bi,1)[0];D.need=null;return true}
 function duSkillX(side,u,t,sx,v){
-  const fo=duFoe(side),F=D.s[fo],S=D.s[side],fx=sx.f,aoe=SKX[u.c.t+":"+u.c.i].k==="aoe",pm=[0,.6,.85,1,1.15,1.3][sx.p]||1;
+  const fo=duFoe(side),F=D.s[fo],S=D.s[side],fx=sx.f,aoe=SKX[u.c.t+":"+u.c.i].k==="aoe",pm=([0,.6,.85,1,1.15,1.3][sx.p]||1)*(side==="p"?1+.08*slOf(u.c.t,u.c.i):1);
   const tg=aoe?[t,...F.bench.slice()]:[t];let tot=0;
   tg.forEach((x,k)=>{
     let d=v*pm*(k?.6:1)*(D.evn===3&&D.n>=4?1.25:1);
