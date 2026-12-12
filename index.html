@@ -1241,6 +1241,18 @@ h3.hd.sub{padding-bottom:18px}
 .mbp textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #ffffff30;background:#0d0820;color:#fff;font:inherit;font-size:.9rem;outline:none;resize:none}
 #mbAdm{display:none}#mbMain.p-adm #mbAdm{display:block}#mbAdm h3{text-align:left}#mbAdm p{margin:2px 0 10px}.mbrow2{display:flex;gap:8px;margin-top:8px}.mbrow2 label{flex:1}
 #aLog{margin-top:10px;font-size:.72rem;color:#a99fd8;text-align:left}#aLog div{padding:5px 0;border-top:1px solid #ffffff14}
+
+#smfx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.smk{animation:smk .45s cubic-bezier(.36,.07,.19,.97)}@keyframes smk{10%,90%{transform:translate(calc(var(--k,4px)*-.25),0)}20%,80%{transform:translate(calc(var(--k,4px)*.5),calc(var(--k,4px)*.3))}30%,50%,70%{transform:translate(calc(var(--k,4px)*-1),calc(var(--k,4px)*-.4))}40%,60%{transform:translate(var(--k,4px),calc(var(--k,4px)*.4))}}
+.smr{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 22px var(--c),inset 0 0 22px var(--c);animation:smr .7s ease-out forwards}@keyframes smr{from{transform:scale(.2);opacity:1}to{transform:scale(var(--s,2));opacity:0}}
+.smp{position:absolute;width:var(--z,5px);height:var(--z,5px);margin:-3px 0 0 -3px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:smp 1s ease-out forwards}@keyframes smp{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.smb{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 65%);opacity:0;animation:smb .6s ease-out}@keyframes smb{30%{opacity:.7}to{opacity:0;transform:scale(1.6)}}
+.smt{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:900 4rem "Be Vietnam Pro",sans-serif;color:var(--c);text-shadow:0 0 24px var(--c),0 4px 0 #0008;animation:smt 1.2s ease-out forwards}@keyframes smt{from{transform:translateX(-50%) scale(.4);opacity:0}25%{transform:translateX(-50%) scale(1.25);opacity:1}to{transform:translateX(-50%) translateY(-30px) scale(1);opacity:0}}
+.gdb{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff8c8dd 0,#ffb34799 30%,#0a0420ee 80%);animation:gdb 3s ease-out forwards}@keyframes gdb{0%{opacity:0}12%{opacity:1}75%{opacity:.9}100%{opacity:0}}
+.gdr{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:6px solid #fff3b0;box-shadow:0 0 40px #ffd166,inset 0 0 40px #ffd166;animation:gdr 1.4s ease-out forwards}.gdr.g2{animation-delay:.35s;border-color:#ffb347}@keyframes gdr{from{transform:scale(.2);opacity:1}to{transform:scale(7);opacity:0}}
+.gdx{position:absolute;width:6px;height:160vmax;margin:0 0 0 -3px;transform-origin:50% 0;transform:rotate(var(--a));background:linear-gradient(#fff8c8,transparent 70%);opacity:0;animation:gdx 2s ease-out .15s forwards}@keyframes gdx{30%{opacity:.75}to{opacity:0}}
+.gdt{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff;animation:gdt 3s ease-out forwards}.gdt small{display:block;color:#ffe08a;letter-spacing:.5em;font-size:1rem}.gdt b{display:block;font:900 3rem/1.1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;background:linear-gradient(#fff,#ffd166 60%,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ffb347) drop-shadow(0 4px 0 #5a2a00)}.gdt span{display:block;margin-top:6px;font-weight:800;font-size:1.15rem;text-shadow:0 2px 10px #000}.gdt em{display:inline-block;margin-top:8px;font:900 1.5rem "Be Vietnam Pro",sans-serif;font-style:normal;color:#3a1f00;background:linear-gradient(#ffe08a,#f2a33a);border-radius:12px;padding:2px 16px}
+@keyframes gdt{0%{opacity:0;transform:scale(.3)}14%{opacity:1;transform:scale(1.18)}24%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.08)}}
 </style>
 </head>
 <body>
@@ -1440,7 +1452,7 @@ THEMES[0].cards.forEach((c,i)=>{c.sk=SK0[i]});
 const SK1=[["Dưa Đỏ Hải Đảo","Gieo hạt dưa trên đảo, hồi sức cho cả đội mỗi lượt."],["Chiếc Lọng Thần","Dựng lọng che chắn, giảm sát thương cho đồng đội."],["Trăm Trứng Một Bọc","Triệu hồi chim trắng hỗ trợ, tăng tốc độ cả đội."],["Rìu Đốn Củi Phá Xà","Bổ một nhát mạnh, gây thêm sát thương lên kẻ địch mạnh nhất."],["Lệ Cá Bống","Gọi cá thần, hồi sinh lực và thanh tẩy hiệu ứng xấu."],["Núi Tản Dựng Thành","Dựng núi chặn đường, địch phải bỏ một lượt tấn công."],["Dâng Nước Bảy Ngày","Triệu sóng lớn quét qua toàn bộ kẻ địch."],["Roi Sắt Bẻ Tre","Phi ngựa sắt, tấn công liên tiếp lên nhiều kẻ địch."],["Rồng Biển Hộ Thế","Rồng cuốn quanh, giảm sát thương và phản đòn cho cả đội."],["Hào Quang Mẫu Nghi","Ban phúc lành, cả đội hồi sinh lực và tăng sức mạnh."]];
 THEMES[1].cards.forEach((c,i)=>{c.sk=SK1[i]});
 
-const PXOK={};const EVSET=new Set(["0:10", "0:8", "0:9", "1:10", "1:8", "1:9", "10:7", "10:8", "2:10", "2:8", "2:9", "3:10", "3:8", "3:9", "4:10", "4:8", "4:9", "5:10", "5:8", "5:9", "6:10", "6:8", "6:9", "7:10", "7:8", "7:9", "8:10", "8:8", "8:9", "9:10", "9:8", "9:9"]);const pxUrl=(t,i)=>EVSET.has(t+":"+i)&&plusOf(t,i)>=PL_MAX?"art/evp-"+t+"-"+i+".png":+t===10?"art/xq-"+i+".png":"art/px-"+PFX[t]+"-"+i+".png";
+const PXOK={};const EVSET=new Set(["0:10", "0:8", "0:9", "1:10", "1:8", "1:9", "10:7", "10:8", "10:9", "10:10", "2:10", "2:8", "2:9", "3:10", "3:8", "3:9", "4:10", "4:8", "4:9", "5:10", "5:8", "5:9", "6:10", "6:8", "6:9", "7:10", "7:8", "7:9", "8:10", "8:8", "8:9", "9:10", "9:8", "9:9"]);const pxUrl=(t,i)=>EVSET.has(t+":"+i)&&plusOf(t,i)>=PL_MAX?"art/evp-"+t+"-"+i+".png":+t===10?"art/xq-"+i+".png":"art/px-"+PFX[t]+"-"+i+".png";
 function probePx(t,i,cb){const k=t+":"+i;if(PXOK[k]!==undefined)return;PXOK[k]=false;const im=new Image();im.onload=()=>{PXOK[k]=true;cb&&cb()};im.src=pxUrl(t,i)}
 function capOff(){$("cap").classList.remove("on");const r=$("rspr");if(r)r.classList.remove("on")}
 function rsprShow(c){const r=$("rspr");if(!r||c.t==null||c.t<0)return;const k=c.t+":"+c.i;const go=()=>{r.style.setProperty("--fc",["#8fd3ff","#b79bff","#ffd166","#ff9ee8"][c.r]||"#ffd166");r.style.backgroundImage="url("+pxUrl(c.t,c.i)+")";r.classList.remove("on");void r.offsetWidth;r.classList.add("on")};if(PXOK[k])go();else{PXOK[k]=false;const im=new Image();im.onload=()=>{PXOK[k]=true;if($("cap").classList.contains("on"))go()};im.src=pxUrl(c.t,c.i)}}
@@ -2580,8 +2592,26 @@ let vFlip=false,vZoom=false;
 function tiltV(x,y){const c=$("vcard");c.style.transform=`rotateY(${(x-.5)*(vFlip?-36:36)+(vFlip?180:0)}deg) rotateX(${(.5-y)*36}deg) scale(${vZoom?1.28:1})`;
   c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");c.style.setProperty("--bx",(x*100)+"%");c.style.setProperty("--by",(y*100)+"%")}
 $("viewer").addEventListener("pointermove",e=>{const r=$("vcard").getBoundingClientRect();tiltV(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)))});
+
+const SM_COL=["#cfe8ff","#8fd3ff","#7fe3c0","#b6f27a","#ffe066","#ffb347","#ff7a59","#ff4d8d","#c46bff"];
+function smashFx(lv){const w=$("vwrap");if(!w)return;let o=$("smfx");if(!o){o=document.createElement("div");o.id="smfx";$("viewer").appendChild(o)}
+ const col=SM_COL[Math.min(lv-1,SM_COL.length-1)],n=6+lv*4,r=w.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let h=`<i class="smr" style="left:${cx}px;top:${cy}px;--c:${col};--s:${1+lv*.22}"></i>`;
+ for(let k=0;k<n;k++){const a=Math.random()*6.283,d=(60+Math.random()*(70+lv*22)),sz=3+Math.random()*(3+lv*.7);h+=`<i class="smp" style="left:${cx}px;top:${cy}px;--c:${col};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--z:${sz}px;animation-delay:${Math.random()*.08}s"></i>`}
+ if(lv>=4)h+=`<i class="smb" style="left:${cx}px;top:${cy}px;--c:${col}"></i>`;
+ if(lv>=7)h+=`<div class="smt" style="--c:${col}">+${lv}</div>`;
+ o.innerHTML=h;w.classList.remove("smk");void w.offsetWidth;w.style.setProperty("--k",Math.min(14,2+lv*1.2)+"px");w.classList.add("smk");setTimeout(()=>{w.classList.remove("smk");o.innerHTML=""},lv>=7?1300:900);
+ try{if(navigator.vibrate)navigator.vibrate(lv>=7?[40,30,60]:25)}catch(e){}}
+function godFx(t,i){const w=$("vwrap");let o=$("smfx");if(!o){o=document.createElement("div");o.id="smfx";$("viewer").appendChild(o)}
+ const r=w.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let h=`<div class="gdb"></div><i class="gdr" style="left:${cx}px;top:${cy}px"></i><i class="gdr g2" style="left:${cx}px;top:${cy}px"></i>`;
+ for(let k=0;k<14;k++)h+=`<i class="gdx" style="left:${cx}px;top:${cy}px;--a:${k*25.7}deg"></i>`;
+ for(let k=0;k<46;k++){const a=Math.random()*6.283,d=90+Math.random()*260;h+=`<i class="smp" style="left:${cx}px;top:${cy}px;--c:${["#fff3b0","#ffd166","#ffffff","#ffb347"][k%4]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px;--z:${3+Math.random()*6}px;animation-delay:${Math.random()*.5}s;animation-duration:1.6s"></i>`}
+ h+=`<div class="gdt"><small>✦ ✦ ✦</small><b>HOÁ THẦN</b><span>${esc2(cardOf(t,i).n)}</span><em>+${PL_MAX}</em></div>`;
+ o.innerHTML=h;w.classList.remove("smk");void w.offsetWidth;w.style.setProperty("--k","16px");w.classList.add("smk");setTimeout(()=>w.classList.remove("smk"),1100);setTimeout(()=>{o.innerHTML=""},3000);
+ try{sfx("god");setTimeout(()=>sfx("pop"),500);if(navigator.vibrate)navigator.vibrate([60,40,60,40,150])}catch(e){}}
+const esc2=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("vstar").onclick=e=>{if(!e.target.closest("#vsup")||!vKey)return;const [t,i]=vKey,r=plSmash(t,i);if(!r)return;
-  if(r.ok){sfx("god");sfx("pop");flash("#ffd166");toast(r.lv>=PL_MAX?"✦ TIẾN HOÁ! "+cardOf(t,i).n+" đạt +"+PL_MAX:"🔨 Thành công! +"+r.lv);if(r.lv>=PL_MAX)evoShow(t,i)}
+  if(r.ok){sfx("god");sfx("pop");if(r.lv>=PL_MAX){godFx(t,i)}else{smashFx(r.lv)}flash(r.lv>=PL_MAX?"#fff3b0":"#ffd166");toast(r.lv>=PL_MAX?"✦ HOÁ THẦN! "+cardOf(t,i).n+" đạt +"+PL_MAX:"🔨 Thành công! +"+r.lv);if(r.lv>=PL_MAX)setTimeout(()=>evoShow(t,i),1500)}
   else{sfx("swish");flash("#ff4d4d");toast("💥 Đập thất bại · mất "+r.cost+" 💎, giữ nguyên +"+r.lv)}
   renderVStar();renderAll();try{badgeChk()}catch(_){}};
 $("vclose").onclick=()=>$("viewer").classList.remove("on");
@@ -2816,7 +2846,14 @@ function plSmash(t,i){const c=cardOf(t,i),L=plusOf(t,i);if(L>=PL_MAX)return null
   ST.dia-=cost;
   if(!ST.plb)ST.plb={};const kb=t+":"+i,rt=Math.min(100,PL_RATE[L]+(ST.plb[kb]|0));const ok=Math.random()*100<rt;if(ok){if(!ST.plus)ST.plus={};ST.plus[kb]=L+1;ST.plb[kb]=0}else ST.plb[kb]=(ST.plb[kb]|0)+1;ST.smashes=(ST.smashes|0)+1;save();return{ok,cost,lv:ok?L+1:L}}
 const evoCache={};let evoFr=null;
-function evoCard(t,i,cb){const k=t+":"+i;if(evoCache[k])return cb(evoCache[k]);if(EVSET.has(k))return cb("art/ev-"+t+"-"+i+".jpg");
+function evoCard(t,i,cb){const k=t+":"+i;if(evoCache[k])return cb(evoCache[k]);if(EVSET.has(k)){const im=new Image();im.onload=()=>{const c=cardOf(t,i),W=im.naturalWidth,H=im.naturalHeight,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");x.drawImage(im,0,0,W,H);
+  const u=W/477;const g=x.createLinearGradient(0,H-150*u,0,H);g.addColorStop(0,"rgba(8,4,24,0)");g.addColorStop(.55,"rgba(8,4,24,.78)");g.addColorStop(1,"rgba(8,4,24,.94)");x.fillStyle=g;x.fillRect(0,H-150*u,W,150*u);
+  x.textAlign="center";x.shadowColor="#000";x.shadowBlur=8*u;x.fillStyle="#ffe9a6";x.font="800 "+(c.n.length>16?24:29)*u+"px 'Be Vietnam Pro',sans-serif";x.fillText(c.n,W/2,H-58*u,W-50*u);
+  x.shadowBlur=0;x.fillStyle="#ffc857";x.font="700 "+13*u+"px 'Be Vietnam Pro',sans-serif";x.fillText("✦ TIẾN HOÁ · "+RN[c.r]+" ✦",W/2,H-30*u);
+  x.strokeStyle="rgba(255,214,120,.9)";x.lineWidth=3*u;x.strokeRect(6*u,6*u,W-12*u,H-12*u);
+  const bw=86*u,bh=40*u,bx=W-bw-14*u,by=16*u,bg=x.createLinearGradient(bx,by,bx,by+bh);bg.addColorStop(0,"#fff0a8");bg.addColorStop(1,"#f2a33a");x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,12*u):x.rect(bx,by,bw,bh);x.fill();x.strokeStyle="#7a4300";x.lineWidth=2*u;x.stroke();
+  x.fillStyle="#4a2500";x.font="900 "+26*u+"px 'Be Vietnam Pro',sans-serif";x.fillText("+"+PL_MAX,bx+bw/2,by+29*u);
+  try{evoCache[k]=cv.toDataURL("image/jpeg",.9)}catch(e){evoCache[k]="art/ev-"+t+"-"+i+".jpg"}cb(evoCache[k])};im.onerror=()=>cb("art/ev-"+t+"-"+i+".jpg");im.src="art/ev-"+t+"-"+i+".jpg";return}
   const ld=(s,f)=>{const m=new Image();m.onload=()=>f(m);m.onerror=()=>f(null);m.src=s};
   const go=fr=>ld(pxUrl(t,i),sp=>{const c=cardOf(t,i),E=EL[elOfC(c)]||EL[4],cv=document.createElement("canvas");cv.width=480;cv.height=672;const x=cv.getContext("2d");
     const hx=115,hy=147,hw=250,hh=410,cx=hx+hw/2,cy=hy+hh*.62;
