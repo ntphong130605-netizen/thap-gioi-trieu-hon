@@ -1219,6 +1219,23 @@ h3.hd.sub{padding-bottom:18px}
 #coll.xcm #shgo,#coll.xcm .in>.card:last-child{display:none}
 .tab.xt{background:linear-gradient(180deg,rgba(224,57,45,.35),rgba(30,120,70,.35));border-color:#ffd166!important}
 #sc .scb i{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+.mute{position:relative}.mute .dot{position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;border:1.5px solid #120c2c;display:none}
+#mbx{position:fixed;inset:0;z-index:9000;background:rgba(6,3,20,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+#mbx.on{display:flex}
+.mbp{position:relative;width:100%;max-width:400px;max-height:86vh;overflow:auto;background:linear-gradient(160deg,#241a52,#130d30);border:1.5px solid #ffd16688;border-radius:20px;padding:20px 16px 16px;box-shadow:0 20px 60px #000a,0 0 30px #ffd16622 inset;color:#efe9ff}
+.mbx-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:1rem;padding:0}
+.mbp h2{margin:0;font-size:1.15rem;color:#ffe08a}.mbp h3{margin:4px 0;font-size:1rem;color:#ffe08a}.mbp p{margin:6px 0 12px;font-size:.82rem;color:#c9bff0;line-height:1.45}
+.mbico{font-size:2.4rem;text-align:center;filter:drop-shadow(0 4px 8px #000a)}#mbLogin,#mbCode{text-align:center}
+.mbp label{display:block;text-align:left;font-size:.78rem;color:#c9bff0}.mbp input{width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid #ffffff30;background:#0d0820;color:#fff;font:inherit;font-size:.95rem;outline:none}.mbp input:focus{border-color:#ffd166}
+.mbbtn{margin-top:12px;width:100%;padding:12px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:.95rem;color:#2a1700;background:linear-gradient(180deg,#ffe08a,#ffb347);box-shadow:0 4px 0 #a86a12,0 8px 16px #0006}.mbbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #a86a12}.mbbtn:disabled{opacity:.45;filter:grayscale(.6)}
+.mberr,.mbmsg{min-height:18px;margin-top:8px;font-size:.8rem;color:#ff8fa3}.mbmsg.ok{color:#8bf0b0}
+#mbMain,#mbIn2,#mbCode{display:none}#mbx.in #mbMain{display:block}#mbx.in #mbLogin{display:none}#mbMain.p-in #mbIn2{display:block}#mbMain.p-code #mbCode{display:block}
+.mbh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:38px}.mbh small{color:#a99fd8;font-size:.74rem}.mbout{border:1px solid #ffffff30;background:#ffffff10;color:#d8d0ff;border-radius:10px;padding:6px 10px;font-size:.74rem}
+.mbtabs{display:flex;gap:6px;margin:12px 0}.mbtabs button{flex:1;padding:9px;border-radius:12px;border:1px solid #ffffff25;background:#ffffff0c;color:#cfc6f5;font:inherit;font-weight:700;font-size:.85rem}.mbtabs button.on{background:#ffd16626;border-color:#ffd166;color:#ffe08a}.mbtabs i{font-style:normal;background:#ff4d6d;color:#fff;border-radius:9px;padding:0 6px;font-size:.7rem;margin-left:3px}.mbtabs i:empty{display:none}
+.mbm{display:flex;gap:10px;align-items:center;padding:10px;margin-bottom:8px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1c}.mbm.done{opacity:.5}.mbm .ic{font-size:1.7rem;flex:none}.mbm .tx{flex:1;min-width:0}.mbm b{display:block;font-size:.88rem;color:#fff}.mbm small{display:block;color:#b7acea;font-size:.74rem;line-height:1.35;margin-top:2px}.mbm em{font-style:normal;color:#ffe08a;font-weight:800;font-size:.8rem}
+.mbm button{flex:none;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:.8rem;color:#2a1700;background:linear-gradient(180deg,#ffe08a,#ffb347)}.mbm.done button{background:#ffffff1a;color:#bbb}
+.mbrow{display:flex;gap:8px;align-items:stretch}.mbrow input{margin-top:12px;text-align:center;letter-spacing:.12em;font-weight:800;text-transform:uppercase}.mbrow .mbbtn{width:auto;padding:0 18px}
 </style>
 </head>
 <body>
@@ -1254,11 +1271,21 @@ h3.hd.sub{padding-bottom:18px}
     <div id="d-conf"><div class="rb"><h2>Bỏ trận?</h2><p>Bỏ cuộc sẽ tính là thua.</p><div class="bs"><button data-a="cno">Ở lại</button><button data-a="cyes">Bỏ cuộc</button></div></div></div>
   </div>
 
+<div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
+ <div id="mbLogin"><div class="mbico">📮</div><h2>Đăng nhập hòm thư</h2><p>Đăng nhập để mở hòm thư và nhận quà. Quà và tiến trình lưu trên thiết bị này.</p>
+  <label>Tên đăng nhập hoặc email<input id="mbUser" maxlength="40" autocomplete="off" autocapitalize="none" placeholder="vd: lukhach@email.com"></label>
+  <button class="mbbtn" id="mbIn" type="button">Đăng nhập</button><div class="mberr" id="mbErr"></div></div>
+ <div id="mbMain"><div class="mbh"><div><h2>✉️ Hòm thư</h2><small id="mbWho"></small></div><button class="mbout" id="mbOut" type="button">Đăng xuất</button></div>
+  <div class="mbtabs"><button data-p="in" class="on" type="button">Thư <i id="mbN"></i></button><button data-p="code" type="button">Mã quà</button></div>
+  <div id="mbIn2"><div id="mbList"></div><button class="mbbtn" id="mbAll" type="button">Nhận tất cả</button></div>
+  <div id="mbCode"><div class="mbico">🎟️</div><h3>Nhập mã quà tặng</h3><p>Mã gồm chữ và số, không phân biệt hoa thường. Mỗi mã chỉ dùng một lần.</p>
+   <div class="mbrow"><input id="mbCI" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="NHẬP MÃ"><button class="mbbtn" id="mbCB" type="button">Đổi</button></div><div class="mbmsg" id="mbCM"></div></div>
+ </div></div></div>
   <header id="hud">
     <button class="av" id="avBtn" aria-label="Hồ sơ"><span class="lv" id="lvB">1</span></button>
     <div class="me"><b id="pname">Lữ khách</b><div class="xp"><i id="xpb" style="width:0"></i></div></div>
     <div class="sp"></div>
-    <button class="mute" id="snd" aria-label="Âm thanh">🔊</button>
+    <button class="mute" id="mbBtn" aria-label="Hòm thư" type="button">✉️<b class="dot" id="mbDot"></b></button>
     <div class="dchip" aria-live="polite"><svg class="gm big" viewBox="0 0 24 24"><use href="#i-gem"/></svg><b id="dia">0</b><button id="plus" aria-label="Nạp kim cương">+</button></div>
   </header>
 
@@ -1694,7 +1721,7 @@ function renderHud(){try{frPresence()}catch(e){}
 
   const L=lvInfo(ST.xp);
   $("lvB").textContent=L.l;$("pname").textContent=ST.name;$("xpb").style.width=(L.cur/L.need*100)+"%";
-  avSet($("avBtn"));showDia();$("snd").textContent=ST.mute?"🔇":"🔊";$("qDot").style.display=qClaimable()?"block":"none";
+  avSet($("avBtn"));showDia();try{mbDotUp()}catch(e){}$("qDot").style.display=qClaimable()?"block":"none";
   $("shopDot").style.display=Date.now()-ST.daily>22*36e5?"block":"none";
 }
 function oddsData(){const T=cards(),tot=T.reduce((s,c)=>s+W8[c.r],0),p=[0,0,0];T.forEach(c=>p[c.r]+=W8[c.r]);return p.map(v=>v/tot*100)}
@@ -2507,7 +2534,7 @@ $("go").onclick=()=>{
   if(phase===0){if(canOpen())showPick(1,false);else go("shop")}
 };
 $("skip").onclick=()=>{if(phase>=1&&phase<=5){cur=SHOWN;packG.visible=false;pts.material.opacity=0;phase=7;t0=performance.now()-1000;pool.forEach(g=>g.visible=false);cineOff();capOff()}};
-$("snd").onclick=()=>{ST.mute=ST.mute?0:1;save();ac();renderHud();if(!ST.mute)sfx("coin")};
+
 $("qlist").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;const q=qState(),k=b.dataset.k;
   if(k==="bonus"){if(!q.b&&QDEF.every(d=>q.c[d[0]])){q.b=1;ST.dia+=QBONUS;toast("+"+QBONUS+" 💎 thưởng hoàn thành")}}
   else{const d=QDEF.find(x=>x[0]===k);if(!q.c[k]&&q.p[k]>=d[2]){q.c[k]=1;ST.dia+=d[3];toast("+"+d[3]+" 💎")}}
@@ -3649,5 +3676,39 @@ try{renderHome()}catch(_){}
 
 $("sets").addEventListener("click",function(e){const b=e.target.closest(".prow");if(!b)return;cth=+b.dataset.i;go("coll")});
 
+
+(function(){
+const MAILS=[{id:"m_welcome",ic:"🎊",t:"Chào mừng lữ khách",b:"Quà chào mừng bạn đến với Thập Giới Triệu Hồn.",gem:200},
+{id:"m_xm26",ic:"🎄",t:"Quà Giáng Sinh Triệu Hồn",b:"Sự kiện Giáng Sinh diễn ra đến 03/01/2027. Chúc bạn mở được thẻ UR!",gem:500},
+{id:"m_thanks",ic:"💌",t:"Thư tri ân người chơi",b:"Cảm ơn bạn đã đồng hành cùng chúng mình.",gem:300}];
+const CODES={THAPGIOI:300,GIANGSINH:500,TRIEUHON26:1000};
+const $x=id=>document.getElementById(id);
+const mb=()=>{if(!ST.mbx)ST.mbx={cl:{},codes:{}};return ST.mbx};
+const unread=()=>MAILS.filter(m=>!mb().cl[m.id]).length;
+window.mbDotUp=function(){const d=$x("mbDot");if(d)d.style.display=(ST.mailUser&&unread())||(!ST.mailUser)?"block":"none"};
+function render(){const o=$x("mbx"),on=!!ST.mailUser;o.classList.toggle("in",on);if(!on)return;
+ $x("mbWho").textContent="Tài khoản: "+ST.mailUser;const n=unread();$x("mbN").textContent=n||"";
+ $x("mbList").innerHTML=MAILS.map(m=>{const d=mb().cl[m.id];return `<div class="mbm${d?" done":""}"><span class="ic">${m.ic}</span><span class="tx"><b>${m.t}</b><small>${m.b}</small><em>+${m.gem} 💎</em></span><button type="button" data-m="${m.id}" ${d?"disabled":""}>${d?"Đã nhận":"Nhận"}</button></div>`}).join("");
+ $x("mbAll").disabled=!n;mbDotUp()}
+function give(g){ST.dia+=g;save();try{renderHud()}catch(e){}try{sfx("coin")}catch(e){}}
+function claim(id){const m=MAILS.find(x=>x.id===id);if(!m||mb().cl[id])return 0;mb().cl[id]=1;give(m.gem);return m.gem}
+function open(){$x("mbx").classList.add("on");$x("mbx").setAttribute("aria-hidden","false");$x("mbMain").className=($x("mbMain").className.match(/p-\w+/)||["p-in"])[0];render()}
+function close(){$x("mbx").classList.remove("on");$x("mbx").setAttribute("aria-hidden","true")}
+$x("mbBtn").onclick=open;$x("mbClose").onclick=close;$x("mbx").addEventListener("click",e=>{if(e.target===$x("mbx"))close()});
+$x("mbMain").className="p-in";
+$x("mbIn").onclick=()=>{const v=$x("mbUser").value.trim();if(v.length<3){$x("mbErr").textContent="Nhập ít nhất 3 ký tự.";return}if(!/^[\w.@+\-]{3,40}$/.test(v)){$x("mbErr").textContent="Chỉ dùng chữ, số và . _ - @ +";return}$x("mbErr").textContent="";ST.mailUser=v;save();render();toast("✉️ Đã đăng nhập hòm thư")};
+$x("mbUser").addEventListener("keydown",e=>{if(e.key==="Enter")$x("mbIn").click()});
+$x("mbOut").onclick=()=>{ST.mailUser="";save();$x("mbUser").value="";render();mbDotUp()};
+$x("mbList").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const g=claim(b.dataset.m);if(g)toast("🎁 +"+g+" 💎");render()});
+$x("mbAll").onclick=()=>{let t=0;MAILS.forEach(m=>t+=claim(m.id));if(t)toast("🎁 Đã nhận +"+t+" 💎");render()};
+document.querySelectorAll(".mbtabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".mbtabs button").forEach(x=>x.classList.toggle("on",x===b));$x("mbMain").className="p-"+b.dataset.p});
+function redeem(){const c=$x("mbCI").value.trim().toUpperCase().replace(/\s+/g,""),m=$x("mbCM");m.className="mbmsg";
+ if(!c){m.textContent="Hãy nhập mã quà.";return}
+ if(!(c in CODES)){m.textContent="Mã không hợp lệ hoặc đã hết hạn.";return}
+ if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}
+ mb().codes[c]=1;give(CODES[c]);m.className="mbmsg ok";m.textContent="🎉 Đổi mã thành công: +"+CODES[c]+" 💎";$x("mbCI").value="";toast("🎟️ +"+CODES[c]+" 💎")}
+$x("mbCB").onclick=redeem;$x("mbCI").addEventListener("keydown",e=>{if(e.key==="Enter")redeem()});
+mbDotUp();
+})();
 </script>
 </body></html>
