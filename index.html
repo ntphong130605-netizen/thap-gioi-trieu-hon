@@ -330,7 +330,7 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 .chip.r3{background:linear-gradient(90deg,#ff9ee8,#ffd166);color:#3a0a2e}
 .chip.csx{background:linear-gradient(90deg,#ff5a2c,#ffd36a);color:#2a0c00}.chip.cbs{background:linear-gradient(90deg,#27c08a,#a6efd0);color:#052a1c}.chip.cct{background:linear-gradient(90deg,#d6a63a,#fff0b0);color:#2a1a00}
 #spcoll{display:none}#coll.spm #spcoll{display:block}#coll.spm .in>.cpr,#coll.spm .in>#cmile,#coll.spm .in>.gh,#coll.spm .in>.album,#coll.spm .in>#exrow,#coll.spm .in>#fzcard,#coll.spm .in>.shgo{display:none}
-.spch{border-radius:16px;padding:16px 14px;margin:6px 0 12px;border:1px solid #b99a4a;background-size:cover;background-position:center;position:relative;overflow:hidden}.spch h3{margin:0 0 4px;font-size:1.15rem;letter-spacing:.12em;color:#ffe8b0;text-shadow:0 0 12px #ffb84a}.spch p{margin:0 0 8px;font-size:.74rem;color:#d9c7ff}.spch .mini{margin:6px 0 4px}.spch small{font-size:.7rem;color:#e8dcc0}
+.spch{border-radius:16px;padding:16px 14px;margin:6px 0 12px;border:1px solid #b99a4a;background-size:cover;background-position:center;position:relative;overflow:hidden}.spch .spcv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.8}.spch::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,4,14,.15),rgba(8,4,14,.82));z-index:0;pointer-events:none}.spch>*:not(video){position:relative;z-index:1}.spch h3{margin:0 0 4px;font-size:1.15rem;letter-spacing:.12em;color:#ffe8b0;text-shadow:0 0 12px #ffb84a}.spch p{margin:0 0 8px;font-size:.74rem;color:#d9c7ff}.spch .mini{margin:6px 0 4px}.spch small{font-size:.7rem;color:#e8dcc0}
 .spbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.spbtn button{flex:1 1 30%;min-width:0;padding:9px 6px;border-radius:12px;border:1px solid #ffd36a;background:rgba(20,10,30,.7);color:#ffe8b0;font-weight:700;font-size:.74rem;cursor:pointer}.spbtn button.pri{background:linear-gradient(180deg,#ffcf5a,#ff9a2e);color:#2a1400}
 .spgh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 6px}.spgh b{font-size:.95rem}.spgh span{font-size:.72rem;opacity:.8}
 .chip.r0{background:var(--s0)}.chip.r1{background:var(--s1);color:#fff}.chip.r2{background:var(--s2)}
@@ -1554,7 +1554,7 @@ const PXOK={};const EVSET=new Set(["0:10", "0:8", "0:9", "1:10", "1:8", "1:9", "
 function probePx(t,i,cb){const k=t+":"+i;if(PXOK[k]!==undefined)return;PXOK[k]=false;const im=new Image();im.onload=()=>{PXOK[k]=true;cb&&cb()};im.src=pxUrl(t,i)}
 function capOff(){$("cap").classList.remove("on");const r=$("rspr");if(r)r.classList.remove("on")}
 function rsprShow(c){const r=$("rspr");if(!r||c.t==null||c.t<0)return;const k=c.t+":"+c.i;const go=()=>{r.style.setProperty("--fc",["#8fd3ff","#b79bff","#ffd166","#ff9ee8"][c.r]||"#ffd166");r.style.backgroundImage="url("+pxUrl(c.t,c.i)+")";r.classList.remove("on");void r.offsetWidth;r.classList.add("on")};if(PXOK[k])go();else{PXOK[k]=false;const im=new Image();im.onload=()=>{PXOK[k]=true;if($("cap").classList.contains("on"))go()};im.src=pxUrl(c.t,c.i)}}
-const ART={};const PFX={0:"tt",1:"vn2",2:"ts",3:"qa",4:"th",5:"rt",6:"cg",7:"hd",8:"bt",9:"hs"};for(const k in PFX)for(let i=0;i<10;i++){ART[k+":"+i]="art/"+PFX[k]+"-"+i+".jpg"}for(let i=0;i<8;i++)ART["a:"+i]="art/av-"+i+".jpg";const FREEAV=[0,1,2,3,4,5,6,7].map(i=>"a:"+i);
+const ART={};const PFX={0:"tt",1:"vn2",2:"ts",3:"qa",4:"th",5:"rt",6:"cg",7:"hd",8:"bt",9:"hs"};for(const k in PFX)for(let i=0;i<10;i++){ART[k+":"+i]="art/"+PFX[k]+"-"+i+".jpg"}PFX[11]="sc";for(let i=0;i<8;i++)ART["a:"+i]="art/av-"+i+".jpg";const FREEAV=[0,1,2,3,4,5,6,7].map(i=>"a:"+i);
 const SK2=[["Vẩy Cá Lấp Lánh","Ném vẩy sáng, gây sát thương nhẹ lên toàn bộ kẻ địch."],["Ngọc Trai Hộ Mệnh","Nâng viên ngọc phát sáng, tạo khiên bảo vệ cả đội."],["Cặp Càng Kẹp Chặt","Kẹp địch bằng càng, khiến chúng không thể hành động một lượt."],["Mũi Xiên Xanh Thẫm","Phóng xiên xuyên giáp, gây sát thương lên mục tiêu yếu máu nhất."],["Hạt Ngọc Ẩn Mình","Khép vỏ lại, né tránh đòn kế tiếp của địch."],["Tiếng Hát Hộ Hải","Cất tiếng hát cổ xưa, hồi sinh lực cho cả đội."],["Kim Kiếm Thần Quy","Rút kim kiếm tỏa sáng, chém mạnh và làm địch yếu đi."],["Cuồng Nộ Vây Cá","Lao vào cắn xé liên tiếp, càng đông địch càng mạnh."],["Tam Xoa Hải Vương","Triệu sóng thần từ tam xoa, gây sát thương diện rộng."],["Đại Triều Dâng Trào","Gọi thủy triều dâng, hồi sinh lực và tăng tốc cả đội."]];
 THEMES[2].cards.forEach((c,i)=>{c.sk=SK2[i]});
 const SK3=[["Tiếng Thì Thầm","Thì thầm nỗi sợ, làm một kẻ địch bỏ lỡ lượt."],["Cánh Dơi Đêm","Vỗ cánh trong bóng tối, né đòn và hồi chút sinh lực."],["Lưới Nhện Bạc","Giăng tơ trói địch, giảm tốc độ toàn bộ kẻ địch."],["Đèn Lồng Ma Quái","Soi sáng điểm yếu, tăng sát thương cho cả đội."],["Khúc Sáo Xương","Thổi sáo xương, hồi sinh lực cho đồng đội."],["Nụ Hôn Huyết Nguyệt","Hút sinh lực kẻ địch để hồi máu cho bản thân."],["Tiếng Hú Trăng Tròn","Hú dưới trăng, tăng mạnh công của cả đội."],["Lời Nguyền Xác Ướp","Giáng lời nguyền cổ, địch giảm sức mạnh nhiều lượt."],["Ngai Xương Dạ Hành","Triệu hồi bóng đêm, gây sát thương diện rộng."],["Nhật Thực Hắc Ám","Che khuất mặt trời, làm choáng toàn bộ kẻ địch."]];
@@ -1815,13 +1815,14 @@ function flash(col){const f=$("flash");f.style.setProperty("--fc",col);f.classLi
 function banner(txt,cls){const b=$("banner");b.className=cls||"";b.textContent=txt;void b.offsetWidth;b.classList.add("go")}
 function cineOn(kind,art){const c=$("cine");c.className="on "+kind;c.querySelector(".art").style.backgroundImage=art?"url("+art+")":"none"}
 function cineOff(){$("cine").className=""}
+const avOwn=(t,i)=>i===10?ST.ex[t]>0:(+t===11?(spS().cnt[i]>0):ST.cnt[t][i]>0);
 const hex=n=>"#"+n.toString(16).padStart(6,"0");
 function avSet(el){
   const a=ST.av;let ok=false;
-  const fa=!!a&&a[0]==="a";if(fa&&ART[a])ok=true;else if(a&&ART[a]){const [t,i]=a.split(":").map(Number);ok=i===10?ST.ex[t]>0:ST.cnt[t][i]>0}
+  const fa=!!a&&a[0]==="a";if(fa&&ART[a])ok=true;else if(a&&ART[a]){const [t,i]=a.split(":").map(Number);ok=avOwn(t,i)}
   const fr=(ST.fr!=null&&ST.done[ST.fr])?THEMES[ST.fr].hue:null;
   el.classList.toggle("sf",fr!=null);if(fr!=null){el.style.setProperty("--rot",(fr-180)+"deg");el.style.setProperty("--hh",fr)}
-  if(ok&&!fa){const t=+a.split(":")[0];el.classList.add("mv");el.style.setProperty("--mc","hsl("+TH(t).hue+" 95% 66%)")}else el.classList.remove("mv");
+  if(ok&&!fa){const t=+a.split(":")[0];el.classList.add("mv");el.style.setProperty("--mc","hsl("+(((TH(t)||{}).hue)??48)+" 95% 66%)")}else el.classList.remove("mv");
   const lv=lvInfo(ST.xp).l,tr=lv>=15?2:lv>=5?1:0;el.classList.remove("t0","t1","t2");el.classList.add("t"+tr);el.title="Khung "+["Đồng","Vàng","Huyền thoại"][tr];
   const keep=el.querySelector(".lv");
   el.style.backgroundImage=ok?"url("+ART[a]+")":"none";
@@ -1832,9 +1833,9 @@ function avSet(el){
 function pcVid(cv,t){const v=cv.querySelector(".pcvid");if(!v)return;if(t<0||reduce){v.classList.remove("on");v.removeAttribute("src");return}
   const u="art/cv-"+PFX[t]+".mp4";if(v.dataset.u===u&&v.classList.contains("on"))return;v.dataset.u=u;v.classList.remove("on");v.onloadeddata=()=>{v.classList.add("on");const p=v.play();p&&p.catch&&p.catch(()=>{})};v.onerror=()=>v.classList.remove("on");v.src=u;v.load()}
 function pCover(){const cv=$("pCv");if(!cv)return;const a=ST.av;let t=-1,i=-1;
-  if(a&&ART[a]&&a[0]!=="a"){[t,i]=a.split(":").map(Number);if(!(i===10?ST.ex[t]>0:ST.cnt[t][i]>0))t=-1}
+  if(a&&ART[a]&&a[0]!=="a"){[t,i]=a.split(":").map(Number);if(!avOwn(t,i))t=-1}
   if(t<0){const k=ST.fav!=null?ST.fav:0;cv.className="pcv none";pcVid(cv,-1);cv.querySelector(".bgz").style.backgroundImage="url("+(BGU[k]||"")+")";cv.querySelector(".pcn").textContent="";return}
-  const c=i===10?THEMES[t].ex:THEMES[t].cards[i];const col=["#8fd3ff","#b79bff","#ffd166","#ff9ee8"][c.r]||"#ffd166";
+  const c=+t===11?SPBY[i]:(i===10?THEMES[t].ex:THEMES[t].cards[i]);const col=["#8fd3ff","#b79bff","#ffd166","#ff9ee8"][c.r]||"#ffd166";
   cv.className="pcv";cv.style.setProperty("--fc",col);cv.querySelector(".bgz").style.backgroundImage="url("+(BGU[t]||"")+")";
   cv.querySelector(".pcs").style.backgroundImage="url("+pxUrl(t,i)+")";pcVid(cv,t);cv.querySelector(".pcn").textContent=c.n+" · "+RL(c)}
 let diaShown=-1;
@@ -1911,7 +1912,7 @@ function renderProf(){
   $("favs").innerHTML=THEMES.map((T,i)=>`<button data-v="${i}" aria-pressed="${ST.fav===i}" style="background-image:url(${PACKU[i]||""})" aria-label="${T.tab}"></button>`).join("");
   let pf=$("pFav");if(!pf){pf=document.createElement("div");pf.id="pFav";pf.className="pfav";$("nameIn").after(pf)}
   pf.textContent=ST.fav!=null?"Bộ yêu thích: "+THEMES[ST.fav].tab:"";
-  const opts=[];THEMES.forEach((t,i)=>t.cards.forEach(c=>{if(ART[i+":"+c.i]&&ST.cnt[i][c.i]>0)opts.push(i+":"+c.i)}));THEMES.forEach((t,i)=>{if(ST.ex[i]>0)opts.push(i+":10")});
+  const opts=[];THEMES.forEach((t,i)=>t.cards.forEach(c=>{if(ART[i+":"+c.i]&&ST.cnt[i][c.i]>0)opts.push(i+":"+c.i)}));THEMES.forEach((t,i)=>{if(ST.ex[i]>0)opts.push(i+":10")});{const sp=spS();SPALL.forEach(c=>{if(ART["11:"+c.i]&&sp.cnt[c.i]>0)opts.push("11:"+c.i)})}
   $("avp").innerHTML=`<div class="avh">Nhân vật</div><button data-a="" aria-pressed="${!ST.av}" aria-label="Mặc định">🧙</button>`+FREEAV.map(k=>`<button data-a="${k}" aria-pressed="${ST.av===k}" style="background-image:url(${ART[k]})" aria-label="Nhân vật"></button>`).join("")+(opts.length?`<div class="avh">Thẻ đã sưu tập</div>`:"")+opts.map(k=>`<button data-a="${k}" aria-pressed="${ST.av===k}" style="background-image:url(${ART[k]})" aria-label="Ảnh đại diện"></button>`).join("");
 }
 const SHOP=[[100,"Túi nhỏ",0,""],[550,"Túi vừa",10,"Phổ biến"],[1200,"Rương bạc",20,""],[2600,"Rương vàng",30,"Giá trị nhất"]];
@@ -2548,9 +2549,10 @@ function renderSpColl(){
     if(!k)return `<div class="slot off"><span class="sil" style="background-image:url(${a})"></span><span class="rr chip ${RCL(c)}">${RL(c)}</span>?</div>`;
     return `<button class="slot" data-i="${c.i}" type="button" style="border-color:${bc};background-image:url(${a})"><span class="rr chip ${RCL(c)}">${RL(c)}</span>${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c.n}</span></button>`};
   const grp=(nm,col,list)=>`<div class="spgh"><b style="color:${col}">${nm}</b><span>${list.filter(c=>s.cnt[c.i]>0).length}/${list.length}</span></div><div class="album"><div class="grid">${list.map(tile).join("")}</div></div>`;
-  H.innerHTML=`<div class="spch" style="background-image:linear-gradient(rgba(8,4,14,.5),rgba(8,4,14,.88)),url(art/bg-spb.jpg),url(art/bg-sp.jpg)"><h3>✦ TỨ CỰC CHÍ TÔN</h3><p>Bộ sưu tập giới hạn · 4 Chí Tôn · 4 Thần Thú · 4 Siêu Thẻ · Song Nữ</p><div class="mini"><i style="width:${n/N*100}%"></i></div><small>${n}/${N} thẻ · ${tk} lượt mở gói</small><div class="spbtn"><button class="pri" data-a="o1" type="button">🎴 Mở gói (${tk})</button><button data-a="fuse" type="button">🔮 Hợp nhất</button><button data-a="rank" type="button">🏆 Xếp hạng</button></div></div>`
+  H.innerHTML=`<div class="spch" style="background-image:linear-gradient(rgba(8,4,14,.5),rgba(8,4,14,.88)),url(art/bg-spb.jpg),url(art/bg-sp.jpg)"><video class="spcv" muted loop playsinline autoplay preload="auto" aria-hidden="true" src="art/cv-sc.mp4"></video><h3>✦ TỨ CỰC CHÍ TÔN</h3><p>Bộ sưu tập giới hạn · 4 Chí Tôn · 4 Thần Thú · 4 Siêu Thẻ · Song Nữ</p><div class="mini"><i style="width:${n/N*100}%"></i></div><small>${n}/${N} thẻ · ${tk} lượt mở gói</small><div class="spbtn"><button class="pri" data-a="o1" type="button">🎴 Mở gói (${tk})</button><button data-a="fuse" type="button">🔮 Hợp nhất</button><button data-a="rank" type="button">🏆 Xếp hạng</button></div></div>`
    +[0,1,2,3].map(g=>grp(SPG[g].n+" · "+SPG[g].fin,SPG[g].col,SPCARDS.filter(c=>c.g===g).concat(SPFR.filter(c=>c.g===g),[SPFIN[g],SPBEAST[g],SPSUP[g]]))).join("")
    +grp("Song Nữ","#ff9ee8",SPCARDS.filter(c=>c.g===4));
+  try{const v=H.querySelector(".spcv");v&&v.play&&v.play().catch(()=>{})}catch(_){}
 }
 function spFuse0(g){const s=spS(),fi=SPB+49+g;if(s.cnt[fi]>0||spGrpOwn(g)<10)return;s.cnt[fi]=1;ST.dia+=500;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[fi],neu:true}],500,"✦ HỢP NHẤT: "+SPG[g].fin+" · +500 💎")}
 function spFuseB0(g){const s=spS(),bi=SPB+69+g;if(s.cnt[bi]>0||![0,1,2,3].every(k=>s.cnt[SPB+53+g*4+k]>0))return;s.cnt[bi]=1;ST.dia+=300;save();try{renderHud()}catch(_){}spOpen();spShow([{c:SPBY[bi],neu:true}],300,"✦ GHÉP ĐỦ 4 MẢNH: "+SPBY[bi].n+" · +300 💎")}
@@ -2571,7 +2573,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v161</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v162</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
