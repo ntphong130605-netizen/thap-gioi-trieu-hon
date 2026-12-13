@@ -1316,6 +1316,28 @@ h3.hd.sub{padding-bottom:18px}
 .mute{position:relative}.mute .dot{position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;border:1.5px solid #120c2c;display:none}
 #mbx{position:fixed;inset:0;z-index:9000;background:rgba(6,3,20,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
 #mbx.on{display:flex}
+#gate{position:fixed;inset:0;z-index:100000;display:none;overflow:auto;background:#080414;color:#fff}#gate.on{display:block}
+#gate .gv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+#gate .gsh{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(8,4,20,.05),rgba(8,4,20,.78) 78%),linear-gradient(rgba(8,4,20,.25),rgba(8,4,20,.9) 92%)}
+#gate .gs{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe08a;box-shadow:0 0 10px 3px #ffd16699;animation:gsp 7s linear infinite;opacity:0}
+#gate .gs1{left:18%;bottom:-10px}#gate .gs2{left:52%;bottom:-10px;animation-delay:2.4s;background:#9cf5c2;box-shadow:0 0 10px 3px #6cf0a699}#gate .gs3{left:82%;bottom:-10px;animation-delay:4.6s;background:#fff;box-shadow:0 0 10px 3px #fff8}
+@keyframes gsp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh) translateX(18px);opacity:0}}
+#gate .gw{position:relative;z-index:2;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(24px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+#gate .glg{text-align:center}#gate .glg small{display:block;letter-spacing:.32em;font-size:.68rem;color:#ffd98a;opacity:.9}
+#gate .glg h1{margin:8px 0 6px;font-size:2.1rem;line-height:1.08;font-weight:900;letter-spacing:.06em;background:linear-gradient(180deg,#fff6cf,#ffc94d 55%,#d9892a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a2d0a) drop-shadow(0 0 18px #ffb34777);animation:gtl 4s ease-in-out infinite}
+@keyframes gtl{50%{filter:drop-shadow(0 3px 0 #5a2d0a) drop-shadow(0 0 30px #ffb347cc)}}
+#gate .glg p{margin:0;font-size:.85rem;color:#e7defc;text-shadow:0 2px 8px #000}
+#gate .gcard{width:100%;max-width:380px;box-sizing:border-box;padding:16px 16px 14px;border-radius:22px;background:linear-gradient(160deg,rgba(40,28,88,.72),rgba(16,10,40,.8));border:1.5px solid #ffd16677;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px #000b,0 0 34px #ffd16618 inset}
+#gate .gtabs{display:flex;gap:6px;margin-bottom:12px}#gate .gtabs button{flex:1;padding:10px;border-radius:12px;border:1px solid #ffffff28;background:#ffffff0c;color:#d6cdf7;font:inherit;font-weight:800;font-size:.88rem}#gate .gtabs button.on{background:#ffd16630;border-color:#ffd166aa;color:#ffe08a}
+#gate label{display:block;margin-top:10px;text-align:left;font-size:.78rem;color:#cfc6f5}
+#gate input{width:100%;box-sizing:border-box;margin-top:6px;padding:13px;border-radius:12px;border:1.5px solid #ffffff30;background:#0d0820cc;color:#fff;font:inherit;font-size:16px;outline:0}#gate input:focus{border-color:#ffd166}
+#gate .gpw{position:relative;display:block}#gate .gpw input{padding-right:46px}#gate .gpw button{position:absolute;right:4px;top:6px;bottom:0;width:42px;border:0;background:none;color:#cfc6f5;font-size:1.05rem}
+#gate .gbtn{margin-top:14px;width:100%;padding:13px;border:0;border-radius:14px;font:inherit;font-weight:900;font-size:1rem;letter-spacing:.04em;color:#2a1700;background:linear-gradient(180deg,#ffe08a,#ffb347);box-shadow:0 4px 0 #a86a12,0 8px 18px #0007}#gate .gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a12}#gate .gbtn:disabled{opacity:.6}
+#gate .gerr{min-height:18px;margin-top:8px;font-size:.8rem;color:#ff8fa3;text-align:center}
+#gate .gdemo{margin-top:6px;font-size:.76rem;color:#b9aee0;text-align:center}#gate .gdemo button{margin-left:4px;border:1px solid #ffd16688;background:#1c1447;color:#ffd166;border-radius:8px;padding:4px 9px;font:inherit;font-size:.74rem}
+#gate .gft{margin:0;font-size:.7rem;color:#a99fd6;text-align:center;text-shadow:0 1px 6px #000}
+@media (max-height:640px){#gate .glg h1{font-size:1.6rem}}
+
 .mbp{position:relative;width:100%;max-width:400px;max-height:86vh;overflow:auto;background:linear-gradient(160deg,#241a52,#130d30);border:1.5px solid #ffd16688;border-radius:20px;padding:20px 16px 16px;box-shadow:0 20px 60px #000a,0 0 30px #ffd16622 inset;color:#efe9ff}
 .mbx-x{z-index:3;position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:1rem;padding:0}
 .mbp h2{margin:0;font-size:1.15rem;color:#ffe08a}.mbp h3{margin:4px 0;font-size:1rem;color:#ffe08a}.mbp p{margin:6px 0 12px;font-size:.82rem;color:#c9bff0;line-height:1.45}
@@ -1382,6 +1404,16 @@ h3.hd.sub{padding-bottom:18px}
   </div>
 
 <div id="hall" aria-hidden="true"><div class="hlp"><button class="mbx-x" id="hlClose" type="button" aria-label="Đóng">✕</button><div class="hlh"><img src="art/hall-bg.webp?v=2" alt="" onerror="this.style.display='none'"><div class="hlsh"></div><h2>🏯 Sảnh Thập Giới</h2></div><div class="hltabs"><button data-t="pw" class="on"><i class="uic" style="background-position:0% 33.33%"></i><span>Lực</span></button><button data-t="bs"><i class="uic" style="background-position:80% 33.33%"></i><span>Boss</span></button><button data-t="rc"><i class="uic" style="background-position:100% 100.0%"></i><span>Tái chế</span></button><button data-t="ch"><i class="uic" style="background-position:100% 33.33%"></i><span>Tuần</span></button><button data-t="nw"><i class="uic" style="background-position:40% 66.67%"></i><span>Mới</span></button><button data-t="sk"><i class="uic" style="background-position:60% 66.67%"></i><span>Kỹ năng</span></button></div><div id="hlBody"></div></div></div>
+<div id="gate" aria-hidden="true"><video class="gv" muted loop playsinline autoplay preload="auto" poster="art/bg-spb.jpg" src="art/cv-sc.mp4"></video><i class="gsh"></i><i class="gs gs1"></i><i class="gs gs2"></i><i class="gs gs3"></i>
+ <div class="gw"><div class="glg"><small>✦ TCG · TRIỆU HỒN ✦</small><h1>THẬP GIỚI<br>TRIỆU HỒN</h1><p>Đăng nhập để vào game</p></div>
+ <form class="gcard" id="gForm" autocomplete="on" onsubmit="return false"><div class="gtabs" id="gTabs"><button type="button" data-a="in" class="on">Đăng nhập</button><button type="button" data-a="up">Đăng ký</button></div>
+  <label>Tên đăng nhập<input id="gUser" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3-20 ký tự: chữ, số, _"></label>
+  <label>Mật khẩu<span class="gpw"><input id="gPass" type="password" maxlength="40" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"><button type="button" id="gEye" aria-label="Hiện mật khẩu">👁</button></span></label>
+  <label id="gP2L" style="display:none">Nhập lại mật khẩu<input id="gPass2" type="password" maxlength="40" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></label>
+  <label id="gNL" style="display:none">Biệt danh (nick hiển thị)<input id="gNick" maxlength="16" autocomplete="nickname" placeholder="Để trống = dùng tên đăng nhập"></label>
+  <button class="gbtn" id="gGo" type="submit">Đăng nhập</button><div class="gerr" id="gErr" role="alert"></div>
+  <div class="gdemo" id="gDemo">Chưa có tài khoản? Dùng thử: <button type="button" id="gDemoB">demo / demo123</button></div></form>
+ <p class="gft">Tài khoản lưu trên máy chủ · chơi được trên mọi thiết bị</p></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
  <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
   <div class="mbtabs" id="mbAuthTabs"><button data-a="in" class="on" type="button">Đăng nhập</button><button data-a="up" type="button">Đăng ký</button></div>
@@ -2573,7 +2605,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v163</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v164</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -4304,6 +4336,26 @@ $x("mbCB").onclick=redeem;$x("mbCI").addEventListener("keydown",e=>{if(e.key==="
 $x("aSend").onclick=async()=>{const m=$x("aM");m.className="mbmsg";const to=$x("aTo").value.trim(),t=$x("aT").value.trim(),b=$x("aB").value.trim(),g=Math.max(0,Math.min(1e6,+$x("aG").value|0)),p=Math.max(0,Math.min(100,+$x("aP").value|0));
  if(!to){m.textContent="Nhập tên người nhận hoặc * để gửi tất cả.";return}if(!t){m.textContent="Nhập tiêu đề.";return}if(!g&&!p){m.textContent="Hãy cho ít nhất 1 phần thưởng.";return}
  const r=await BE.send(ST.mailUser,to,t,b,g,p);if(r.err){m.textContent=r.err;return}m.className="mbmsg ok";m.textContent="✅ Đã gửi thư tới "+(to==="*"?"tất cả người chơi":to);$x("aT").value="";$x("aB").value="";render()};
+
+/* ===== Cổng đăng nhập ===== */
+let gMode="in";
+function gateSync(){const g=$x("gate"),need=!ST.mailUser&&!DEMO;g.classList.toggle("on",need);g.setAttribute("aria-hidden",need?"false":"true");const v=g.querySelector(".gv");try{if(need)v.play&&v.play().catch(()=>{});else v.pause&&v.pause()}catch(_){}if(need)close()}
+function gSet(m){gMode=m;document.querySelectorAll("#gTabs button").forEach(b=>b.classList.toggle("on",b.dataset.a===m));$x("gP2L").style.display=m==="up"?"block":"none";$x("gNL").style.display=m==="up"?"block":"none";$x("gDemo").style.display=m==="up"?"none":"";$x("gGo").textContent=m==="up"?"Tạo tài khoản & vào game":"Đăng nhập";$x("gPass").autocomplete=m==="up"?"new-password":"current-password";$x("gErr").textContent=""}
+document.querySelectorAll("#gTabs button").forEach(b=>b.onclick=()=>gSet(b.dataset.a));
+$x("gEye").onclick=()=>{const p=$x("gPass");p.type=p.type==="password"?"text":"password"};
+$x("gDemoB").onclick=()=>{$x("gUser").value="demo";$x("gPass").value="demo123";$x("gErr").textContent=""};
+async function gAuth(){const u=$x("gUser").value.trim(),pw=$x("gPass").value,e=$x("gErr");e.textContent="";
+ if(!/^\w{3,20}$/.test(u)){e.textContent="Tên đăng nhập 3-20 ký tự: chữ, số hoặc _ .";return}
+ if(pw.length<6){e.textContent="Mật khẩu ít nhất 6 ký tự.";return}
+ if(gMode==="up"&&pw!==$x("gPass2").value){e.textContent="Hai mật khẩu chưa khớp.";return}
+ const b=$x("gGo");b.disabled=true;const old=b.textContent;b.textContent="Đang xử lý…";
+ let r;try{r=gMode==="up"?await BE.register(u,pw,$x("gNick").value.trim()):await BE.login(u,pw)}catch(x){r={err:"Lỗi kết nối, thử lại."}}
+ b.disabled=false;b.textContent=old;if(!r||r.err){e.textContent=(r&&r.err)||"Không đăng nhập được.";return}
+ if(gMode==="up"){const l=await BE.login(u,pw);if(!l||l.err){e.textContent=(l&&l.err)||"Đã tạo tài khoản, hãy đăng nhập.";gSet("in");return}ST.mailUser=l.user;ST.nick=l.nick}else{ST.mailUser=r.user;ST.nick=r.nick}
+ save();["gPass","gPass2","gNick"].forEach(i=>$x(i).value="");gateSync();render();try{renderHome()}catch(_){}toast("✦ Chào mừng "+(ST.nick||ST.mailUser))}
+$x("gForm").addEventListener("submit",ev=>{ev.preventDefault();gAuth()});
+$x("mbOut").addEventListener("click",()=>{gSet("in");gateSync()});
+gateSync();
 setAuth("in");mbDotUp();if(ST.sb&&ST.mailUser)BE.refresh().then(()=>{render()});if(DEMO&&!ST.mailUser)BE.login("demo","demo123").then(r=>{if(r&&r.ok){ST.mailUser=r.user;ST.nick=r.nick;save();render()}});
 })();
 </script>
