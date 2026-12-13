@@ -2381,7 +2381,7 @@ const spPx=i=>{const c=SPBY[i];return c?(c.sx?"art/spx-u"+c.g+".png":(c.bs||c.fr
 function spPre(){SPALL.forEach(c=>{const k="-2:"+c.i;if(!artImg[k]&&!artImg["_"+k]){artImg["_"+k]=1;const im=new Image();im.onload=()=>{artImg[k]=im};im.src=spArt(c)}})}
 function spS(){xmS0();if(!ST.sp)ST.sp={cnt:Array(SPB+80).fill(0),used:0,rw:[]};const s=ST.sp;if(s.cnt.length<SPB+80)while(s.cnt.length<SPB+80)s.cnt.push(0);if(ST.cnt[11]!==s.cnt)ST.cnt[11]=s.cnt;if(DEMO&&!s.demo){s.demo=1;ST.packs=Math.max(ST.packs|0,500)}return s}
 function xmS0(){if(ST.xm&&ST.cnt[10]!==ST.xm.cnt&&ST.xm.cnt)ST.cnt[10]=ST.xm.cnt}
-const spTk=()=>{const s=spS();return Math.max(0,Math.floor((ST.packs|0)/100)-(s.used|0))};
+const spTk=()=>{const s=spS();return Math.max(0,Math.floor((ST.packs|0)/100)+(s.bonus|0)-(s.used|0))};
 const spPackLeft=()=>100-((ST.packs|0)%100);
 function spPick(){if(Math.random()<.22){const g=Math.random()*4|0,q=Math.random(),k=q<.45?0:q<.75?1:q<.92?2:3;return SPB+53+g*4+k}const R=Math.random(),ur=SPCARDS.filter(c=>c.r===3),ss=SPCARDS.filter(c=>c.r===2);const L=R<.12?ur:ss;return L[Math.random()*L.length|0].i}
 const SP_DUP={0:15,1:25,2:40,3:100};
@@ -4111,6 +4111,7 @@ $x("mbAll").onclick=async()=>{let g=0,p=0;for(const m of inbox().filter(m=>!m.do
 document.querySelectorAll("#mbTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#mbTabs button").forEach(x=>x.classList.toggle("on",x===b));$x("mbMain").className="p-"+b.dataset.p});
 function redeem(){const c=$x("mbCI").value.trim().toUpperCase().replace(/\s+/g,""),m=$x("mbCM");m.className="mbmsg";
  if(!c){m.textContent="Hãy nhập mã quà.";return}
+ if(c==="TUCUC100"){if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}mb().codes[c]=1;spS().bonus=(spS().bonus|0)+100;save();m.className="mbmsg ok";m.textContent="🎉 +100 lượt mở gói Tứ Cực Chí Tôn";$x("mbCI").value="";toast("🎟️ +100 lượt Tứ Cực Chí Tôn");try{renderHome()}catch(_){}return}
  if(!(c in CODES)){m.textContent="Mã không hợp lệ hoặc đã hết hạn.";return}
  if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}
  mb().codes[c]=1;give(CODES[c]);m.className="mbmsg ok";m.textContent="🎉 Đổi mã thành công: +"+CODES[c]+" 💎";$x("mbCI").value="";toast("🎟️ +"+CODES[c]+" 💎")}
