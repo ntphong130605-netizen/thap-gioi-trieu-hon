@@ -2571,7 +2571,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v160</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v161</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -2986,10 +2986,10 @@ let vKey=null;
 const SLB=[0,10,18,26,34,46];const slOf=(t,i)=>(ST.sl&&ST.sl[t+":"+i])|0,SL_MAX=5;
 function skPanel(c,evo){const x=skxOf(c);
   if(!x)return c.sk?`<div class="skp"><div class="skr"><div><b>${c.sk[0]}</b><small>${c.sk[1]}</small></div></div></div>`:"";
-  const row=(o,lab,on)=>`<div class="skr${on?" on":""}">${skIcon(o.ic,46)}<div><b>${o.n}</b> <em>${lab}</em><small>${o.d}</small><small class="skm">⚡${DU_COST[c.r]} · hồi ${o.c} lượt · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"} · ${o.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" ")}</small></div></div>`;
+  const row=(o,lab,on)=>`<div class="skr${on?" on":""}">${skIcon(o.ic,46)}<div><b>${o.n}</b> <em>${lab}</em><small>${o.d}</small><small class="skm">⚡${DU_COST[c.r]} · hồi ${o.c} lượt · ${(o.k||x.k)==="aoe"?"diện rộng":"1 mục tiêu"} · ${o.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" ")}</small></div></div>`;
   const L=slOf(c.t,c.i),have=(c.i===10?ST.ex[c.t]:ST.cnt[c.t][c.i])|0,need=L+1,dc=100*(L+1),can=L<SL_MAX&&have-1>=need&&ST.dia>=dc;
   const up=ST.cnt&&(have>0)?`<div class="skl"><span>${UI(7)} Luyện kỹ năng <b>Lv ${L}/${SL_MAX}</b> (+${SLB[L]}% sát thương)</span>${L<SL_MAX?`<button class="cta sec" id="sklUp" ${can?"":"disabled"}>${need} thẻ trùng + ${dc}${UI(20)}</button>`:"<em>Tối đa</em>"}</div>`:"";
-  return `<div class="skp">${row(x.s,"Kỹ năng",!evo)}${row(x.e,"Hoá Thần +10",evo)}${up}${bkUI(c,evo)}</div>`}
+  return `<div class="skp">${isUl(c)?row(x.s,"Ulti I",1)+row(x.e,"Ulti II",1):row(x.s,"Kỹ năng",!evo)+row(x.e,"Hoá Thần +10",evo)}${up}${bkUI(c,evo)}</div>`}
 function bkUI(c,evo){if(!evo)return"";const k=c.t+":"+c.i,b=ST.bk&&ST.bk[k],have=(c.i===10?ST.ex[c.t]:ST.cnt[c.t][c.i])|0;if(b)return `<div class="skl"><span>🌌 <b>Đột Phá Cảnh Giới</b>: ${b==='s'?"Kiếm Ý (+12% Công, kỹ năng xuyên 20% Thủ)":"Đạo Tâm (+18% Máu, miễn khống lượt đầu)"}</span></div>`;const ok=have-1>=3&&ST.dia>=1000;return `<div class="skl" style="flex-wrap:wrap"><span>🌌 <b>Đột Phá Cảnh Giới</b> (1 lần/thẻ · 3 thẻ trùng + 1000💎)</span><button class="cta sec" data-bk="s" ${ok?"":"disabled"}>⚔️ Kiếm Ý</button><button class="cta sec" data-bk="d" ${ok?"":"disabled"}>🛡️ Đạo Tâm</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||!vKey)return;const [t,i]=vKey,k=t+":"+i,have=(i===10?ST.ex[t]:ST.cnt[t][i])|0;if((ST.bk&&ST.bk[k])||plusOf(t,i)<PL_MAX||have-1<3||ST.dia<1000)return;if(i===10)ST.ex[t]-=3;else ST.cnt[t][i]-=3;ST.dia-=1000;if(!ST.bk)ST.bk={};ST.bk[k]=b.dataset.bk;save();renderHud();sfx("god");toast("🌌 Đột phá cảnh giới thành công!");$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),true)});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sklUp");if(!b||!vKey)return;const [t,i]=vKey,L=slOf(t,i),have=(i===10?ST.ex[t]:ST.cnt[t][i])|0,need=L+1,dc=100*(L+1);if(L>=SL_MAX||have-1<need||ST.dia<dc)return;if(i===10)ST.ex[t]-=need;else ST.cnt[t][i]-=need;ST.dia-=dc;if(!ST.sl)ST.sl={};ST.sl[t+":"+i]=L+1;hlS().up++;try{badgeChk()}catch(e){}save();renderHud();sfx("god");toast("⭐ Kỹ năng lên Lv "+(L+1));$("vpxs").innerHTML=$("vpxs").innerHTML.replace(/<div class="skp">[\s\S]*$/,"")+skPanel(cardOf(t,i),plusOf(t,i)>=PL_MAX)});
@@ -3106,10 +3106,26 @@ function ownedKeys(){xmS();
 }
 const SKX={"0:8":{"k":"single","s":{"n":"Thiên Lôi Phạt","d":"Giáng tử lôi xuống 1 mục tiêu, gây choáng và xuyên thủ.","f":["stun","pierce"],"p":3,"c":2,"ic":0},"e":{"n":"Cửu Tiêu Thần Kiếp","d":"Triệu lôi hải hủy diệt toàn địch, thiêu đốt và phá giáp.","f":["burn","break"],"p":4,"c":3,"ic":1}},"0:9":{"k":"single","s":{"n":"Tiên Khí Hộ Thể","d":"Đánh thức đạo lực, hồi máu toàn đội và tạo khiên hộ thân.","f":["heal","shield"],"p":2,"c":2,"ic":2},"e":{"n":"Thái Cực Vô Lượng","d":"Mở thiên môn trấn áp toàn địch, làm suy yếu và tăng lực bản thân.","f":["weaken","buff"],"p":3,"c":3,"ic":3}},"0:10":{"k":"aoe","s":{"n":"Toái Hư Kiếm Khí","d":"Xé rách không gian chém toàn địch, xuyên giáp và gây choáng.","f":["pierce","stun"],"p":4,"c":3,"ic":4},"e":{"n":"Vạn Kiếm Quy Tông","d":"Khai mở kiếm vực diệt toàn địch, xuyên thủ và trảm sát kẻ yếu.","f":["pierce","execute"],"p":5,"c":4,"ic":5}},"1:8":{"k":"single","s":{"n":"Thuỷ Long Triều Kích","d":"Rồng biển lao tới đâm 1 địch, hút sinh lực và dựng khiên.","f":["drain","shield"],"p":3,"c":2,"ic":6},"e":{"n":"Bách Hải Long Vương Quyền","d":"Hóa rồng quét toàn sân, hút máu và mở khiên vững chãi.","f":["drain","shield"],"p":4,"c":3,"ic":7}},"1:9":{"k":"single","s":{"n":"Thiên Quang Phán Quyết","d":"Tia sáng trời cao giáng 1 địch, buff bản thân và hồi cả đội.","f":["buff","heal"],"p":3,"c":2,"ic":8},"e":{"n":"Cửu Trùng Mẫu Nghi Giáng Thế","d":"Thánh quang phủ toàn sân, hồi sinh lực đội và buff sức mạnh.","f":["heal","buff"],"p":4,"c":4,"ic":9}},"1:10":{"k":"aoe","s":{"n":"Huyền Quy Chấn Địa","d":"Thần quy giậm chân chấn động toàn sân, phá giáp và làm choáng.","f":["break","stun"],"p":4,"c":3,"ic":10},"e":{"n":"Khai Thiên Hỗn Nguyên Trận","d":"Dựng trời đất quét sạch toàn sân, xuyên giáp và trảm sát địch.","f":["pierce","execute"],"p":5,"c":4,"ic":11}},"2:8":{"k":"single","s":{"n":"Tam Xoa Kích","d":"Đâm tam xoa vào một mục tiêu, xuyên giáp và làm choáng.","f":["pierce","stun"],"p":3,"c":2,"ic":12},"e":{"n":"Hải Quyền Diệt Thế","d":"Dâng sóng thần đánh toàn địch, phá giáp và trảm sát.","f":["break","execute"],"p":4,"c":4,"ic":13}},"2:9":{"k":"single","s":{"n":"Thủy Triều Cuốn","d":"Cuốn một mục tiêu vào dòng xoáy, gây suy yếu.","f":["weaken"],"p":2,"c":1,"ic":14},"e":{"n":"Thiên Triều Phục Sinh","d":"Thủy triều dâng toàn sân, hồi máu cả đội và tạo khiên.","f":["heal","shield"],"p":3,"c":3,"ic":15}},"2:10":{"k":"aoe","s":{"n":"Ngọc Hải Phóng","d":"Bắn mưa ngọc lên toàn địch, hút máu và gây suy yếu.","f":["drain","weaken"],"p":4,"c":3,"ic":16},"e":{"n":"Long Vực Vạn Cổ","d":"Long nữ giáng thiên uy toàn sân, buff bản thân và xuyên giáp.","f":["buff","pierce"],"p":5,"c":4,"ic":17}},"3:8":{"k":"single","s":{"n":"Lưỡi Hái U Minh","d":"Chém 1 kẻ địch, gây sát thương và hút máu.","f":["drain"],"p":3,"c":2,"ic":18},"e":{"n":"Vực Thẳm Cốt Vương","d":"Xé toạc màn đêm đánh toàn địch, kèm trảm sát.","f":["execute","drain"],"p":4,"c":3,"ic":19}},"3:9":{"k":"single","s":{"n":"Chú Nguyệt Vô Thường","d":"Yểm bùa 1 mục tiêu, gây suy yếu và độc.","f":["weaken","poison"],"p":2,"c":2,"ic":20},"e":{"n":"Nhật Thực Tịch Diệt","d":"Che mờ bầu trời đánh toàn địch, gây choáng.","f":["stun","weaken"],"p":4,"c":4,"ic":21}},"3:10":{"k":"aoe","s":{"n":"Hư Không Nuốt Chửng","d":"Nuốt sáng toàn địch, xuyên giáp và làm choáng.","f":["pierce","stun"],"p":4,"c":3,"ic":22},"e":{"n":"Vô Ảnh Tận Thế","d":"Xóa sổ ánh sáng toàn sân, trảm sát và xuyên giáp.","f":["execute","pierce"],"p":5,"c":4,"ic":23}},"4:8":{"k":"single","s":{"n":"Tia Nhật Thực","d":"Bắn chùm sáng rực cháy, thiêu đốt và làm suy yếu một mục tiêu.","f":["burn","weaken"],"p":3,"c":2,"ic":24},"e":{"n":"Nhật Hoa Diệt Thế","d":"Bùng nổ vầng hào quang thiêu đốt cả trận, xuyên giáp kẻ địch.","f":["burn","pierce"],"p":4,"c":4,"ic":25}},"4:9":{"k":"single","s":{"n":"Kéo Vào Kỳ Dị","d":"Lực hút hố đen kéo sập một kẻ địch, phá giáp và hút máu.","f":["break","drain"],"p":3,"c":2,"ic":26},"e":{"n":"Chân Trời Sự Kiện","d":"Nuốt chửng mọi kẻ địch vào hố đen, hút máu và trảm sát mục tiêu.","f":["drain","execute"],"p":4,"c":4,"ic":27}},"4:10":{"k":"aoe","s":{"n":"Lốc Xoáy Tinh Vân","d":"Quét qua toàn bộ kẻ địch bằng bụi sao, làm choáng và giảm thủ.","f":["stun","break"],"p":4,"c":3,"ic":28},"e":{"n":"Vòng Lặp Vô Tận","d":"Xé toạc thời không đánh toàn sân, làm choáng và trảm sát kẻ địch.","f":["stun","execute"],"p":5,"c":4,"ic":29}},"5:8":{"k":"single","s":{"n":"Nanh Vuốt Săn Mồi","d":"Vồ xé một địch thủ, làm suy yếu và hút máu hồi phục.","f":["weaken","drain"],"p":3,"c":2,"ic":30},"e":{"n":"Bạo Chúa Lãnh Địa","d":"Gầm chấn động toàn sân, làm suy yếu và trảm sát địch yếu máu.","f":["weaken","execute"],"p":4,"c":4,"ic":31}},"5:9":{"k":"single","s":{"n":"Lông Vũ Ngũ Sắc","d":"Phóng lông thần vào một địch thủ, kèm hiệu ứng choáng.","f":["stun"],"p":2,"c":2,"ic":32},"e":{"n":"Thiên Khổng Tước Giáng Lâm","d":"Xòe đuôi thần toàn sân, hồi máu cả đội và tạo khiên bản thân.","f":["heal","shield"],"p":3,"c":3,"ic":33}},"5:10":{"k":"aoe","s":{"n":"Rễ Xiềng Độc Địa","d":"Rễ cây trói toàn bộ địch, gây độc và phá giáp diện rộng.","f":["poison","break"],"p":4,"c":3,"ic":34},"e":{"n":"Thái Cổ Thụ Khai Hoa","d":"Bừng nở sức mạnh đại thụ, hồi máu cả đội và tăng buff bản thân.","f":["heal","buff"],"p":5,"c":4,"ic":35}},"6:8":{"k":"single","s":{"n":"Hiệu Lệnh Thiết Quân","d":"Bắn pháo chỉ điểm một mục tiêu, tăng Công và Linh bản thân.","f":["buff"],"p":3,"c":2,"ic":36},"e":{"n":"Đại Binh Đoàn Cơ Giới","d":"Tổng tiến công toàn sân, phá giáp và làm suy yếu đội hình địch.","f":["break","weaken"],"p":4,"c":3,"ic":37}},"6:9":{"k":"single","s":{"n":"Xung Điện Cao Áp","d":"Phóng tia sét tập trung gây choáng mục tiêu trong một lượt.","f":["stun"],"p":2,"c":2,"ic":38},"e":{"n":"Lôi Vực Từ Trường","d":"Giáng bão điện từ diện rộng, làm choáng và thiêu đốt kẻ địch.","f":["stun","burn"],"p":4,"c":4,"ic":39}},"6:10":{"k":"aoe","s":{"n":"Xung Nhịp Lõi Thép","d":"Giải phóng sóng năng lượng xuyên giáp và tạo khiên bảo vệ bản thân.","f":["pierce","shield"],"p":4,"c":3,"ic":40},"e":{"n":"Siêu Tân Tinh Vĩnh Cửu","d":"Bùng nổ lõi tối thượng, xuyên giáp và trảm sát kẻ địch thấp máu.","f":["pierce","execute"],"p":5,"c":4,"ic":41}},"7:8":{"k":"single","s":{"n":"Gai Hoa Độc Lệ","d":"Phóng gai hoa sắc bén, gây độc và làm suy yếu một mục tiêu.","f":["poison","weaken"],"p":3,"c":2,"ic":42},"e":{"n":"Vạn Hoa Tàn Khốc","d":"Bão cánh hoa rực lửa thiêu đốt toàn bộ kẻ địch, hút sinh lực.","f":["burn","drain"],"p":4,"c":3,"ic":43}},"7:9":{"k":"single","s":{"n":"Rễ Cổ Thụ Trói","d":"Rễ cây siết chặt mục tiêu, phá giáp và làm choáng đối thủ.","f":["break","stun"],"p":2,"c":2,"ic":44},"e":{"n":"Thất Tịch Tinh Nguyện","d":"Ánh sao nguyện ước phủ toàn sân, hồi máu đồng đội và buff sức.","f":["heal","buff"],"p":4,"c":4,"ic":45}},"7:10":{"k":"aoe","s":{"n":"Ánh Đăng Phá Màn","d":"Tia sáng đèn lồng quét toàn sân, xuyên giáp và làm suy yếu địch.","f":["pierce","weaken"],"p":4,"c":3,"ic":46},"e":{"n":"Hồng Trần Tàn Đăng","d":"Ngọn lửa đăng cuối thiêu rụi toàn địch, trảm sát kẻ yếu máu.","f":["burn","execute"],"p":5,"c":4,"ic":47}},"8:8":{"k":"single","s":{"n":"Lệnh Cấm Hàn Băng","d":"Giam mục tiêu vào khối băng, làm mất lượt.","f":["freeze"],"p":3,"c":3,"ic":48},"e":{"n":"Thiên Triều Vạn Niên Hàn","d":"Bão tuyết hoàng quyền đóng băng và làm suy yếu toàn địch.","f":["freeze","weaken"],"p":4,"c":4,"ic":49}},"8:9":{"k":"single","s":{"n":"Mũi Giáo Băng Thạch","d":"Phóng cột băng cổ đại đâm xuyên giáp mục tiêu.","f":["pierce","break"],"p":3,"c":2,"ic":50},"e":{"n":"Sơn Hà Băng Vỡ Vụn","d":"Sập núi băng phá giáp và làm suy yếu toàn bộ kẻ địch.","f":["break","weaken"],"p":4,"c":4,"ic":51}},"8:10":{"k":"aoe","s":{"n":"Hiệu Lệnh Thủy Tổ Hàn","d":"Đóng băng chiến trường và làm choáng toàn bộ kẻ địch.","f":["freeze","stun"],"p":4,"c":3,"ic":52},"e":{"n":"Kỷ Nguyên Tuyệt Đối Không","d":"Hủy diệt chiến trường, đóng băng và trảm sát địch yếu máu.","f":["freeze","execute"],"p":5,"c":4,"ic":53}},"9:8":{"k":"single","s":{"n":"Nanh Lửa Nóng Chảy","d":"Cắn xé một địch thủ, gây sát thương và thiêu đốt.","f":["burn"],"p":3,"c":2,"ic":54},"e":{"n":"Hải Triều Dung Nham","d":"Tràn ngập dung nham khắp sân, gây sát thương và phá giáp.","f":["burn","break"],"p":4,"c":3,"ic":55}},"9:9":{"k":"single","s":{"n":"Thiết Chùy Địa Nhiệt","d":"Nện chùy magma lên một mục tiêu, làm suy yếu kẻ địch.","f":["weaken"],"p":3,"c":2,"ic":56},"e":{"n":"Thiên Thạch Hỏa Ngục","d":"Gọi mưa đá nóng chảy quét toàn sân và tạo khiên lửa.","f":["shield","burn"],"p":4,"c":4,"ic":57}},"9:10":{"k":"aoe","s":{"n":"Vũ Điệu Tro Tàn","d":"Vỗ cánh rải lửa tàn lên cả phe địch, xuyên giáp.","f":["pierce","burn"],"p":4,"c":3,"ic":58},"e":{"n":"Niết Bàn Diệt Thế","d":"Thiêu rụi toàn bộ kẻ địch và hồi phục cho cả đội.","f":["execute","heal"],"p":5,"c":4,"ic":59}},"10:7":{"k":"single","s":{"n":"Quà Bất Ngờ","d":"Ném hộp quà to nặng, giảm Thủ đối thủ và tự tạo khiên.","f":["break","shield"],"p":3,"c":2,"ic":60},"e":{"n":"Bão Quà Đại Bắc Cực","d":"Tặng cơn mưa quà lên toàn địch, làm suy yếu cả bầy.","f":["weaken","heal"],"p":4,"c":3,"ic":61}},"10:8":{"k":"single","s":{"n":"Mũi Tên Băng Giá","d":"Phóng mảnh băng sắc bén, đóng băng mục tiêu một lượt.","f":["freeze"],"p":3,"c":2,"ic":62},"e":{"n":"Tâm Bão Vĩnh Cửu","d":"Triệu hồi bão tuyết trùm toàn sân, đóng băng kẻ địch.","f":["freeze","weaken"],"p":4,"c":3,"ic":63}},"10:9":{"k":"single","s":{"n":"Đèn Lồng Phán Xét","d":"Dùng đèn lồng soi rọi, xuyên giáp đánh mạnh một địch.","f":["pierce"],"p":3,"c":2,"ic":64},"e":{"n":"Thánh Chiến Đêm Đông","d":"Càn quét toàn bộ kẻ địch, tăng Công và Linh bản thân.","f":["pierce","buff"],"p":4,"c":4,"ic":65}},"10:10":{"k":"aoe","s":{"n":"Hơi Thở Đèn Màu","d":"Thở luồng ánh sáng rực rỡ lên toàn địch, gây choáng.","f":["stun","break"],"p":4,"c":3,"ic":66},"e":{"n":"Thiên Hà Băng Đăng","d":"Bùng nổ ánh đèn toàn sân, trảm sát địch yếu máu.","f":["execute","stun"],"p":5,"c":4,"ic":67}}};
 const skxOf=c=>(c&&!c.sup&&c.r>=2&&c.t!=null&&c.t>=0)?SKX[c.t+":"+c.i]:null;
-const skNow=c=>{const e=skxOf(c);return e?(c.ev?e.e:e.s):null};
+const isUl=c=>!!(c&&(c.sx||c.bs||c.ct));
+const skNow=(c,k)=>{const e=skxOf(c);return e?(isUl(c)?(k==="u"?e.e:e.s):(c.ev?e.e:e.s)):null};
+const skKind=(c,sx)=>(sx&&sx.k)||SKX[c.t+":"+c.i].k;
+const SPULT=[
+ [[["Thiên Tử Giáng Chỉ","Ban thánh chỉ giáng sét vàng: gây choáng và xuyên thủ 1 mục tiêu.","single",["stun","pierce"],4,2],["Cửu Long Triều Bái","Chín rồng triều bái: toàn quân địch suy yếu, bản thân tăng lực.","aoe",["weaken","buff"],3,3]],
+  [["Thanh Long Khiếu","Rồng xanh gầm xé giáp: sát thương xuyên thủ, làm vỡ giáp.","single",["pierce","break"],4,2],["Long Quyển Phong Bạo","Lốc xoáy rồng cuốn toàn bộ kẻ địch.","aoe",["stun"],3,3]],
+  [["Long Đế Trảm","Một kiếm của Long Đế: trảm sát, gấp đôi sát thương nếu mục tiêu dưới 35% máu.","single",["execute","pierce"],5,3],["Cửu Thiên Long Hống","Long hống chấn động chín tầng trời: toàn bộ kẻ địch choáng và vỡ giáp.","aoe",["stun","break"],4,4]]],
+ [[["Huyết Nguyệt Trói Hồn","Xích huyết nguyệt trói hồn: gây choáng và hút máu.","single",["stun","drain"],3,2],["Huyết Hải Nuốt Trời","Biển máu nuốt trời: toàn bộ kẻ địch trúng độc, hút máu.","aoe",["poison","drain"],3,3]],
+  [["Quy Giáp Thiên Cương","Dựng mai rùa thiên cương: nhận khiên và đánh vỡ giáp mục tiêu.","single",["shield","break"],3,2],["Xà Triền Tử Khí","Rắn đen quấn chặt: đóng băng và nhiễm độc 1 mục tiêu.","single",["freeze","poison"],4,3]],
+  [["Huyền Vũ Trấn Hồn","Huyền Vũ trấn hồn: đóng băng và hút máu.","single",["freeze","drain"],5,3],["Ma Thủy Diệt Thế","Ma thủy tràn ngập: toàn bộ kẻ địch trúng độc và suy yếu.","aoe",["poison","weaken"],4,4]]],
+ [[["Nguyệt Quang Phổ Độ","Ánh trăng phổ độ: hồi máu cả đội, nhận khiên.","single",["heal","shield"],2,2],["Thần Nguyệt Giáng Thế","Thần nguyệt giáng thế: tấn công diện rộng, hồi máu và tăng lực.","aoe",["heal","buff"],3,3]],
+  [["Hổ Phách Trảm","Móng hổ phách: xuyên thủ, trảm sát mục tiêu dưới 35% máu.","single",["pierce","execute"],4,2],["Bạch Hổ Khiếu Nguyệt","Hổ trắng hú dưới trăng: toàn bộ kẻ địch suy yếu, vỡ giáp.","aoe",["weaken","break"],3,3]],
+  [["Nguyệt Hổ Liệt Không","Nguyệt hổ xé không gian: xuyên thủ, làm vỡ giáp.","single",["pierce","break"],5,3],["Ngân Nguyệt Chân Giới","Kết giới ngân nguyệt: tấn công diện rộng, hồi máu, khiên và tăng lực cả đội.","aoe",["heal","shield","buff"],3,4]]],
+ [[["Bách Hoa Mê Hồn","Phấn hoa mê hồn: gây choáng và nhiễm độc.","single",["stun","poison"],3,2],["Vạn Hoa Chi Hỏa","Vạn hoa nở rộ thành lửa: toàn bộ kẻ địch bỏng, hút máu.","aoe",["burn","drain"],3,3]],
+  [["Chu Tước Hỏa Vũ","Cánh lửa chu tước: bỏng và xuyên thủ.","single",["burn","pierce"],4,2],["Niết Bàn Hỏa Hải","Biển lửa niết bàn: toàn bộ kẻ địch bỏng, hồi máu cho đội.","aoe",["burn","heal"],3,3]],
+  [["Niết Bàn Trùng Sinh","Phượng hoàng tái sinh: bỏng, hồi máu cả đội và tăng lực.","single",["burn","heal","buff"],4,3],["Thiên Hỏa Phần Thế","Thiên hỏa phần thế: toàn bộ kẻ địch bỏng và vỡ giáp, sát thương tối thượng.","aoe",["burn","break"],5,4]]]];
+SPULT.forEach((G,g)=>G.forEach((pair,q)=>{const id=SPB+(q===0?49:q===1?69:73)+g,mk=(a,n)=>({n:a[0],d:a[1],k:a[2],f:a[3],p:a[4],c:a[5],ic:100+g*6+q*2+n});SKX["11:"+id]={k:pair[0][2],s:mk(pair[0],0),e:mk(pair[1],1)};const cc=SPBY[id];if(cc)cc.sk=[pair[0][0],pair[0][1]]}));
 const skTxt=c=>{const e=skxOf(c);return e?[e.s.n,e.s.d]:c.sk};
 const SK_ST={burn:["♨️","Bỏng"],poison:["☠️","Độc"],weaken:["⬇️","Suy yếu"],break:["💥","Vỡ giáp"],freeze:["❄️","Đóng băng"],stun:["💤","Choáng"],pierce:["🗡️","Xuyên thủ"],execute:["⚔️","Trảm sát"],drain:["🩸","Hút máu"],heal:["💚","Hồi đội"],shield:["🛡️","Khiên"],buff:["🔥","Tăng lực"]};
-const skIcon=(ic,sz)=>`<i class="skic" style="width:${sz}px;height:${sz}px;background-position:${(ic%9)/8*100}% ${Math.floor(ic/9)/7*100}%"></i>`;
+const skIcon=(ic,sz)=>ic>=100?`<i class="skic" style="width:${sz}px;height:${sz}px;background-image:url(art/skill-sp.webp);background-size:600% 400%;background-position:${((ic-100)%6)/5*100}% ${Math.floor((ic-100)/6)/3*100}%"></i>`:`<i class="skic" style="width:${sz}px;height:${sz}px;background-position:${(ic%9)/8*100}% ${Math.floor(ic/9)/7*100}%"></i>`;
 function skType(x){
   const aoe=/toàn bộ kẻ địch|toàn bộ địch|cả hàng|diện rộng|xung quanh/.test(x),stun=/choáng|ngủ|không thể hành động|bỏ một lượt|bỏ lỡ|giữ chân|trói|đóng băng/.test(x);
   const all=/cả đội|đồng đội|toàn bộ đồng đội/.test(x);
@@ -3400,7 +3416,7 @@ function duKO(side,u,isAct){ // side = bên bị hạ
 }
 function duPromote(side,bi){const S=D.s[side];if(!S.bench[bi]||S.act)return false;S.act=S.bench.splice(bi,1)[0];D.need=null;return true}
 function duSkillX(side,u,t,sx,v){
-  const fo=duFoe(side),F=D.s[fo],S=D.s[side],fx=sx.f,aoe=SKX[u.c.t+":"+u.c.i].k==="aoe",pm=([0,.6,.85,1,1.15,1.3][sx.p]||1)*(side==="p"?1+SLB[slOf(u.c.t,u.c.i)]/100:1);
+  const fo=duFoe(side),F=D.s[fo],S=D.s[side],fx=sx.f,aoe=skKind(u.c,sx)==="aoe",pm=([0,.6,.85,1,1.15,1.3][sx.p]||1)*(side==="p"?1+SLB[slOf(u.c.t,u.c.i)]/100:1);
   if(u.c.bks)v+=Math.round(t.c.d*.12*DU_DM);
   const tg=aoe?[t,...F.bench.slice()]:[t];let tot=0;if(side==="p"&&aoe)hlS().aoe=(hlS().aoe|0)+1;
   tg.forEach((x,k)=>{
@@ -3426,12 +3442,12 @@ function duSkillX(side,u,t,sx,v){
 function duAttack(side,kind){
   const S=D.s[side],F=D.s[duFoe(side)],u=S.act,t=F.act;
   if(!u||!t||u.stun>0)return false;
-  const c=u.c,cost=DU_COST[c.r];if(kind==="s"&&(u.en<cost||u.cdl>0))return false;
-  const name=kind==="s"?(skNow(c)?skNow(c).n:c.sk[0]):"Đòn thường";
+  const c=u.c,cost=DU_COST[c.r];if(kind!=="n"&&(u.en<cost||u.cdl>0))return false;
+  const name=kind!=="n"?(skNow(c,kind)?skNow(c,kind).n:c.sk[0]):"Đòn thường";
   D.log=`${c.n} dùng «${name}»`;
   if(kind==="n"){duHurt(duFoe(side),t,duBase(u,t,"n"))}
   else{
-    u.en-=cost;const v=duBase(u,t,"s"),sx0=skNow(c);if(sx0){duSkillX(side,u,t,sx0,v);u.cdl=Math.max(1,sx0.c+(duSideOf(u)==="o"&&!u.boss?DU_DIF[difv()].cd:0))-(side==="p"&&D.f.md==="r"?1:0);if(u.cdl<0)u.cdl=0}else{const T=skType(c.sk[1]);
+    u.en-=cost;const v=duBase(u,t,"s"),sx0=skNow(c,kind);if(sx0){duSkillX(side,u,t,sx0,v);u.cdl=Math.max(1,sx0.c+(duSideOf(u)==="o"&&!u.boss?DU_DIF[difv()].cd:0))-(side==="p"&&D.f.md==="r"?1:0);if(u.cdl<0)u.cdl=0}else{const T=skType(c.sk[1]);
     if(T.k==="aoe"){duHurt(duFoe(side),t,Math.round(v*.8));F.bench.slice().forEach(b=>{duHurt(duFoe(side),b,Math.round(v*.3))});if(T.stun){t.stun=1;duEv(duPos(duFoe(side),t),"stun",0)}}
     else if(T.k==="stun"){duHurt(duFoe(side),t,Math.round(v*.9));t.stun=1;duEv(duPos(duFoe(side),t),"stun",0)}
     else if(T.k==="heal"){const h=c.l*3+30;[u,...S.bench].forEach((x,k)=>{const g=Math.min(x.max-x.hp,k?Math.round(h/2):h);if(g>0){x.hp+=g;duEv(duPos(side,x),"heal",g)}});duHurt(duFoe(side),t,Math.round(v*.4))}
@@ -3484,7 +3500,7 @@ function duAINext(side){
   }
   if(!D.f.rt&&a.en>=1&&S.bench.length&&a.hp<a.max*.25){const bi=S.bench.reduce((b,x,k)=>x.hp>S.bench[b].hp?k:b,0);if(S.bench[bi].hp>a.hp*1.8)return{t:"rt",i:bi}}
   if(a.stun>0)return{t:"end"};
-  if(F.act&&a.en>=cost&&!(a.cdl>0)){const n=Math.round(a.c.a*2),s=Math.round(a.c.a*3.6+a.c.l*1.2);if(s>=F.act.hp||s>n*1.1)return{t:"atk",k:"s"}}
+  if(F.act&&a.en>=cost&&!(a.cdl>0)){const n=Math.round(a.c.a*2),s=Math.round(a.c.a*3.6+a.c.l*1.2);if(s>=F.act.hp||s>n*1.1){const u2=isUl(a.c)?skNow(a.c,"u"):null;return{t:"atk",k:(u2&&((skKind(a.c,u2)==="aoe"&&F.bench.length>=2)||Math.random()<.4))?"u":"s"}}}
   return{t:"atk",k:"n"};
 }
 function duAIApply(side,x){
@@ -3548,11 +3564,12 @@ function dInfo(){
   if(u.sup){el.innerHTML=`<b>${DU_SUPD[u.sup].n}</b> <i class="chip r0">Hỗ trợ</i><p>${DU_SUPD[u.sup].d}. Mỗi lượt dùng tối đa 1 lá hỗ trợ.</p>`;el.classList.add("on");return}
   const c=u.c,T=skType(c.sk[1]);
   const sx=skNow(c);
-  if(sx){const k=SKX[c.t+":"+c.i].k;el.innerHTML=`<b>${c.n}</b> <i class="chip ${RCL(c)}">${RL(c)}</i>${c.ev?' <i class="chip r3">HOÁ THẦN</i>':""} <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}${u.cdl>0?" · hồi "+u.cdl:""}${duSyn(u)?" · cộng hưởng +"+Math.round(duSyn(u)*100)+"% Linh":""}</span><p>${skIcon(sx.ic,34)}<b>${sx.n}</b> (⚡${DU_COST[c.r]} · hồi ${sx.c} lượt · ${k==="aoe"?"diện rộng":"1 mục tiêu"}): ${sx.d}<br><small>${sx.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" · ")}</small></p>`}
+  if(sx){el.innerHTML=`<b>${c.n}</b> <i class="chip ${RCL(c)}">${RL(c)}</i>${c.ev?' <i class="chip r3">HOÁ THẦN</i>':""} <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}${u.cdl>0?" · hồi "+u.cdl:""}${duSyn(u)?" · cộng hưởng +"+Math.round(duSyn(u)*100)+"% Linh":""}</span>${isUl(c)?skLn(c,skNow(c,"s"),"Ulti I · ")+skLn(c,skNow(c,"u"),"Ulti II · "):skLn(c,sx,"")}`}
   else el.innerHTML=`<b>${c.n}</b> <i class="chip ${RCL(c)}">${RL(c)}</i> <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}</span><p><b>${c.sk[0]}</b> (⚡${DU_COST[c.r]}): ${c.sk[1]}</p>`;
   {const st=[];if(u.stun>0)st.push(u.fz?"❄️ Đóng băng (mất lượt)":"💤 Choáng (mất lượt)");if(u.bn>0)st.push("♨️ Bỏng "+u.bn+" lượt (−7% máu/lượt)");if(u.ps>0)st.push("☠️ Độc "+u.ps+" lượt (−5%/lượt)");if(u.wk>0)st.push("⬇️ Suy yếu "+u.wk+" lượt (−25% sát thương)");if(u.br>0)st.push("💥 Vỡ giáp "+u.br+" lượt (+25% sát thương nhận)");if(u.sh>0)st.push("🛡 Khiên "+u.sh);if(u.bf>0)st.push("🔥 Tăng lực");if(st.length)el.innerHTML+=`<p style="color:#ffb3f0"><small>${st.join(" · ")}</small></p>`}
   el.classList.add("on");
 }
+const skLn=(c,sx,lab)=>`<p>${skIcon(sx.ic,34)}<b>${lab}${sx.n}</b> (⚡${DU_COST[c.r]} · hồi ${sx.c} lượt · ${skKind(c,sx)==="aoe"?"diện rộng":"1 mục tiêu"}): ${sx.d}<br><small>${sx.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" · ")}</small></p>`;
 function dBar(){
   const b=$("d-bar"),B=[];let msg="";
   const myTurn=D.turn==="p"&&!D.over&&!D.busy;
@@ -3571,7 +3588,7 @@ function dBar(){
       if(z==="pa"){
         B.push(["atkn","Đánh thường",0,u.stun>0]);
         if(D.n>=6&&!D.f.md){B.push(["rage","🔥 Dẫn Nộ"+((D.rg|0)>=2?" (hết)":""),0,(D.rg|0)>=2||u.hp<5]);B.push(["calm","🌫️ Ngưng Khí",0,false])}
-        const cost=DU_COST[u.c.r];B.push(["atks","Kỹ năng ⚡"+cost+(u.cdl>0?" · hồi "+u.cdl:""),1,u.stun>0||u.en<cost||u.cdl>0]);
+        const cost=DU_COST[u.c.r],dis=u.stun>0||u.en<cost||u.cdl>0,ul=isUl(u.c);B.push(["atks",ul?"✦ "+skNow(u.c,"s").n+" ⚡"+cost+(u.cdl>0?" · hồi "+u.cdl:""):"Kỹ năng ⚡"+cost+(u.cdl>0?" · hồi "+u.cdl:""),1,dis]);if(ul)B.push(["atku","✦ "+skNow(u.c,"u").n+" ⚡"+cost+(u.cdl>0?" · hồi "+u.cdl:""),1,dis]);
       }else B.push(["rt","Rút lui −1⚡",0,!!D.f.rt||!D.s.p.act||D.s.p.act.en<1]);
     }
     B.push(["end","Kết thúc lượt",0]);
@@ -3596,21 +3613,21 @@ function dFx(){ // hiệu ứng từ sự kiện
     else if(e.k==="en"){fxEn(e.z)}
     else if(e.k==="ko"){fxKO(e.z,A.col);kos++}});
   if(hit){const az=D.turn==="p"?"pa":"oa",ae=dEl.querySelector(`.dc.px[data-z="${az}"]`);if(ae){ae.style.setProperty("--ld",D.turn==="p"?-1:1);ae.classList.add("lunge");setTimeout(()=>ae.classList.remove("lunge"),520)}}
-  if(kos){sfx("d_ko");dShake(9)}else if(hit)dShake(A.k==="s"?5:3);
+  if(kos){sfx("d_ko");dShake(9)}else if(hit)dShake(A.k!=="n"?5:3);
 }
 async function dAfter(){ // sau khi có hành động có thể kết thúc ván
   dRender();dFx();
   if(D.over){await dwait(900);dResult();return true}
   return false;
 }
-async function dLunge(side,kind){const el=dEl.querySelector(`[data-z="${side}a"]`);if(el){el.classList.add(side==="p"?"lgU":"lgD")}sfx(kind==="s"?"d_cast":"d_swing");await dwait(kind==="s"?420:300)}
+async function dLunge(side,kind){const el=dEl.querySelector(`[data-z="${side}a"]`);if(el){el.classList.add(side==="p"?"lgU":"lgD")}sfx(kind!=="n"?"d_cast":"d_swing");await dwait(kind!=="n"?420:300)}
 async function dDoAttack(side,kind){
   D.busy=true;dRender();
-  const au=D.s[side].act,sxA=au?skNow(au.c):null,T=au?(sxA?(SKX[au.c.t+":"+au.c.i].k==="aoe"?"aoe":(sxA.f.includes("stun")||sxA.f.includes("freeze"))?"stun":"hit"):skType(au.c.sk[1]).k):"hit",col=au?DU_BC[au.c.r]:"#fff";
-  D.atk={k:kind,T:kind==="s"?T:"hit",col};
+  const au=D.s[side].act,sxA=au?skNow(au.c,kind):null,T=au?(sxA?(skKind(au.c,sxA)==="aoe"?"aoe":(sxA.f.includes("stun")||sxA.f.includes("freeze"))?"stun":"hit"):skType(au.c.sk[1]).k):"hit",col=au?(isUl(au.c)&&SPG[au.c.g]?SPG[au.c.g].col:DU_BC[au.c.r]):"#fff";
+  D.atk={k:kind,T:kind!=="n"?T:"hit",col};
   await dLunge(side,kind);
-  if(kind==="s"&&T!=="heal"&&T!=="shield"&&T!=="buff"){const a=dCtr(side+"a"),b=dCtr(duFoe(side)+"a");if(a&&b){dOrbFly(a,b,col,.28);await dwait(280)}}
-  if(kind==="s"&&sxA){dBanner(side,sxA,au.c.ev);await dwait(au.c.ev?1100:750)}
+  if(kind!=="n"&&T!=="heal"&&T!=="shield"&&T!=="buff"){const a=dCtr(side+"a"),b=dCtr(duFoe(side)+"a");if(a&&b){dOrbFly(a,b,col,.28);await dwait(280)}}
+  if(kind!=="n"&&sxA){const evb=au.c.ev||kind==="u"||isUl(au.c);dBanner(side,sxA,evb);await dwait(evb?1100:750)}
   duAttack(side,kind);
   if(await dAfter())return;
   await dwait(900);
@@ -3770,6 +3787,7 @@ dEl.addEventListener("click",async e=>{
     if(a==="rt"&&z[1]==="b"){if(duRetreat("p",+z.slice(2))){D.sel=null;sfx("swish");D.log="Rút lui, đổi thẻ chính";dRender()}return}
     if(a==="atkn"){D.sel=null;await dDoAttack("p","n");return}
     if(a==="atks"){D.sel=null;await dDoAttack("p","s");return}
+    if(a==="atku"){D.sel=null;await dDoAttack("p","u");return}
     if(a==="end"){D.sel=null;await dEndTurn("p");return}
     return;
   }
