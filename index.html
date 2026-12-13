@@ -327,7 +327,13 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 #cap b{display:block;font:700 1.3rem "Noto Serif",serif}
 #cap span{display:inline-block;margin-top:4px;font-size:.85rem;color:var(--muted)}
 .chip{display:inline-block;padding:1px 9px;border-radius:9px;font-weight:700;font-size:.78rem;color:#1a1030;margin-right:6px}
-.chip.r3{background:linear-gradient(90deg,#ff9ee8,#ffd166);color:#3a0a2e}.chip.r0{background:var(--s0)}.chip.r1{background:var(--s1);color:#fff}.chip.r2{background:var(--s2)}
+.chip.r3{background:linear-gradient(90deg,#ff9ee8,#ffd166);color:#3a0a2e}
+.chip.csx{background:linear-gradient(90deg,#ff5a2c,#ffd36a);color:#2a0c00}.chip.cbs{background:linear-gradient(90deg,#27c08a,#a6efd0);color:#052a1c}.chip.cct{background:linear-gradient(90deg,#d6a63a,#fff0b0);color:#2a1a00}
+#spcoll{display:none}#coll.spm #spcoll{display:block}#coll.spm .in>.cpr,#coll.spm .in>#cmile,#coll.spm .in>.gh,#coll.spm .in>.album,#coll.spm .in>#exrow,#coll.spm .in>#fzcard,#coll.spm .in>.shgo{display:none}
+.spch{border-radius:16px;padding:16px 14px;margin:6px 0 12px;border:1px solid #b99a4a;background-size:cover;background-position:center;position:relative;overflow:hidden}.spch h3{margin:0 0 4px;font-size:1.15rem;letter-spacing:.12em;color:#ffe8b0;text-shadow:0 0 12px #ffb84a}.spch p{margin:0 0 8px;font-size:.74rem;color:#d9c7ff}.spch .mini{margin:6px 0 4px}.spch small{font-size:.7rem;color:#e8dcc0}
+.spbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.spbtn button{flex:1 1 30%;min-width:0;padding:9px 6px;border-radius:12px;border:1px solid #ffd36a;background:rgba(20,10,30,.7);color:#ffe8b0;font-weight:700;font-size:.74rem;cursor:pointer}.spbtn button.pri{background:linear-gradient(180deg,#ffcf5a,#ff9a2e);color:#2a1400}
+.spgh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 6px}.spgh b{font-size:.95rem}.spgh span{font-size:.72rem;opacity:.8}
+.chip.r0{background:var(--s0)}.chip.r1{background:var(--s1);color:#fff}.chip.r2{background:var(--s2)}
 .new{color:#7affc2;font-weight:700}
 #tip{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.8rem}
 
@@ -1430,13 +1436,14 @@ h3.hd.sub{padding-bottom:18px}
 
   <section id="coll" class="screen"><div class="panel"><div class="in">
     <div class="chips" id="cchips"></div>
+    <div id="spcoll"></div>
     <button class="shgo" id="shgo"><i>🏛</i><span><b>Tủ trưng bày</b><small id="shgs"></small></span><em>›</em></button>
     <div class="card cpr"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9f0"/><stop offset=".55" stop-color="#9d4edd"/><stop offset="1" stop-color="#f9c74f"/></linearGradient></defs><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" id="cring" cx="60" cy="60" r="52"/></svg><div class="rn"><b id="cn">0</b><small>/10</small></div></div><div class="cpt"><h3 id="ctitle"></h3><p class="note" id="cnote"></p><div class="mini"><i id="cprog"></i></div></div></div>
     <div id="cmile" class="mile"></div>
     <h3 class="hd gh"><i class="hi im" style="background-image:url(art/y-1.png)"></i>Thẻ sưu tập<span class="cnt" id="gcnt"></span></h3>
     <div class="album"><div class="grid" id="cgrid"></div></div>
     <div id="exrow" style="margin-top:12px"></div>
-    <div class="card"><h3 class="hd"><i class="hi im" style="background-image:url(art/x-10.png)"></i>Hợp nhất thẻ trùng</h3><p class="note" style="margin:0 0 10px">Dùng thẻ trùng của mọi bộ để nâng hạng. Thẻ nhận về thuộc bộ đang chọn ở trên.</p><div id="frows"></div></div>
+    <div class="card" id="fzcard"><h3 class="hd"><i class="hi im" style="background-image:url(art/x-10.png)"></i>Hợp nhất thẻ trùng</h3><p class="note" style="margin:0 0 10px">Dùng thẻ trùng của mọi bộ để nâng hạng. Thẻ nhận về thuộc bộ đang chọn ở trên.</p><div id="frows"></div></div>
   </div></div></section>
 
   <section id="prof" class="screen"><div class="panel"><div class="in">
@@ -1578,6 +1585,7 @@ const backImg={};function loadBack(k){if(backImg[k]||backImg['_'+k])return;backI
 const artImg={};
 function loadSet(t){loadBack(t);for(let i=0;i<11;i++){const k=t+':'+i;if(ART[k]&&!artImg[k]&&!artImg['_'+k]){artImg['_'+k]=1;const im=new Image();im.onload=()=>{artImg[k]=im};im.src=ART[k]}}}
 let PM=1,PF=false;const RN=["S","SS","SSR","UR"],RC=[0x8fe3cf,0x9b87ff,0xffd166,0xff9ee8],W8=[6,3,1],COST=50,HALO=[0,.06,.12];
+const RL=c=>c.sx?"SIÊU THẺ":c.bs?"THẦN THÚ":c.ct?"CHÍ TÔN":c.fr?"MẢNH THÚ":c.pc?"THẺ GHÉP":RN[c.r],RCL=c=>c.sx?"r3 csx":c.bs?"r3 cbs":c.ct?"r3 cct":"r"+c.r;
 const PW=1.29,BH=1.92,SH=.19,PD=.1,SF=.09,CW=1.4,CH=1.96,CR=.09,CT=.035;
 const $=id=>document.getElementById(id);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1644,7 +1652,7 @@ function faceTT(c,T,im){
   const mg=x.createLinearGradient(0,my-mr,0,my+mr);mg.addColorStop(0,a);mg.addColorStop(1,b);
   x.fillStyle=mg;x.beginPath();x.arc(mx,my,mr,0,7);x.fill();x.restore();
   x.strokeStyle="#fff";x.lineWidth=1.8;x.beginPath();x.arc(mx,my,mr,0,7);x.stroke();
-  x.fillStyle=tx;x.font="700 "+(c.r===0?17:c.r===1?14:11.5)+"px 'Noto Serif',serif";x.fillText(RN[c.r],mx,my+(c.r===2?4:5));
+  const rs=c.sx?"SIÊU":c.bs?"THÚ":c.ct?"TÔN":RN[c.r];x.fillStyle=tx;x.font="700 "+((c.sx||c.bs||c.ct)?(c.sx?10:11):(c.r===0?17:c.r===1?14:11.5))+"px 'Noto Serif',serif";x.fillText(rs,mx,my+(c.r===2?4:5));
   const t=new THREE.CanvasTexture(k);t.anisotropy=1;return t;
 }
 function faceTex(c,T){
@@ -1677,7 +1685,7 @@ function faceTex(c,T){
   [[22,22],[258,22],[22,370],[258,370]].forEach(q=>orn(x,q[0],q[1],T.fr,os,fc));
   x.fillStyle="rgba(6,10,14,.88)";x.strokeStyle=fc;x.lineWidth=2;
   x.beginPath();x.moveTo(78,16);x.lineTo(202,16);x.lineTo(212,30);x.lineTo(202,44);x.lineTo(78,44);x.lineTo(68,30);x.closePath();x.fill();x.stroke();
-  x.fillStyle=fc;x.font="700 20px 'Noto Serif',serif";x.fillText(RN[c.r],140,37);
+  {const rl=(c.sx||c.bs||c.ct)?RL(c):RN[c.r];x.fillStyle=fc;x.font="700 "+(rl.length>3?14:20)+"px 'Noto Serif',serif";x.fillText(rl,140,37)}
   let fs=22;x.font="700 "+fs+"px 'Noto Serif',serif";
   while(x.measureText(c.n).width>232&&fs>13){fs--;x.font="700 "+fs+"px 'Noto Serif',serif"}
   x.fillStyle="#f6f1e3";x.fillText(c.n,140,281);
@@ -1828,7 +1836,7 @@ function pCover(){const cv=$("pCv");if(!cv)return;const a=ST.av;let t=-1,i=-1;
   if(t<0){const k=ST.fav!=null?ST.fav:0;cv.className="pcv none";pcVid(cv,-1);cv.querySelector(".bgz").style.backgroundImage="url("+(BGU[k]||"")+")";cv.querySelector(".pcn").textContent="";return}
   const c=i===10?THEMES[t].ex:THEMES[t].cards[i];const col=["#8fd3ff","#b79bff","#ffd166","#ff9ee8"][c.r]||"#ffd166";
   cv.className="pcv";cv.style.setProperty("--fc",col);cv.querySelector(".bgz").style.backgroundImage="url("+(BGU[t]||"")+")";
-  cv.querySelector(".pcs").style.backgroundImage="url("+pxUrl(t,i)+")";pcVid(cv,t);cv.querySelector(".pcn").textContent=c.n+" · "+RN[c.r]}
+  cv.querySelector(".pcs").style.backgroundImage="url("+pxUrl(t,i)+")";pcVid(cv,t);cv.querySelector(".pcn").textContent=c.n+" · "+RL(c)}
 let diaShown=-1;
 function showDia(){
   const v=ST.dia-held,el=$("dia");
@@ -1861,7 +1869,9 @@ function renderHome(){
 }
 let cth=0;
 function renderColl(){
-  $("cchips").innerHTML=THEMES.map((t,i)=>`<button class="tab" data-i="${i}" aria-selected="${i===cth}">${t.tab}<small>${uniq(i)}/10</small></button>`).join("");
+  $("cchips").innerHTML=THEMES.map((t,i)=>`<button class="tab" data-i="${i}" aria-selected="${i===cth}">${t.tab}<small>${uniq(i)}/10</small></button>`).join("")+`<button class="tab" data-i="11" aria-selected="${cth===11}">✦ Tứ Cực<small>${spOwnedN()}/${SPALL.length}</small></button>`;
+  $("coll").classList.toggle("spm",cth===11);
+  if(cth===11){renderSpColl();return}
   const T=THEMES[cth],n=uniq(cth);
   $("ctitle").textContent=T.name;$("cprog").style.width=tot0()+"%";$("cn").textContent=n;$("cn").closest(".ring").classList.toggle("done",n===10);$("gcnt").textContent=n+"/10";$("cring").style.strokeDasharray=(n/10*326.7)+" 326.7";
   const tot=THEMES.reduce((s,_,i)=>s+uniq(i),0);
@@ -1875,9 +1885,9 @@ function renderColl(){
     if(ok&&m!==10)return `<button class="nd claim ms mclaim" style="left:${L}%" data-m="${m}" data-r="${r}"><span class="orb">${GEM}</span><b>${m}/10</b><small>+${r} 💎</small><em>Nhận</em></button>`;
     return `<div class="nd lock" style="left:${L}%"><span class="orb">🔒</span><b>${m}/10</b><small>+${r} 💎</small></div>`}).join("")+'</div>';
   $("cgrid").innerHTML=T.cards.map(c=>{const k=ST.cnt[cth][c.i],a=ART[cth+":"+c.i];
-    if(!k)return `<div class="slot off"><span class="sil" style="${a?"background-image:url("+a+")":""}"></span><span class="rr chip r${c.r}">${RN[c.r]}</span>?</div>`;
+    if(!k)return `<div class="slot off"><span class="sil" style="${a?"background-image:url("+a+")":""}"></span><span class="rr chip ${RCL(c)}">${RL(c)}</span>?</div>`;
     const bc=BORDS[cth]?BORDS[cth][c.i]:"#888",nw=!ST.seenC[cth+":"+c.i];
-    return `<button class="slot rf${c.r}" data-i="${c.i}" style="border-color:${bc};${a?"background-image:url("+a+")":""}" aria-label="${c.n}">${a?"":`<span class="emo">${c.e}</span>`}<span class="rr chip r${c.r}">${RN[c.r]}</span>${nw?`<span class="nw">NEW</span>`:""}${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c.n}</span></button>`}).join("");
+    return `<button class="slot rf${c.r}" data-i="${c.i}" style="border-color:${bc};${a?"background-image:url("+a+")":""}" aria-label="${c.n}">${a?"":`<span class="emo">${c.e}</span>`}<span class="rr chip ${RCL(c)}">${RL(c)}</span>${nw?`<span class="nw">NEW</span>`:""}${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c.n}</span></button>`}).join("");
 }
 function badgeList(tot){const nd=Object.keys(ST.done).length,nex=ST.ex.filter(x=>x>0).length;const B=(e,n,d,cur,max,h)=>[e,n,d,cur>=max,Math.min(cur,max),max,h];return [
 B("🎴","Tân thủ","Mở gói đầu tiên",ST.packs,1,30),B("📦","Chăm chỉ","Mở 10 gói",ST.packs,10,150),B("🗃️","Nhà sưu tầm","Mở 50 gói",ST.packs,50,200),B("💯","Trăm gói","Mở 100 gói",ST.packs,100,18),
@@ -2531,15 +2541,26 @@ function spFuse(g){const s=spS();if(s.cnt[SPB+49+g]>0||spGrpOwn(g)<10)return;spC
 function spFuseB(g){const s=spS();if(s.cnt[SPB+69+g]>0||![0,1,2,3].every(k=>s.cnt[SPB+53+g*4+k]>0))return;spCine("beast",g,()=>spFuseB0(g))}
 function spFuseS(g){const s=spS();if(s.cnt[SPB+73+g]>0||!(s.cnt[SPB+69+g]>0&&s.cnt[SPB+49+g]>0))return;spCine("super",g,()=>spFuseS0(g))}
 function spFull(){const s=spS();s.full=1;SPCARDS.concat(SPFR).forEach(c=>{if(!(s.cnt[c.i]>0))s.cnt[c.i]=1});save()}
+function spOwnedN(){const s=spS();return SPALL.filter(c=>s.cnt[c.i]>0).length}
+function renderSpColl(){
+  const s=spS(),N=SPALL.length,n=spOwnedN(),H=$("spcoll"),tk=spTk();
+  const tile=c=>{const k=s.cnt[c.i],a=spArt(c),bc=(BORDS[-2]&&BORDS[-2][c.i])||"#caa84a";
+    if(!k)return `<div class="slot off"><span class="sil" style="background-image:url(${a})"></span><span class="rr chip ${RCL(c)}">${RL(c)}</span>?</div>`;
+    return `<button class="slot" data-i="${c.i}" type="button" style="border-color:${bc};background-image:url(${a})"><span class="rr chip ${RCL(c)}">${RL(c)}</span>${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c.n}</span></button>`};
+  const grp=(nm,col,list)=>`<div class="spgh"><b style="color:${col}">${nm}</b><span>${list.filter(c=>s.cnt[c.i]>0).length}/${list.length}</span></div><div class="album"><div class="grid">${list.map(tile).join("")}</div></div>`;
+  H.innerHTML=`<div class="spch" style="background-image:linear-gradient(rgba(8,4,14,.5),rgba(8,4,14,.88)),url(art/bg-spb.jpg),url(art/bg-sp.jpg)"><h3>✦ TỨ CỰC CHÍ TÔN</h3><p>Bộ sưu tập giới hạn · 4 Chí Tôn · 4 Thần Thú · 4 Siêu Thẻ · Song Nữ</p><div class="mini"><i style="width:${n/N*100}%"></i></div><small>${n}/${N} thẻ · ${tk} lượt mở gói</small><div class="spbtn"><button class="pri" data-a="o1" type="button">🎴 Mở gói (${tk})</button><button data-a="fuse" type="button">🔮 Hợp nhất</button><button data-a="rank" type="button">🏆 Xếp hạng</button></div></div>`
+   +[0,1,2,3].map(g=>grp(SPG[g].n+" · "+SPG[g].fin,SPG[g].col,SPCARDS.filter(c=>c.g===g).concat(SPFR.filter(c=>c.g===g),[SPFIN[g],SPBEAST[g],SPSUP[g]]))).join("")
+   +grp("Song Nữ","#ff9ee8",SPCARDS.filter(c=>c.g===4));
+}
 function spFuse0(g){const s=spS(),fi=SPB+49+g;if(s.cnt[fi]>0||spGrpOwn(g)<10)return;s.cnt[fi]=1;ST.dia+=500;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[fi],neu:true}],500,"✦ HỢP NHẤT: "+SPG[g].fin+" · +500 💎")}
 function spFuseB0(g){const s=spS(),bi=SPB+69+g;if(s.cnt[bi]>0||![0,1,2,3].every(k=>s.cnt[SPB+53+g*4+k]>0))return;s.cnt[bi]=1;ST.dia+=300;save();try{renderHud()}catch(_){}spOpen();spShow([{c:SPBY[bi],neu:true}],300,"✦ GHÉP ĐỦ 4 MẢNH: "+SPBY[bi].n+" · +300 💎")}
 function spFuseS0(g){const s=spS(),si=SPB+73+g;if(s.cnt[si]>0||!(s.cnt[SPB+69+g]>0&&s.cnt[SPB+49+g]>0))return;s.cnt[si]=1;ST.dia+=1000;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[si],neu:true}],1000,"✦ SIÊU THẺ: "+SPBY[si].n+" · +1000 💎")}
 function spShow(got,gem,msg){const bx=$("spr");bx.innerHTML=`<div class="xrb"><h3>Kết quả mở gói</h3><div class="xrg" style="grid-template-columns:repeat(${Math.min(got.length,5)},1fr);max-width:${got.length<5?got.length*130+10:430}px;margin:0 auto">${got.map((g,k)=>`<div class="xrc r${g.c.r}" data-i="${g.c.i}" style="animation-delay:${k*.12}s"><img src="${spArt(g.c)}" alt=""><span class="chip r${g.c.r}">${spLb(g.c)}</span>${g.neu?`<em class="nw">MỚI</em>`:""}<b>${g.c.n}</b></div>`).join("")}</div>${gem?`<p>${msg?"":"Thẻ trùng đổi ra "}<b>+${gem} 💎</b></p>`:""}${msg?`<p class="xmm-set">${msg}</p>`:""}<button class="cta" data-a="xx" type="button">Xong</button></div>`;bx.classList.add("on");try{sfx("god")}catch(_){}}
-function spLight(c){const bx=$("spr");bx.innerHTML=`<div class="xrb xv"><div class="xvi"><img src="${spArt(c)}" alt=""></div><h3>${c.n}</h3><p><span class="chip r${c.r}">${RN[c.r]}</span> Thẻ ghép · không có chỉ số hay kỹ năng. Sưu tập đủ để ghép ra thẻ siêu hiếm.</p><button class="cta" data-a="xx" type="button">Đóng</button></div>`;bx.classList.add("on")}
+function spLight(c){const bx=$("spr");bx.innerHTML=`<div class="xrb xv"><div class="xvi"><img src="${spArt(c)}" alt=""></div><h3>${c.n}</h3><p><span class="chip ${RCL(c)}">${RL(c)}</span> Thẻ ghép · không có chỉ số hay kỹ năng. Sưu tập đủ để ghép ra thẻ siêu hiếm.</p><button class="cta" data-a="xx" type="button">Đóng</button></div>`;bx.classList.add("on")}
 function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).length,fin=SPFIN.filter(c=>s.cnt[c.i]>0).length;
   const rdy=c=>c.ct?spGrpOwn(c.g)>=10:c.bs?[0,1,2,3].every(k=>s.cnt[SPB+53+c.g*4+k]>0):c.sx?(s.cnt[SPBEAST[c.g].i]>0&&s.cnt[SPFIN[c.g].i]>0):false;
   const slotOff=c=>{if(!(c.ct||c.bs||c.sx))return`<div class="spc off"><span>?</span></div>`;const r=rdy(c),a=c.ct?"data-f":c.bs?"data-b":"data-s";return r?`<button class="spc off sealed ready" ${a}="${c.g}" type="button"><img src="art/seal.webp" alt=""><i>PHÁ ẤN</i></button>`:`<div class="spc off sealed"><img src="art/seal.webp" alt=""><i>PHONG ẤN</i></div>`};
-  const sec=(g,nm,col,list,extra)=>`<div class="spg" style="--c:${col}"><div class="sph"><b style="color:${col}">${nm}</b><span>${list.filter(c=>s.cnt[c.i]>0).length}/${list.length}</span>${extra||""}</div><div class="spt">${list.map(c=>s.cnt[c.i]>0?`<button class="spc r${c.r}" data-i="${c.i}" type="button"><img src="${spArt(c)}" alt=""><span class="chip r${c.r}">${c.sx?"SIÊU":c.bs?"THÚ":c.ct?"CT":RN[c.r]}</span>${s.cnt[c.i]>1?`<em>×${s.cnt[c.i]}</em>`:""}</button>`:slotOff(c)).join("")}</div></div>`;
+  const sec=(g,nm,col,list,extra)=>`<div class="spg" style="--c:${col}"><div class="sph"><b style="color:${col}">${nm}</b><span>${list.filter(c=>s.cnt[c.i]>0).length}/${list.length}</span>${extra||""}</div><div class="spt">${list.map(c=>s.cnt[c.i]>0?`<button class="spc r${c.r}" data-i="${c.i}" type="button"><img src="${spArt(c)}" alt=""><span class="chip ${RCL(c)}">${c.sx?"SIÊU":c.bs?"THÚ":c.ct?"CT":RN[c.r]}</span>${s.cnt[c.i]>1?`<em>×${s.cnt[c.i]}</em>`:""}</button>`:slotOff(c)).join("")}</div></div>`;
   let h=`<div class="xh"><h3>${SCV.name}</h3><button class="xcl" data-a="close" aria-label="Đóng" type="button">✕</button></div>
  <div class="scim"><img src="art/sc-pack.webp" alt=""><img src="art/sc-back.jpg" alt=""></div>
  <div class="spk"><b>${tk}</b> lượt mở · <small>${tk?"sẵn sàng":"còn "+spPackLeft()+" gói thường nữa để có 1 lượt"}</small><div class="xbar"><i style="width:${(100-spPackLeft())%100}%"></i></div></div>
@@ -2550,7 +2571,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v159</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v160</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -2842,7 +2863,7 @@ function loop(now){
         g.position.set(0,CARDY+Math.sin(e*Math.PI)*.06,Math.sin(e*Math.PI)*.8);
         g.scale.setScalar(SC*(1+Math.sin(e*Math.PI)*.12+(r>=2?.1*e:0)));
         if(p>=1){phase=5;lockUntil=now+250;tX=tY=0;
-          const c=o.c;$("cap").innerHTML=`<b>${c.n}</b><span><i class="chip r${c.r}">${RN[c.r]}</i>${o.ser?'<i class="new" style="color:#ffd166">Seri '+pad(o.ser)+' · </i>':""}${o.isNew?'<i class="new">MỚI!</i>':"Đã có · +"+o.ref+" 💎"}</span>`;
+          const c=o.c;$("cap").innerHTML=`<b>${c.n}</b><span><i class="chip ${RCL(c)}">${RL(c)}</i>${o.ser?'<i class="new" style="color:#ffd166">Seri '+pad(o.ser)+' · </i>':""}${o.isNew?'<i class="new">MỚI!</i>':"Đã có · +"+o.ref+" 💎"}</span>`;
           $("cap").classList.add("on");rsprShow(c);$("tip").textContent=cur<SHOWN-1?"Chạm hoặc vuốt để xem thẻ tiếp":"Chạm để xem kết quả";}
       }
     }
@@ -2889,6 +2910,7 @@ $("wlist").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b||b.disab
 $("avBtn").onclick=()=>go("prof");
 $("plus").onclick=()=>go("shop");
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.s)};
+$("spcoll").onclick=e=>{const b=e.target.closest("[data-a],.slot[data-i]");if(!b)return;const a=b.dataset.a;if(a==="o1")spGo(1);else if(a==="fuse")spOpen();else if(a==="rank")rkOpen("all");else if(b.dataset.i!=null)openViewer(11,+b.dataset.i)};
 $("cchips").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;cth=+b.dataset.i;renderColl()};
 $("nameIn").oninput=e=>{ST.name=e.target.value.trim()||"Lữ khách";save();$("pname").textContent=ST.name};
 $("frs").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;ST.fr=b.dataset.f===""?null:+b.dataset.f;save();renderHud();renderProf()};
@@ -3005,7 +3027,7 @@ function openViewer(t,i){
 }
 function slotHTML(t,i,extra,cls){
   const c=cardOf(t,i),a=ART[t+":"+i],bc=i===10?"#ff9ee8":(BORDS[t]?BORDS[t][i]:"#888");
-  return `<button class="slot rf${c.r} ${cls||""}" ${extra||""} style="border-color:${bc};${a?"background-image:url("+a+")":""}" aria-label="${c.n}">${a?"":`<span class="emo">${c.e}</span>`}<span class="rr chip r${c.r}">${RN[c.r]}</span>${plusOf(t,i)?`<span class="stz${plusOf(t,i)>=PL_MAX?" evo":""}">${plusOf(t,i)>=PL_MAX?"✦ MAX":"+"+plusOf(t,i)}</span>`:""}<span class="elb" style="background-image:url(art/el-${elOfC(c)}.jpg)"></span><span class="nm">${c.n}</span></button>`;
+  return `<button class="slot rf${c.r} ${cls||""}" ${extra||""} style="border-color:${bc};${a?"background-image:url("+a+")":""}" aria-label="${c.n}">${a?"":`<span class="emo">${c.e}</span>`}<span class="rr chip ${RCL(c)}">${RL(c)}</span>${plusOf(t,i)?`<span class="stz${plusOf(t,i)>=PL_MAX?" evo":""}">${plusOf(t,i)>=PL_MAX?"✦ MAX":"+"+plusOf(t,i)}</span>`:""}<span class="elb" style="background-image:url(art/el-${elOfC(c)}.jpg)"></span><span class="nm">${c.n}</span></button>`;
 }
 const FUSE=[{r:0,need:3,to:1},{r:1,need:3,to:2},{r:2,need:3,to:3,p:.02}],fk=[1,1,1];
 function spareList(r){const o=[];THEMES.forEach((T,t)=>T.cards.forEach(c=>{if(c.r===r&&ST.cnt[t][c.i]>1)o.push([t,c.i,ST.cnt[t][c.i]-1])}));return o}
@@ -3526,8 +3548,8 @@ function dInfo(){
   if(u.sup){el.innerHTML=`<b>${DU_SUPD[u.sup].n}</b> <i class="chip r0">Hỗ trợ</i><p>${DU_SUPD[u.sup].d}. Mỗi lượt dùng tối đa 1 lá hỗ trợ.</p>`;el.classList.add("on");return}
   const c=u.c,T=skType(c.sk[1]);
   const sx=skNow(c);
-  if(sx){const k=SKX[c.t+":"+c.i].k;el.innerHTML=`<b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i>${c.ev?' <i class="chip r3">HOÁ THẦN</i>':""} <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}${u.cdl>0?" · hồi "+u.cdl:""}${duSyn(u)?" · cộng hưởng +"+Math.round(duSyn(u)*100)+"% Linh":""}</span><p>${skIcon(sx.ic,34)}<b>${sx.n}</b> (⚡${DU_COST[c.r]} · hồi ${sx.c} lượt · ${k==="aoe"?"diện rộng":"1 mục tiêu"}): ${sx.d}<br><small>${sx.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" · ")}</small></p>`}
-  else el.innerHTML=`<b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i> <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}</span><p><b>${c.sk[0]}</b> (⚡${DU_COST[c.r]}): ${c.sk[1]}</p>`;
+  if(sx){const k=SKX[c.t+":"+c.i].k;el.innerHTML=`<b>${c.n}</b> <i class="chip ${RCL(c)}">${RL(c)}</i>${c.ev?' <i class="chip r3">HOÁ THẦN</i>':""} <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}${u.cdl>0?" · hồi "+u.cdl:""}${duSyn(u)?" · cộng hưởng +"+Math.round(duSyn(u)*100)+"% Linh":""}</span><p>${skIcon(sx.ic,34)}<b>${sx.n}</b> (⚡${DU_COST[c.r]} · hồi ${sx.c} lượt · ${k==="aoe"?"diện rộng":"1 mục tiêu"}): ${sx.d}<br><small>${sx.f.map(f=>SK_ST[f][0]+SK_ST[f][1]).join(" · ")}</small></p>`}
+  else el.innerHTML=`<b>${c.n}</b> <i class="chip ${RCL(c)}">${RL(c)}</i> <span>HP ${Math.max(0,u.hp)}/${u.max} · Công ${c.a} · Thủ ${c.d} · Linh ${c.l}${u.en?" · ⚡"+u.en:""}</span><p><b>${c.sk[0]}</b> (⚡${DU_COST[c.r]}): ${c.sk[1]}</p>`;
   {const st=[];if(u.stun>0)st.push(u.fz?"❄️ Đóng băng (mất lượt)":"💤 Choáng (mất lượt)");if(u.bn>0)st.push("♨️ Bỏng "+u.bn+" lượt (−7% máu/lượt)");if(u.ps>0)st.push("☠️ Độc "+u.ps+" lượt (−5%/lượt)");if(u.wk>0)st.push("⬇️ Suy yếu "+u.wk+" lượt (−25% sát thương)");if(u.br>0)st.push("💥 Vỡ giáp "+u.br+" lượt (+25% sát thương nhận)");if(u.sh>0)st.push("🛡 Khiên "+u.sh);if(u.bf>0)st.push("🔥 Tăng lực");if(st.length)el.innerHTML+=`<p style="color:#ffb3f0"><small>${st.join(" · ")}</small></p>`}
   el.classList.add("on");
 }
@@ -3695,7 +3717,7 @@ function dOpen(){pxPre();
 }
 function skBookRows(){
   const rows=[];Object.keys(SKX).forEach(k=>{const [t,i]=k.split(":").map(Number),c=cardOf(t,i),x=SKX[k];if(!c)return;
-    rows.push(`<div class="sbk"><div class="sbh"><b>${c.n}</b> <i class="chip r${c.r}">${RN[c.r]}</i> <small>${t===10?"Giáng Sinh":THEMES[t].name||THEMES[t].tab||""}</small></div>
+    rows.push(`<div class="sbk"><div class="sbh"><b>${c.n}</b> <i class="chip ${RCL(c)}">${RL(c)}</i> <small>${t===10?"Giáng Sinh":THEMES[t].name||THEMES[t].tab||""}</small></div>
     <div class="skr">${skIcon(x.s.ic,38)}<div><b>${x.s.n}</b><small>${x.s.d}</small><small class="skm">hồi ${x.s.c} · ${x.k==="aoe"?"diện rộng":"1 mục tiêu"}</small></div></div>
     <div class="skr">${skIcon(x.e.ic,38)}<div><b>${x.e.n}</b> <em>Hoá Thần</em><small>${x.e.d}</small><small class="skm">hồi ${x.e.c}</small></div></div></div>`)});
   return rows.join("")}
