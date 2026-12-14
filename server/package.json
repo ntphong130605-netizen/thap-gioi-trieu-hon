@@ -1,0 +1,11 @@
+{
+  "name": "thap-gioi-server",
+  "version": "1.0.0",
+  "description": "May chu thoi gian thuc cho Thap Gioi Trieu Hon: chat, ghep tran, PvP, Elo",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "^8.13.0", "ws": "^8.18.0" },
+  "devDependencies": { "pg-mem": "^3.0.5" },
+  "license": "UNLICENSED"
+}

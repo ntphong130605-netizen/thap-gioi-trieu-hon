@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: thap-gioi-server
+    runtime: node
+    region: singapore
+    rootDir: server
+    plan: free            # nâng lên "starter" (7 USD/tháng, luôn bật) trước khi ra mắt
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: ORIGINS
+        value: https://ntphong130605-netizen.github.io
+      - key: DATABASE_URL   # chuỗi kết nối Neon, tự dán trên Render (không lưu trong code)
+        sync: false
