@@ -1552,6 +1552,13 @@ h3.hd.sub{padding-bottom:18px}
 .fpHero h2{position:relative;margin:2px 0;font:900 1.8rem "Noto Serif",serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff7c4,#ffb83a 60%,#c77a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #000)}
 .fpHero p{position:relative;margin:0;font-size:.78rem;color:#e9e1ff}.fpHero p b{color:#ffd166;font-size:1rem}
 #fpPopBody.fp{background:none;border:0;box-shadow:none;padding:6px 12px 14px}#fpPopBody .fph{display:none}#fpPopBody .fpb{margin-top:0}
+
+.rav{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#2a1560 center/cover;border:2px solid #ffffff44;display:grid;place-items:center;font-size:1.4rem;margin-right:2px}
+.rav i{position:absolute;left:-6px;bottom:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:99px;background:#1a1040;border:1.5px solid #ffffff66;font:800 .68rem/17px "Be Vietnam Pro",sans-serif;font-style:normal;color:#e9e1ff;text-align:center}
+.rav.t1{border-color:#ffd166;box-shadow:0 0 14px #ffb83a}.rav.t1 i{background:linear-gradient(180deg,#fff3b0,#e0a020);color:#3a2000;border-color:#fff3b0}
+.rav.t2{border-color:#dfe6f5;box-shadow:0 0 10px #aab8d8}.rav.t2 i{background:linear-gradient(180deg,#fff,#aab4c8);color:#222;border-color:#fff}
+.rav.t3{border-color:#e8a060;box-shadow:0 0 10px #c8742a}.rav.t3 i{background:linear-gradient(180deg,#ffc088,#b8631c);color:#2a1000;border-color:#ffc088}
+.hlr.rk{grid-template-columns:52px 1fr auto;gap:10px}
 </style>
 </head>
 <body>
@@ -2794,7 +2801,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v172</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v173</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -3974,13 +3981,14 @@ const HL_BOSS=["Thiên Kiếp Cổ Long","Cửu U Minh Hoàng","Hỗn Độn Huy
 const HL_REC=[4,14,45,140],HL_BR=[20,45,80],weekNo=()=>Math.floor((dayNo()+3)/7);
 function hlS(){if(!ST.hl)ST.hl={};const h=ST.hl;if(h.w!==weekNo()){h.w=weekNo();h.ww=0;h.wc=0;h.aoe=0;h.bu=0;h.nu=0;h.up=0;h.cl={}}if(!h.cl)h.cl={};if(h.d!==dayNo()){h.d=dayNo();h.bn=0;h.bt=0}return h}
 function hlPower(){xmS();const L=[];THEMES.forEach((T,t)=>{T.cards.forEach(c=>{if(ST.cnt[t][c.i]>0)L.push(powOf(effC(c)))});if(ST.ex[t]>0)L.push(powOf(effC(T.ex)))});XT.cards.forEach(c=>{if(ST.cnt[10][c.i]>0)L.push(powOf(effC(c)))});SPALL.forEach(c=>{if(!c.pc&&spS().cnt[c.i]>0)L.push(powOf(effC(c)))});L.sort((a,b)=>b-a);return L.slice(0,6).reduce((a,b)=>a+b,0)+hlS().ww*120}
+function hlAv(x){let k=x.me?ST.av:null;if(!x.me){let h=0;for(const c of x.n)h=(h*31+c.charCodeAt(0))>>>0;k=(h%10)+":"+((h>>>4)%10)}const u=k&&ART[k];return u?"background-image:url("+u+")":""}
 function hlRank(){const me=hlPower(),w=weekNo(),rows=HL_BOT.map((n,k)=>{const r=Math.sin(w*97+k*31)*.5+.5;return{n,p:Math.round(900*(1+k*.2)*(.92+r*.16))}});rows.push({n:"Bạn",p:me,me:1});rows.sort((a,b)=>b.p-a.p);return rows}
 const hlRw=r=>r===1?150:r<=3?90:r<=6?50:25;
 const lk=(t,i)=>!!(ST.lk&&ST.lk[t+":"+i]);
 function hlDup(){const o=[];xmS();THEMES.forEach((T,t)=>{T.cards.forEach(c=>{const n=ST.cnt[t][c.i]-(lk(t,c.i)?0:1);if(n>0&&!lk(t,c.i))o.push([t,c.i,n,c.r])});const n=ST.ex[t]-1;if(n>0&&!lk(t,10))o.push([t,10,n,3])});XT.cards.forEach(c=>{const n=ST.cnt[10][c.i]-1;if(n>0&&!lk(10,c.i))o.push([10,c.i,n,c.r])});SPALL.forEach(c=>{const n=spS().cnt[c.i]-1;if(!c.pc&&n>0&&!lk(11,c.i))o.push([11,c.i,n,c.r])});return o}
 function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#hall .hltabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   if(tab==="pw"){const rows=hlRank(),rk=rows.findIndex(x=>x.me)+1;
-    const mx=Math.max(...rows.map(x=>x.p));B.innerHTML=`<p class="note">Chiến Lực = tổng sức mạnh 6 thẻ mạnh nhất (đã tính cấp đập) + 120 × số trận thắng tuần này (${h.ww}). Thưởng theo hạng, nhận 1 lần/tuần.</p><div class="hrk">`+rows.map((x,k)=>`<div class="hlr rk${x.me?" mine":""}"><span class="md m${k<3?k+1:0}">${k+1}</span><div class="rkm"><b>${x.n}</b><div class="pbar"><i style="width:${Math.round(x.p/mx*100)}%"></i></div></div><em>${x.p}</em></div>`).join("")+`</div><button class="cta claim" id="hlClaim" ${h.wc?"disabled":""}>${h.wc?"✓ Đã nhận tuần này":`Nhận thưởng hạng ${rk}: +${hlRw(rk)} ${UI(20)}`}</button>`;
+    const mx=Math.max(...rows.map(x=>x.p));B.innerHTML=`<p class="note">Chiến Lực = tổng sức mạnh 6 thẻ mạnh nhất (đã tính cấp đập) + 120 × số trận thắng tuần này (${h.ww}). Thưởng theo hạng, nhận 1 lần/tuần.</p><div class="hrk">`+rows.map((x,k)=>`<div class="hlr rk${x.me?" mine":""}"><span class="rav${k<3?" t"+(k+1):""}" style="${hlAv(x)}">${hlAv(x)?"":"🧙"}<i>${k+1}</i></span><div class="rkm"><b>${x.n}</b><div class="pbar"><i style="width:${Math.round(x.p/mx*100)}%"></i></div></div><em>${x.p}</em></div>`).join("")+`</div><button class="cta claim" id="hlClaim" ${h.wc?"disabled":""}>${h.wc?"✓ Đã nhận tuần này":`Nhận thưởng hạng ${rk}: +${hlRw(rk)} ${UI(20)}`}</button>`;
     $("hlClaim").onclick=()=>{const r=hlRank().findIndex(x=>x.me)+1,g=hlRw(r);ST.dia+=g;h.wc=1;save();renderHud();toast("🏆 Hạng "+r+": +"+g+" 💎");hlRender("pw")}}
   else if(tab==="bs"){const nm=HL_BOSS[dayNo()%6];
     B.innerHTML=`<div class="bsp" style="background-position:${(dayNo()%6)*20}% 0"></div><p class="note">Boss hôm nay: <b>${nm}</b> — HP gấp 2.2 lần, dùng kỹ năng Hoá Thần diện rộng. Không cần hạ gục: gây 20% HP +20💎, 50% +25💎, hạ gục +35💎 (tổng 80💎/ngày). Còn ${2-h.bn} lượt thử hôm nay. Mốc cao nhất đã đạt: ${h.bt}/3.</p><button class="cta" id="hlBoss" ${h.bn>=2?"disabled":""}>🐉 Khiêu chiến</button>`;
