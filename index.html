@@ -2389,7 +2389,8 @@ let musG=null,musNext=0,droneNext=0;
 function mnote(f,t,d,w,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(musG);o.start(t);o.stop(t+d+.05)}
 const BGM=new Audio("art/nhac-nen.mp3");BGM.loop=true;BGM.preload="auto";BGM.volume=0;
 function musInit(){if(musG||!ac()||!AC)return;musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination);setInterval(musTick,300)}
-function musTick(){const a=AC;if(!a||!musG)return;const want=(!ST.mute&&ST.mus&&!document.hidden&&!window.DUEL_ON)?(busy()?.3:1):0;musG.gain.setTargetAtTime(0,a.currentTime,.1);
+function musTick(){if(window.DUEL_ON&&!(typeof dEl!=="undefined"&&dEl&&dEl.classList.contains("on")))window.DUEL_ON=false;const a=AC;if(!a||!musG)return;const want=(!ST.mute&&ST.mus&&!document.hidden&&!window.DUEL_ON)?(busy()?.3:1):0;musG.gain.setTargetAtTime(0,a.currentTime,.1);
+ if(window.DUEL_ON&&!BGM.paused){try{BGM.pause()}catch(e){}}
  {const tv=want*.4*(ST.vm==null?100:ST.vm)/100;BGM.volume=Math.max(0,Math.min(1,BGM.volume+(tv-BGM.volume)*.35));if(want&&BGM.paused)BGM.play().catch(()=>{});else if(!want&&BGM.volume<.01&&!BGM.paused)BGM.pause();return}
  const M=MUS[th],now=a.currentTime;if(musNext<now)musNext=now+.1;
  while(musNext<now+1.2){const st=M.sc[Math.random()*M.sc.length|0],oc=M.oc[Math.random()*M.oc.length|0],f=M.r*Math.pow(2,st/11)*oc,v=.1*(M.v||1);
@@ -4127,7 +4128,7 @@ function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#h
     $("hlClaim").onclick=()=>{const r=hlRank().findIndex(x=>x.me)+1,g=hlRw(r);ST.dia+=g;h.wc=1;save();renderHud();toast("🏆 Hạng "+r+": +"+g+" 💎");hlRender("pw")}}
   else if(tab==="bs"){const nm=HL_BOSS[dayNo()%6];
     B.innerHTML=`<div class="bsp" style="background-position:${(dayNo()%6)*20}% 0"></div><p class="note">Boss hôm nay: <b>${nm}</b> — HP gấp 2.2 lần, dùng kỹ năng Hoá Thần diện rộng. Không cần hạ gục: gây 20% HP +20💎, 50% +25💎, hạ gục +35💎 (tổng 80💎/ngày). Còn ${2-h.bn} lượt thử hôm nay. Mốc cao nhất đã đạt: ${h.bt}/3.</p><button class="cta" id="hlBoss" ${h.bn>=2?"disabled":""}>🐉 Khiêu chiến</button>`;
-    $("hlBoss").onclick=()=>{if(hlS().bn>=2)return;hlClose();dBossOn=1;ST.duelSeen=1;go("arena");dStart()}}
+    $("hlBoss").onclick=()=>{if(hlS().bn>=2)return;hlClose();dBossOn=1;dQuick=0;ST.duelSeen=1;go("arena");dStart()}}
   else if(tab==="ch"){const C=[["aoe","Chấn Động Thập Giới","Tung 10 kỹ năng diện rộng",10,120],["bu","Hỏa Diễm Phản Phệ","Gây Bỏng 15 lần",15,120],["nu","Bản Lĩnh Tán Tu","Thắng 3 trận không dùng thẻ UR",3,150],["up","Tinh Luyện Đạo Pháp","Luyện kỹ năng 2 lần",2,150]];
     B.innerHTML=`<p class="note">Thử thách tuần (làm mới mỗi tuần).</p>`+C.map(([k,n,d,g,r])=>{const v=Math.min(g,h[k]|0),ok=v>=g,got=h.cl[k];return `<div class="hlr"><b>${n}<br><small style="font-weight:400;opacity:.75">${d} — ${v}/${g}</small></b>${got?"<em>✓</em>":`<button class="cta sec" data-ch="${k}" style="width:auto;margin:0;padding:6px 10px" ${ok?"":"disabled"}>+${r}💎</button>`}</div>`}).join("");
     B.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const c=C.find(x=>x[0]===b.dataset.ch);if(!c||h.cl[c[0]]||(h[c[0]]|0)<c[3])return;h.cl[c[0]]=1;ST.dia+=c[4];save();renderHud();toast("🎯 +"+c[4]+" 💎");hlRender("ch")})}
@@ -4226,7 +4227,7 @@ setTimeout(()=>{try{const k="fpAuto",d=new Date().toDateString();if(PAY&&ST.nv>=
 function hlOpen(){hlHero();hlRender(ST.nv>=3?"pw":"nw");$("hall").classList.add("on")}function hlClose(){$("hall").classList.remove("on")}
 $("hlDot").style.display=ST.nv>=3?"none":"block";$("hlBtn").onclick=hlOpen;$("hlClose").onclick=hlClose;$("hall").querySelector(".hltabs").onclick=e=>{const b=e.target.closest("button");if(b)hlRender(b.dataset.t)};
 function duBossSetup(){const h=hlS();h.bn++;const T=THEMES[dayNo()%10],ex=T.ex,nm=HL_BOSS[dayNo()%6];
-  const bc=Object.assign({},ex,{ev:1,n:nm,a:Math.round(ex.a*1.5),d:Math.round(ex.d*1.4),l:Math.round(ex.l*1.5)});const u=duUnit(bc);u.max=u.hp=Math.round(duMax(bc)*2.2);u.en=3;u.boss=1;
+  const bc=Object.assign({},ex,{ev:1,n:nm,a:Math.round(ex.a*1.5),d:Math.round(ex.d*1.4),l:Math.round(ex.l*1.5)});const u=duUnit(bc);u.max=u.hp=Math.round(duMax(bc)*2.2);u.en=0;u.boss=1;
   {const S=D.s.o,old=S.fld[2];if(old&&S.bench.length<DU_BENCH)S.bench.push(old);S.fld[2]=u}D.boss={u,max:u.max,nm};D.oname=nm}
 
 (function(){const cv=document.createElement("canvas");cv.className="amb";dEl.insertBefore(cv,dEl.firstChild);const x=cv.getContext("2d");let W=0,H=0;const P=Array.from({length:38},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.02+Math.random()*.05,s:Math.random()*6,h:Math.random()<.5?45:190}));
@@ -4509,8 +4510,8 @@ function dMusTick(){
   while(DM.next<a.currentTime+.4){const sidx=DM.step,s=sidx%8,bar=Math.floor(sidx/8)%4;dMusStep(DM.next,spb,bar,s,dg);DM.next+=spb;DM.step++}
 }
 const DUB=new Audio();DUB.loop=true;DUB.preload="none";DUB.volume=0;DUB.ok=false;DUB.addEventListener("canplaythrough",()=>{DUB.ok=true});DUB.addEventListener("error",()=>{DUB.ok=false});
-function dMusStart(){const a=ac();if(!a)return;if(!DUB.src){DUB.preload="auto";DUB.src="art/nhac-dau.mp3";DUB.load()}else if(DUB.ok)DUB.currentTime=0;if(!DM.g){DM.g=a.createGain();DM.g.gain.value=0;DM.g.connect(a.destination)}DM.on=true;window.DUEL_ON=true;DM.step=0;DM.next=a.currentTime+.2;if(!DM.timer)DM.timer=setInterval(dMusTick,100)}
-function dMusStop(){DM.on=false;window.DUEL_ON=false}
+function dMusStart(){window.DUEL_ON=true;try{BGM.pause()}catch(e){}const a=ac();if(!a)return;if(!DUB.src){DUB.preload="auto";DUB.src="art/nhac-dau.mp3";DUB.load()}else if(DUB.ok)DUB.currentTime=0;if(!DM.g){DM.g=a.createGain();DM.g.gain.value=0;DM.g.connect(a.destination)}DM.on=true;window.DUEL_ON=true;DM.step=0;DM.next=a.currentTime+.2;if(!DM.timer)DM.timer=setInterval(dMusTick,100)}
+function dMusStop(){DM.on=false}
 
 renderAll();
 if(document.fonts){document.fonts.load("700 100px 'Noto Serif SC'","劍丹鶴符琴炎山狐雷仙瓜傘鳥弓米水馬龍天魚珠蟹蝦貝鯨龜鮫海潮");document.fonts.load("700 20px 'Noto Serif'","Công Thủ Linh")}
