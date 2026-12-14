@@ -5021,7 +5021,7 @@ const em=u=>u.toLowerCase()+"@thapgioi.game";
 async function sbf(path,o,tk){o=o||{};const h=Object.assign({apikey:SBK,"Content-Type":"application/json"},o.headers||{});h.Authorization="Bearer "+(tk||SBK);const r=await fetch(SBU+path,Object.assign({},o,{headers:h}));let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,s:r.status,j}}
 async function tok(){const x=ST.sb;if(!x)return null;if(Date.now()<x.exp)return x.at;const r=await sbf("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:x.rt})});if(!r.ok){ST.sb=null;save();return null}x.at=r.j.access_token;x.rt=r.j.refresh_token;x.exp=Date.now()+(r.j.expires_in-30)*1e3;save();return x.at}
 async function rq(path,o){try{return await sbf(path,o,await tok())}catch(e){return{ok:false,s:0,j:null}}}
-window.rq=rq;
+window.rq=rq;window.sbTok=tok;
 async function SBreg(u,pw,nick){let x;try{x=await sbf("/auth/v1/signup",{method:"POST",body:JSON.stringify({email:em(u),password:pw,data:{username:u.toLowerCase(),nick:nick||u}})})}catch(e){return null}
  if(!x.ok){const m=JSON.stringify(x.j||"");if(/already|registered/i.test(m))return{err:"Tên đăng nhập đã tồn tại."};if(/Database error|reserved|rieng/i.test(m))return{err:"Tên đăng nhập không hợp lệ hoặc được dành riêng."};if(x.s===429)return{err:"Thử lại sau ít phút."};return{err:"Không đăng ký được ("+x.s+")."}}
  return{ok:1,user:u}}
@@ -5221,43 +5221,72 @@ window.syncNow=push;
 (function(){
 const SBH="ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL";
 const live=()=>!!(ST.sb&&ST.sb.id)&&!DEMO;
-/* ---------- 1. Realtime client ---------- */
-const RT={ws:null,open:false,chs:{},ref:0,hb:0,retry:0,want:false,tm:0,fake:!!window.RT_FAKE,bc:{}};
+/* ---------- 1. Kênh thời gian thực: máy chủ riêng (Render) hoặc Supabase Realtime dự phòng ---------- */
+const WSURL=(window.GAME_WS!==undefined?window.GAME_WS:"");
+const RT={ws:null,open:false,ready:false,chs:{},ref:0,hb:0,retry:0,want:false,tm:0,fake:!!window.RT_FAKE,bc:{},mode:WSURL?"srv":"sb",fail:0,authTm:0};
 window.RT=RT;
 const rtSendRaw=o=>{try{RT.ws&&RT.ws.readyState===1&&RT.ws.send(JSON.stringify(o))}catch(e){}};
-function rtJoinWs(name){const ch=RT.chs[name];if(!ch)return;const ref=String(++RT.ref);ch.joinRef=ref;ch.joined=false;
+const ownInbox=n=>live()&&n==="inbox-"+ST.sb.id;
+function rtJoinWs(name){const ch=RT.chs[name];if(!ch)return;
+ if(RT.mode==="srv"){ch.joined=false;rtSendRaw({t:"join",ch:name});return}
+ const ref=String(++RT.ref);ch.joinRef=ref;ch.joined=false;
  rtSendRaw({topic:"realtime:"+name,event:"phx_join",payload:{config:{broadcast:{self:false,ack:false},presence:{key:""},private:false},access_token:SBK},ref,join_ref:ref})}
-function rtConnect(){
+function chJoined(ch){ch.joined=true;const q=ch.q;ch.q=[];q.forEach(x=>rtSendRaw(x));if(ch.onJoin)try{ch.onJoin()}catch(x){}}
+function rtFallback(){if(RT.mode==="srv"&&++RT.fail>=3){RT.mode="sb";RT.fail=0;console.warn("RT: chuyển sang Supabase Realtime")}}
+async function rtConnect(){
  if(RT.fake)return;
  if(RT.ws&&RT.ws.readyState<=1)return;
- let ws;try{ws=new WebSocket("wss://"+SBH+"/realtime/v1/websocket?apikey="+SBK+"&vsn=1.0.0")}catch(e){return}
- RT.ws=ws;
- ws.onopen=()=>{RT.open=true;RT.retry=0;Object.keys(RT.chs).forEach(rtJoinWs);clearInterval(RT.hb);RT.hb=setInterval(()=>rtSendRaw({topic:"phoenix",event:"heartbeat",payload:{},ref:String(++RT.ref)}),25000)};
+ const srv=RT.mode==="srv";let ws;
+ try{ws=new WebSocket(srv?WSURL:"wss://"+SBH+"/realtime/v1/websocket?apikey="+SBK+"&vsn=1.0.0")}catch(e){rtFallback();return}
+ RT.ws=ws;RT.ready=false;
+ ws.onopen=async()=>{RT.open=true;clearInterval(RT.hb);
+  if(srv){let tk=null;try{tk=window.sbTok&&await window.sbTok()}catch(e){}
+   if(!tk){try{ws.close()}catch(e){}return}
+   rtSendRaw({t:"auth",token:tk,nick:myNick()});
+   clearTimeout(RT.authTm);RT.authTm=setTimeout(()=>{if(!RT.ready){try{ws.close()}catch(e){}}},9000);
+   RT.hb=setInterval(()=>rtSendRaw({t:"ping"}),25000)}
+  else{RT.retry=0;Object.keys(RT.chs).forEach(rtJoinWs);RT.hb=setInterval(()=>rtSendRaw({topic:"phoenix",event:"heartbeat",payload:{},ref:String(++RT.ref)}),25000)}};
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(srv){
+   if(m.t==="ok"){RT.ready=true;RT.retry=0;RT.fail=0;clearTimeout(RT.authTm);Object.keys(RT.chs).forEach(rtJoinWs);return}
+   if(m.t==="err"){rtFallback();return}
+   if(m.t==="joined"){const ch=RT.chs[m.ch];if(ch)chJoined(ch);return}
+   if(m.t==="msg"){const ch=RT.chs[m.ch];if(ch&&ch.on)try{ch.on(m.ev,m.pl,m.u)}catch(x){console.warn("rt handler",x)}return}
+   if(m.t==="elo"){try{pvElo(m)}catch(x){}return}
+   if(m.t==="top"){window.PVTOP=m;return}
+   return}
   if(!m.topic||m.topic.indexOf("realtime:")!==0)return;const name=m.topic.slice(9),ch=RT.chs[name];if(!ch)return;
-  if(m.event==="phx_reply"&&m.ref===ch.joinRef){if(m.payload&&m.payload.status==="ok"){ch.joined=true;const q=ch.q;ch.q=[];q.forEach(x=>rtSendRaw(Object.assign({join_ref:ch.joinRef},x)));if(ch.onJoin)try{ch.onJoin()}catch(x){}}return}
+  if(m.event==="phx_reply"&&m.ref===ch.joinRef){if(m.payload&&m.payload.status==="ok")chJoined(ch);return}
   if(m.event==="broadcast"&&m.payload&&ch.on){try{ch.on(m.payload.event,m.payload.payload)}catch(x){console.warn("rt handler",x)}return}
   if(m.event==="phx_error"||m.event==="phx_close"){ch.joined=false;setTimeout(()=>{if(RT.chs[name]&&RT.open)rtJoinWs(name)},1500)}};
- ws.onclose=()=>{RT.open=false;clearInterval(RT.hb);Object.values(RT.chs).forEach(c=>c.joined=false);
+ ws.onclose=()=>{const was=RT.ready;RT.open=false;RT.ready=false;clearInterval(RT.hb);clearTimeout(RT.authTm);Object.values(RT.chs).forEach(c=>c.joined=false);
+  if(srv&&!was)rtFallback();
   if(Object.keys(RT.chs).length){clearTimeout(RT.tm);RT.tm=setTimeout(rtConnect,Math.min(15000,1000*Math.pow(2,RT.retry++)))}};
  ws.onerror=()=>{try{ws.close()}catch(e){}}}
 function rtJoin(name,on,onJoin){
  if(RT.chs[name]){RT.chs[name].on=on||RT.chs[name].on;if(onJoin){RT.chs[name].onJoin=onJoin;if(RT.chs[name].joined)onJoin()}return}
  const ch=RT.chs[name]={on,onJoin,joined:false,q:[],joinRef:null,last:Date.now()};
- if(RT.fake){const bc=RT.bc[name]=new BroadcastChannel("rt-"+name);bc.onmessage=e=>{if(e.data&&e.data.from!==RT.id&&ch.on)try{ch.on(e.data.ev,e.data.pl)}catch(x){console.warn(x)}};ch.joined=true;if(onJoin)setTimeout(onJoin,0);return}
- RT.want=true;if(RT.open)rtJoinWs(name);else rtConnect()}
+ if(RT.fake){const bc=RT.bc[name]=new BroadcastChannel("rt-"+name);bc.onmessage=e=>{if(e.data&&e.data.from!==RT.id&&ch.on)try{ch.on(e.data.ev,e.data.pl,e.data.u)}catch(x){console.warn(x)}};ch.joined=true;if(onJoin)setTimeout(onJoin,0);return}
+ RT.want=true;if(RT.open&&(RT.mode!=="srv"||RT.ready))rtJoinWs(name);else rtConnect()}
 function rtLeave(name){const ch=RT.chs[name];if(!ch)return;delete RT.chs[name];
  if(RT.fake){try{RT.bc[name].close()}catch(e){}delete RT.bc[name];return}
- rtSendRaw({topic:"realtime:"+name,event:"phx_leave",payload:{},ref:String(++RT.ref)})}
+ if(RT.mode==="srv")rtSendRaw({t:"leave",ch:name});
+ else rtSendRaw({topic:"realtime:"+name,event:"phx_leave",payload:{},ref:String(++RT.ref)})}
 function rtSend(name,ev,pl){const ch=RT.chs[name];if(!ch)return false;ch.last=Date.now();
- if(RT.fake){RT.bc[name].postMessage({from:RT.id,ev,pl});return true}
- const msg={topic:"realtime:"+name,event:"broadcast",payload:{type:"broadcast",event:ev,payload:pl},ref:String(++RT.ref)};
- if(ch.joined&&RT.open)rtSendRaw(Object.assign({join_ref:ch.joinRef},msg));else{ch.q.push(msg);if(ch.q.length>60)ch.q.shift()}
+ if(RT.fake){RT.bc[name].postMessage({from:RT.id,ev,pl,u:live()?ST.sb.id:undefined});return true}
+ let msg;
+ if(RT.mode==="srv")msg={t:"send",ch:name,ev,pl};
+ else msg={topic:"realtime:"+name,event:"broadcast",payload:{type:"broadcast",event:ev,payload:pl},ref:String(++RT.ref),join_ref:ch.joinRef};
+ if(ch.joined&&RT.open)rtSendRaw(RT.mode==="srv"?msg:Object.assign({},msg,{join_ref:ch.joinRef}));else{ch.q.push(msg);if(ch.q.length>60)ch.q.shift()}
  return true}
 RT.id=Math.random().toString(36).slice(2);
-/* gửi một lần tới kênh của người khác (vào kênh, gửi, rồi rời sau 20s) */
-function rtOnce(name,ev,pl){const had=!!RT.chs[name];if(!had)rtJoin(name,null);rtSend(name,ev,pl);
- if(!had)setTimeout(()=>{const c=RT.chs[name];if(c&&Date.now()-c.last>15000&&!c.keep)rtLeave(name)},20000)}
+/* gửi một lần tới hộp thư của người khác. Máy chủ riêng cho gửi thẳng; Supabase thì vào kênh rồi rời sau 20s */
+function rtOnce(name,ev,pl){
+ if(RT.fake||RT.mode!=="srv"||!RT.ready){const had=!!RT.chs[name];if(!had)rtJoin(name,null);rtSend(name,ev,pl);
+  if(!had)setTimeout(()=>{const c=RT.chs[name];if(c&&Date.now()-c.last>15000&&!c.keep)rtLeave(name)},20000);return}
+ if(ownInbox(name)){rtSend(name,ev,pl);return}
+ rtSendRaw({t:"send",ch:name,ev,pl})}
+RT.res=(room,win)=>{if(RT.mode==="srv")rtSendRaw({t:"res",room,w:!!win})};
 window.rtJoin=rtJoin;window.rtSend=rtSend;window.rtLeave=rtLeave;window.rtOnce=rtOnce;
 
 /* ---------- 2. Chat thời gian thực ---------- */
@@ -5265,11 +5294,11 @@ let wired=null;
 function wire(){
  if(!live()){if(wired){rtLeave("world");rtLeave("inbox-"+wired);wired=null}return}
  const me=ST.sb.id;if(wired===me)return;wired=me;
- rtJoin("world",(ev,p)=>{if(ev==="chat"&&p&&p.u!==me){try{if($("frov").classList.contains("on")&&FR.tab==="world"&&!FR.dmU)frWorldPoll()}catch(e){}}});
+ rtJoin("world",(ev,p,u)=>{if(ev==="chat"&&p&&(u||p.u)!==me){try{if($("frov").classList.contains("on")&&FR.tab==="world"&&!FR.dmU)frWorldPoll()}catch(e){}}});
  rtJoin("inbox-"+me,inboxMsg);RT.chs["inbox-"+me].keep=1;
 }
-function inboxMsg(ev,p){
- if(!p)return;
+function inboxMsg(ev,p,u){
+ if(!p)return;if(u&&typeof p==="object")p.f=u;
  if(ev==="dm"){try{if($("frov").classList.contains("on")&&FR.dmU===p.f)frDmPoll();else toast("💬 "+(p.n||"Bạn bè")+" vừa nhắn cho bạn")}catch(e){}return}
  if(ev==="inv")pvInboxInvite(p);
 }
@@ -5399,11 +5428,12 @@ wrap("dDoAttack",(o,a)=>{if(mine(a))pvSend({t:"atk",k:a[1],ui:a[2],ti:a[3]});ret
 window.dEndTurnP=function(){if(D&&D.pvp&&PV.st==="duel")pvSend({t:"end"});return dEndTurn("p")};
 window.pvpResign=function(){if(D&&D.pvp&&PV.st==="duel")pvSend({t:"res"})};
 /* ---- màn kết quả ---- */
+function pvElo(m){if(!m||!m.you||!PV.room||m.room!==PV.room)return;const e=$("pvelo");if(e)e.textContent="Điểm Elo: "+m.you.elo+" ("+(m.you.delta>=0?"+":"")+m.you.delta+")  ·  "+m.you.w+" thắng / "+m.you.l+" thua"}
 window.pvpResult=function(){
  const win=D.over.w==="p";ST.pvpW=(ST.pvpW|0)+(win?1:0);ST.pvpL=(ST.pvpL|0)+(win?0:1);
  try{save()}catch(e){}try{sfx(win?"r2":"done");dMusStop()}catch(e){}
- $("d-res").innerHTML=`<div class="rb ${win?"w":"l"}"><h2>${win?"Chiến thắng!":"Thất bại"}</h2><p>${D.over.why}</p><p>HP còn lại: bạn ${D.s.p.hp}% · ${esc(PV.opp?PV.opp.n:"đối thủ")} ${D.s.o.hp}%</p><p>Chiến tích PvP: ${ST.pvpW|0} thắng · ${ST.pvpL|0} thua</p><div class="bs"><button data-a="exit" class="hi">Thoát</button></div></div>`;
- $("d-res").classList.add("on");clearInterval(PV.hb)}
+ $("d-res").innerHTML=`<div class="rb ${win?"w":"l"}"><h2>${win?"Chiến thắng!":"Thất bại"}</h2><p>${D.over.why}</p><p>HP còn lại: bạn ${D.s.p.hp}% · ${esc(PV.opp?PV.opp.n:"đối thủ")} ${D.s.o.hp}%</p><p id="pvelo">Chiến tích PvP: ${ST.pvpW|0} thắng · ${ST.pvpL|0} thua</p><div class="bs"><button data-a="exit" class="hi">Thoát</button></div></div>`;
+ $("d-res").classList.add("on");clearInterval(PV.hb);try{RT.res(PV.room,win)}catch(e){}}
 /* ---- ghép trận ---- */
 function myInfo(){let pw=0;try{pw=hlPower()|0}catch(e){}return{u:ST.sb.id,n:myNick(),pw}}
 window.pvpQueue=function(){
@@ -5420,8 +5450,8 @@ window.pvpQueue=function(){
   if(PV.prop&&now-PV.prop.at>6000){PV.black[PV.prop.to]=now+15000;rtLeave("pvp-"+PV.prop.room);PV.prop=null;PV.room=null;PV.role=null}
   if(now-PV.t0>90000){pvReset();toast("Chưa tìm được đối thủ. Thử lại sau ít phút hoặc mời bạn bè nhé")}};
  PV.qt=setInterval(tick,1500);setTimeout(tick,300)};
-function pvLobbyMsg(ev,p){
- if(!p||PV.st!=="search"||!live())return;const me=ST.sb.id;
+function pvLobbyMsg(ev,p,u){
+ if(!p||PV.st!=="search"||!live())return;const me=ST.sb.id;if(u){if(ev==="q")p.u=u;else p.f=u}
  if(ev==="q"&&p.u!==me){PV.seen[p.u]={u:p.u,n:p.n,pw:p.pw|0,at:Date.now()};return}
  if(ev==="p"&&p.t===me&&!PV.prop&&!PV.room){
   PV.role="guest";PV.room=p.room;PV.st="wait2";PV.opp={n:String(p.n||"Đối thủ").slice(0,16),u:p.f};
