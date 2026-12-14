@@ -1741,8 +1741,7 @@ h3.hd.sub{padding-bottom:18px}
   <label>Mật khẩu<span class="gpw"><input id="gPass" type="password" maxlength="40" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"><button type="button" id="gEye" aria-label="Hiện mật khẩu">👁</button></span></label>
   <label id="gP2L" style="display:none">Nhập lại mật khẩu<input id="gPass2" type="password" maxlength="40" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></label>
   <label id="gNL" style="display:none">Biệt danh (nick hiển thị)<input id="gNick" maxlength="16" autocomplete="nickname" placeholder="Để trống = dùng tên đăng nhập"></label>
-  <button class="gbtn" id="gGo" type="submit">Đăng nhập</button><div class="gerr" id="gErr" role="alert"></div><p class="gwarn">🌿 Người chơi dưới 18 tuổi không nên chơi quá 60 phút/ngày.</p>
-  <div class="gdemo" id="gDemo">Chưa có tài khoản? Dùng thử: <button type="button" id="gDemoB">demo / demo123</button></div></form>
+  <button class="gbtn" id="gGo" type="submit">Đăng nhập</button><div class="gerr" id="gErr" role="alert"></div></form>
  <p class="gft">Tài khoản lưu trên máy chủ · chơi được trên mọi thiết bị</p></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
  <div id="mbLogin"><div class="mbico">🛡️</div><h2>Tài khoản người chơi</h2><p>Đăng nhập để mở hòm thư và nhận quà từ ban quản trị.</p>
@@ -2146,8 +2145,8 @@ function faceGeo(){
 // ================= TRẠNG THÁI NGƯỜI CHƠI =================
 const GEM='<svg class="gm" viewBox="0 0 24 24"><use href="#i-gem"/></svg>';
 const DQ=location.search+location.hash,DEMO=/demo/.test(DQ),KEY=DEMO?"xgt3d_demo":"xgt3d_v13",PACKN=1,GODP=.01,GODBONUS=100,REFUND=[5,15,40],XPN=[5,15,40];
-const defState=()=>({gfx:'auto',vib:1,fz:Array(10).fill(0),ex:Array(10).fill(0),ser:{},sc:{},team:[],lastSeen:Date.now(),wins:0,fought:0,defLog:null,q:null,mute:0,mus:1,vm:100,vs:100,fr:null,fav:null,dia:500,cnt:THEMES.map(()=>Array(10).fill(0)),name:"Lữ khách",av:null,xp:0,packs:0,gods:0,ssrN:0,daily:0,done:{}});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cnt&&s.cnt.length>=10){s.cnt=s.cnt.slice(0,10);if(s.ex)s.ex=s.ex.slice(0,10);return Object.assign(defState(),s)}}catch(e){}return defState()}
+const defState=()=>({ms:{},star:{},plus:{},gfx:'auto',vib:1,fz:Array(10).fill(0),ex:Array(10).fill(0),ser:{},sc:{},team:[],lastSeen:Date.now(),wins:0,fought:0,defLog:null,q:null,mute:0,mus:1,vm:100,vs:100,fr:null,fav:null,dia:500,cnt:THEMES.map(()=>Array(10).fill(0)),name:"Lữ khách",av:null,xp:0,packs:0,gods:0,ssrN:0,daily:0,done:{}});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cnt&&s.cnt.length>=10){s.cnt=s.cnt.slice(0,10);if(s.ex)s.ex=s.ex.slice(0,10);return Object.assign(defState(),s,s.plus?{}:{plus:Object.assign({},s.star||{})})}}catch(e){}return defState()}
 let ST=load();
 if(DEMO&&(!ST.demoSeed||/reset/.test(DQ))){ST.demoSeed=1;ST.gf150=1;ST.dia=1000000;ST.name="Demo";ST.seenC=ST.seenC||{};ST.plus={};ST.plb={};THEMES.forEach((T,t)=>{const ss=T.cards.filter(c=>c.r===2);ST.cnt[t]=Array(10).fill(0);ss.forEach((c,k)=>{ST.cnt[t][c.i]=Math.floor(150/ss.length)+(k<150%ss.length?1:0);ST.seenC[t+":"+c.i]=1})});ST.xm={id:"xm26",cnt:[0,0,0,0,0,0,0,50,50,50,0],pity:0,last:"",rw:[]};[7,8,9].forEach(i=>ST.seenC["10:"+i]=1);try{localStorage.setItem(KEY,stSer())}catch(e){}if(/reset/.test(DQ))try{history.replaceState(null,"",location.pathname+(location.hash?"#demo":"?demo=1"))}catch(e){}}
 if(DEMO&&(ST.demoSeed|0)<2){ST.demoSeed=2;ST.seenC=ST.seenC||{};for(let t=0;t<10;t++){ST.ex[t]=5;ST.seenC[t+":10"]=1}if(!ST.xm||ST.xm.id!=="xm26")ST.xm={id:"xm26",cnt:Array(11).fill(0),pity:0,last:"",rw:[]};ST.xm.cnt[10]=5;ST.seenC["10:10"]=1;try{localStorage.setItem(KEY,stSer())}catch(e){}}
@@ -5110,10 +5109,10 @@ $x("aSend").onclick=async()=>{const m=$x("aM");m.className="mbmsg";const to=$x("
 /* ===== Cổng đăng nhập ===== */
 let gMode="in";
 function gateSync(){const g=$x("gate"),need=!ST.mailUser&&!DEMO;g.classList.toggle("on",need);g.setAttribute("aria-hidden",need?"false":"true");const v=g.querySelector(".gv");try{if(need)v.play&&v.play().catch(()=>{});else v.pause&&v.pause()}catch(_){}if(need)close()}
-function gSet(m){gMode=m;document.querySelectorAll("#gTabs button").forEach(b=>b.classList.toggle("on",b.dataset.a===m));$x("gP2L").style.display=m==="up"?"block":"none";$x("gNL").style.display=m==="up"?"block":"none";$x("gDemo").style.display=m==="up"?"none":"";$x("gGo").textContent=m==="up"?"Tạo tài khoản & vào game":"Đăng nhập";$x("gPass").autocomplete=m==="up"?"new-password":"current-password";$x("gErr").textContent=""}
+function gSet(m){gMode=m;document.querySelectorAll("#gTabs button").forEach(b=>b.classList.toggle("on",b.dataset.a===m));$x("gP2L").style.display=m==="up"?"block":"none";$x("gNL").style.display=m==="up"?"block":"none";$x("gGo").textContent=m==="up"?"Tạo tài khoản & vào game":"Đăng nhập";$x("gPass").autocomplete=m==="up"?"new-password":"current-password";$x("gErr").textContent=""}
 document.querySelectorAll("#gTabs button").forEach(b=>b.onclick=()=>gSet(b.dataset.a));
 $x("gEye").onclick=()=>{const p=$x("gPass");p.type=p.type==="password"?"text":"password"};
-$x("gDemoB").onclick=()=>{$x("gUser").value="demo";$x("gPass").value="demo123";$x("gErr").textContent=""};
+
 async function gAuth(){const u=$x("gUser").value.trim(),pw=$x("gPass").value,e=$x("gErr");e.textContent="";
  if(!/^\w{3,20}$/.test(u)){e.textContent="Tên đăng nhập 3-20 ký tự: chữ, số hoặc _ .";return}
  if(pw.length<6){e.textContent="Mật khẩu ít nhất 6 ký tự.";return}
