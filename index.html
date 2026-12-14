@@ -5102,4 +5102,43 @@ gateSync();
 setAuth("in");mbDotUp();if(ST.sb&&ST.mailUser)BE.refresh().then(()=>{render()});if(DEMO&&!ST.mailUser)BE.login("demo","demo123").then(r=>{if(r&&r.ok){ST.mailUser=r.user;ST.nick=r.nick;save();render()}});
 })();
 </script>
-</body></html>
+<!--M179--><script>/* ===== v179: Bảng xếp hạng Chiến Lực lấy người chơi thật từ Supabase ===== */
+(function(){
+const HLR={rows:null,at:0,busy:0};
+const oldRank=window.hlRank,oldAv=window.hlAv,oldRender=window.hlRender;
+function meId(){return ST.sb&&ST.sb.id||null}
+window.hlRank=function(){
+  const base=oldRank(),botRows=base.filter(x=>!x.me),me=base.find(x=>x.me),id=meId();
+  if(!HLR.rows||!id)return base;
+  const real=HLR.rows.filter(x=>x.id!==id&&x.nick).map(x=>({n:x.nick,p:x.pw|0,av:x.av,lv:x.lv,real:1}));
+  const rows=real.concat([me]);
+  if(rows.length<8)botRows.slice(0,8-rows.length).forEach(b=>rows.push(b));
+  rows.sort((a,b)=>b.p-a.p);return rows.slice(0,30);
+};
+window.hlAv=function(x){
+  if(x.real&&x.av&&ART[x.av])return "background-image:url("+ART[x.av]+")";
+  return oldAv(x);
+};
+window.hlRender=function(tab){
+  oldRender(tab);
+  if(tab!=="pw")return;
+  try{const B=$("hlBody"),n=HLR.rows?HLR.rows.filter(x=>x.id!==meId()).length:0;
+    const old=B.querySelector(".hlsrc");if(old)old.remove();
+    const d=document.createElement("p");d.className="note hlsrc";
+    d.textContent=!meId()?"Đăng nhập để xếp hạng cùng người chơi thật (hiện đang hiển thị người chơi mẫu).":HLR.rows?("Bảng cập nhật từ máy chủ: "+n+" người chơi thật khác."+(n<7?" Chưa đủ người nên có thêm người chơi mẫu.":"")):"Đang tải bảng xếp hạng từ máy chủ…";
+    B.insertBefore(d,B.firstChild.nextSibling||null)}catch(e){}
+};
+async function load(){
+  if(!meId()||HLR.busy)return;HLR.busy=1;
+  try{if(window.frPresence)await window.frPresence(true)}catch(e){}
+  try{const r=await window.rq("/rest/v1/public_profiles?select=id,nick,av,lv,pw&pw=gt.0&order=pw.desc&limit=30");
+    if(r.ok&&Array.isArray(r.j)){HLR.rows=r.j;HLR.at=Date.now()}}catch(e){}
+  HLR.busy=0;
+  const h=$("hall");if(h&&h.classList.contains("on")){
+    const on=document.querySelector("#hall .hltabs button.on");
+    if(on&&on.dataset.t==="pw"){try{hlHero()}catch(e){}window.hlRender("pw")}}
+}
+window.hlLoadReal=load;window.HLR=HLR;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#hlBtn")){setTimeout(()=>{window.hlRender&&document.querySelector("#hall .hltabs button.on")&&window.hlRender(document.querySelector("#hall .hltabs button.on").dataset.t);load()},60)}},true);
+})();
+</script><!--/M179--></body></html>
