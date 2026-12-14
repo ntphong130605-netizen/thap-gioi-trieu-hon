@@ -1559,6 +1559,16 @@ h3.hd.sub{padding-bottom:18px}
 .rav.t2{border-color:#dfe6f5;box-shadow:0 0 10px #aab8d8}.rav.t2 i{background:linear-gradient(180deg,#fff,#aab4c8);color:#222;border-color:#fff}
 .rav.t3{border-color:#e8a060;box-shadow:0 0 10px #c8742a}.rav.t3 i{background:linear-gradient(180deg,#ffc088,#b8631c);color:#2a1000;border-color:#ffc088}
 .hlr.rk{grid-template-columns:52px 1fr auto;gap:10px}
+
+/* nghỉ ngơi */
+.gwarn{margin:10px 0 0;font-size:.72rem;text-align:center;color:#bfe8c8;opacity:.9}
+.hcm{display:flex;align-items:center;gap:10px;font-size:.8rem}.hcm b{flex:none;color:#ffd166}
+.hcp{flex:1;height:8px;border-radius:5px;background:#ffffff1a;overflow:hidden}.hcp i{display:block;height:100%;background:linear-gradient(90deg,#6ee7a8,#ffd166);transition:width .5s}
+#restOv{position:fixed;inset:0;z-index:9700;display:none;align-items:center;justify-content:center;background:#05020fe6;backdrop-filter:blur(6px);padding:16px}#restOv.on{display:flex;animation:mpop .3s both}
+.rsp{width:min(380px,100%);text-align:center;padding:18px 16px;border-radius:22px;background:linear-gradient(180deg,#183a3a,#0e1e2a);border:1.5px solid #7fe0b0aa;box-shadow:0 0 40px #4fd1a044;color:#eafff3}
+.rsp img{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 4px 14px #4fd1a088);animation:fpf 3.5s ease-in-out infinite}
+.rsp h2{margin:4px 0 8px;font:800 1.25rem "Noto Serif",serif;color:#a8f0cc}.rsp p{margin:0 0 14px;font-size:.84rem;line-height:1.5;opacity:.9}
+.rsb{display:flex;flex-direction:column;gap:8px}.rsb .cta{margin:0;width:100%}
 </style>
 </head>
 <body>
@@ -1602,7 +1612,7 @@ h3.hd.sub{padding-bottom:18px}
   <label>Mật khẩu<span class="gpw"><input id="gPass" type="password" maxlength="40" autocomplete="current-password" placeholder="Ít nhất 6 ký tự"><button type="button" id="gEye" aria-label="Hiện mật khẩu">👁</button></span></label>
   <label id="gP2L" style="display:none">Nhập lại mật khẩu<input id="gPass2" type="password" maxlength="40" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></label>
   <label id="gNL" style="display:none">Biệt danh (nick hiển thị)<input id="gNick" maxlength="16" autocomplete="nickname" placeholder="Để trống = dùng tên đăng nhập"></label>
-  <button class="gbtn" id="gGo" type="submit">Đăng nhập</button><div class="gerr" id="gErr" role="alert"></div>
+  <button class="gbtn" id="gGo" type="submit">Đăng nhập</button><div class="gerr" id="gErr" role="alert"></div><p class="gwarn">🌿 Người chơi dưới 18 tuổi không nên chơi quá 60 phút/ngày.</p>
   <div class="gdemo" id="gDemo">Chưa có tài khoản? Dùng thử: <button type="button" id="gDemoB">demo / demo123</button></div></form>
  <p class="gft">Tài khoản lưu trên máy chủ · chơi được trên mọi thiết bị</p></div></div>
 <div id="mbx" aria-hidden="true"><div class="mbp" role="dialog" aria-label="Tài khoản và hòm thư"><button class="mbx-x" id="mbClose" type="button" aria-label="Đóng">✕</button>
@@ -1698,6 +1708,7 @@ h3.hd.sub{padding-bottom:18px}
       <div class="setrow"><span>Âm lượng hiệu ứng</span><input type="range" class="vol" id="vsfx" min="0" max="100" step="5" aria-label="Âm lượng hiệu ứng"></div>
       <div class="setrow"><span>Rung khi ra SSR</span><div class="seg" id="vibseg"><button data-v="1">Bật</button><button data-v="0">Tắt</button></div></div>
       <p class="note" style="margin:8px 0 0">Máy yếu hoặc bị giật: chọn Thấp.</p></div>
+    <div class="card" id="healthCard"></div>
     <div class="card"><button class="danger" id="reset">Xóa tiến trình, chơi lại từ đầu</button></div>
   </div></div></section>
 
@@ -2120,7 +2131,7 @@ function badgeList(tot){const nd=Object.keys(ST.done).length,nex=ST.ex.filter(x=
 B("🎴","Tân thủ","Mở gói đầu tiên",ST.packs,1,30),B("📦","Chăm chỉ","Mở 10 gói",ST.packs,10,150),B("🗃️","Nhà sưu tầm","Mở 50 gói",ST.packs,50,200),B("💯","Trăm gói","Mở 100 gói",ST.packs,100,18),
 B("✨","Ánh vàng","Rút SSR đầu tiên",ST.ssrN,1,45),B("🌈","Gói thần","Gặp gói thần",ST.gods,1,285),B("👑","Ngoại truyện","Sở hữu thẻ UR",nex,1,330),
 B("📘","Trọn bộ","Hoàn thành 1 bộ",nd,1,215),B("📚","Nửa chặng","Hoàn thành 5 bộ",nd,5,160),B("🏆","Huyền thoại","Hoàn thành 10 bộ",nd,10,40),B("⚔️","Chiến binh","Thắng 5 trận",ST.wins,5,0),B("💎","Đầy đủ","Đủ 100 thẻ khác nhau",tot,100,190)]}
-function renderProf(){
+function renderProf(){try{renderHealth()}catch(e){}
   const L=lvInfo(ST.xp);
   avSet($("pAv"));pCover();$("nameIn").value=ST.name;$("pLv").textContent=L.l;$("pXp").textContent=L.cur+"/"+L.need+" XP";$("pXpb").style.width=(L.cur/L.need*100)+"%";
   const tot=THEMES.reduce((s,_,i)=>s+uniq(i),0);
@@ -2801,7 +2812,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v175</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v176</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -4049,6 +4060,16 @@ function fpBuy(id){const p=FP.find(x=>x.id===id),S=fpS();if(!p||S[id])return;
   S[id]=1;if(FP.every(x=>S[x.id])){ST.dia+=FP_ALL;extra+=FP_ALL}
   save();renderHud();renderFp();try{renderColl();renderHome()}catch(e){}fpShow(p,got,extra);}
 
+/* ===== Nhắc nghỉ ngơi (dưới 18 tuổi không nên chơi quá 60 phút/ngày) ===== */
+const HL_LIM=60;
+function ptS(){const d=new Date().toDateString();if(!ST.pt||ST.pt.d!==d)ST.pt={d,s:0,w:0,w2:0};return ST.pt}
+function ptMin(){return Math.floor(ptS().s/60)}
+function renderHealth(){const el=$("healthCard");if(!el)return;const m=ptMin(),pc=Math.min(100,Math.round(m/HL_LIM*100));
+  el.innerHTML=`<h3>🍵 Nghỉ ngơi hợp lý</h3><div class="hcm"><div class="hcp"><i style="width:${pc}%"></i></div><b>${m} / ${HL_LIM} phút hôm nay</b></div><p class="note" style="margin:6px 0 0">Người chơi dưới 18 tuổi không nên chơi quá ${HL_LIM} phút/ngày. Chơi xen kẽ nghỉ mắt, uống nước và vận động nhé.</p>`}
+function restShow(){let o=$("restOv");if(!o){o=document.createElement("div");o.id="restOv";document.body.appendChild(o)}
+  o.innerHTML=`<div class="rsp"><img src="art/rest-sage.webp" alt="" onerror="this.style.display='none'"><h2>Đã chơi ${HL_LIM} phút hôm nay</h2><p>Người chơi dưới 18 tuổi không nên chơi quá ${HL_LIM} phút mỗi ngày. Hãy uống chén trà, nhìn xa cho mắt nghỉ ngơi rồi quay lại sau nhé!</p><div class="rsb"><button id="rsOk" class="cta">Tôi sẽ nghỉ ngơi</button><button id="rsGo" class="cta sec" type="button">Tôi từ 18 tuổi trở lên, chơi tiếp</button></div></div>`;
+  o.classList.add("on");const x=()=>o.classList.remove("on");$("rsOk").onclick=x;$("rsGo").onclick=x}
+setInterval(()=>{try{if(document.hidden||!ST||!ST.nv)return;const p=ptS();p.s+=10;if(p.s>=HL_LIM*60&&!p.w){p.w=1;save();restShow()}else if(p.s%60===0)save();if($("healthCard")&&app.dataset.screen==="prof")renderHealth()}catch(e){}},10000);
 function fpPopOpen(){renderFp();$("fpPop").classList.add("on")}
 function fpPopClose(){$("fpPop").classList.remove("on")}
 $("fpPx").onclick=fpPopClose;$("fpPop").onclick=e=>{if(e.target.id==="fpPop")fpPopClose()};
