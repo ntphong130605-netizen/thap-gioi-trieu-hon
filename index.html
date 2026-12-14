@@ -1316,6 +1316,27 @@ h3.hd.sub{padding-bottom:18px}
 .mute{position:relative}.mute .dot{position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;border:1.5px solid #120c2c;display:none}
 #mbx{position:fixed;inset:0;z-index:9000;background:rgba(6,3,20,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
 #mbx.on{display:flex}
+#fzf{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 46%,#2a0b16f2,#06020cfa 75%);overflow:hidden;animation:fzfi .25s ease-out}
+@keyframes fzfi{from{opacity:0}}
+#fzf.shk .fzs{animation:fzsh .5s linear}@keyframes fzsh{0%,100%{transform:translate(0)}15%{transform:translate(-9px,5px)}30%{transform:translate(8px,-6px)}45%{transform:translate(-7px,-4px)}60%{transform:translate(6px,6px)}80%{transform:translate(-3px,2px)}}
+#fzf .fzs{position:relative;width:200px;height:220px}
+#fzf .fc{position:absolute;left:50%;top:50%;width:84px;height:118px;margin:-59px 0 0 -42px;border-radius:10px;border:2px solid #ffd166;background:linear-gradient(160deg,#5b3d0f,#2a1b05);box-shadow:0 0 18px #ffd16688;display:grid;place-items:center;font:900 1.3rem sans-serif;color:#ffe08a;text-shadow:0 0 8px #ffb347}
+#fzf .fc.a{animation:fza 1s ease-in forwards}#fzf .fc.b{animation:fzb 1s ease-in forwards}#fzf .fc.c{animation:fzc 1s ease-in forwards}
+@keyframes fza{0%{transform:translate(-90px,40px) rotate(-14deg);opacity:0}30%{opacity:1}100%{transform:translate(-2px,0) rotate(0)}}
+@keyframes fzb{0%{transform:translate(90px,40px) rotate(14deg);opacity:0}30%{opacity:1}100%{transform:translate(2px,0) rotate(0)}}
+@keyframes fzc{0%{transform:translate(0,-110px) scale(.8);opacity:0}30%{opacity:1}100%{transform:translate(0,0) scale(1)}}
+#fzf.go .fc.a{animation:fzba 1.1s ease-out forwards}#fzf.go .fc.b{animation:fzbb 1.1s ease-out forwards}#fzf.go .fc.c{animation:fzbk .5s ease-out forwards}
+@keyframes fzba{0%{transform:translate(-2px,0)}30%{transform:translate(-30px,-8px) rotate(-6deg)}100%{transform:translate(-78px,60px) rotate(-12deg);opacity:.85}}
+@keyframes fzbb{0%{transform:translate(2px,0)}30%{transform:translate(30px,-8px) rotate(6deg)}100%{transform:translate(78px,60px) rotate(12deg);opacity:.85}}
+@keyframes fzbk{0%{filter:none}30%{filter:brightness(2.4) saturate(0);transform:scale(1.15)}100%{transform:scale(.4) rotate(25deg);opacity:0}}
+#fzf .fzr{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,#ff2d55aa,#ff2d5500 62%);opacity:0}#fzf.go .fzr{animation:fzrr .9s ease-out}@keyframes fzrr{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+#fzf .sh{position:absolute;left:50%;top:50%;width:14px;height:20px;margin:-10px 0 0 -7px;background:linear-gradient(135deg,#ffe08a,#8a5a12);clip-path:polygon(50% 0,100% 70%,30% 100%,0 40%);opacity:0}
+#fzf.go .sh{animation:fzsd .9s ease-out forwards}@keyframes fzsd{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+#fzf .fcr{position:absolute;left:50%;top:50%;width:84px;height:118px;margin:-59px 0 0 -42px;opacity:0}#fzf.go .fcr{animation:fzcr .35s .05s forwards}@keyframes fzcr{to{opacity:1}}
+#fzf h2{margin:0;font-size:1.5rem;letter-spacing:.08em;color:#ff6b86;text-shadow:0 0 18px #ff2d55,0 3px 0 #3a0614;opacity:0}#fzf.go h2{animation:fzh .6s .35s forwards}@keyframes fzh{0%{opacity:0;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+#fzf p{margin:0;text-align:center;font-size:.9rem;color:#f3e6ff;line-height:1.6;opacity:0}#fzf.go p{animation:fzp .5s 1s forwards}@keyframes fzp{to{opacity:1}}
+#fzf p b{color:#ffd166}#fzf small{color:#a99fd6;opacity:0}#fzf.go small{animation:fzp .5s 1.6s forwards}
+
 #gate{position:fixed;inset:0;z-index:100000;display:none;overflow:auto;background:#080414;color:#fff}#gate.on{display:block}
 #gate .gv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 #gate .gsh{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(8,4,20,.05),rgba(8,4,20,.78) 78%),linear-gradient(rgba(8,4,20,.25),rgba(8,4,20,.9) 92%)}
@@ -2605,7 +2626,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v164</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v166</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -3063,18 +3084,19 @@ function slotHTML(t,i,extra,cls){
   const c=cardOf(t,i),a=ART[t+":"+i],bc=i===10?"#ff9ee8":(BORDS[t]?BORDS[t][i]:"#888");
   return `<button class="slot rf${c.r} ${cls||""}" ${extra||""} style="border-color:${bc};${a?"background-image:url("+a+")":""}" aria-label="${c.n}">${a?"":`<span class="emo">${c.e}</span>`}<span class="rr chip ${RCL(c)}">${RL(c)}</span>${plusOf(t,i)?`<span class="stz${plusOf(t,i)>=PL_MAX?" evo":""}">${plusOf(t,i)>=PL_MAX?"✦ MAX":"+"+plusOf(t,i)}</span>`:""}<span class="elb" style="background-image:url(art/el-${elOfC(c)}.jpg)"></span><span class="nm">${c.n}</span></button>`;
 }
-const FUSE=[{r:0,need:3,to:1},{r:1,need:3,to:2},{r:2,need:3,to:3,p:.02}],fk=[1,1,1];
+const FUSE=[{r:0,need:3,to:1},{r:1,need:3,to:2},{r:2,need:3,to:3,p:.5}],fk=[1,1,1];
+const urRate=()=>Math.min(100,50+10*(ST.urb|0));let FZS=null;
 function spareList(r){const o=[];THEMES.forEach((T,t)=>T.cards.forEach(c=>{if(c.r===r&&ST.cnt[t][c.i]>1)o.push([t,c.i,ST.cnt[t][c.i]-1])}));return o}
 const spareTotal=r=>spareList(r).reduce((s,x)=>s+x[2],0);
 function consume(r,n){const L=spareList(r);while(n>0&&L.length){L.sort((a,b)=>b[2]-a[2]);const x=L[0];x[2]--;ST.cnt[x[0]][x[1]]--;n--;if(x[2]<=0)L.shift()}}
 function ensureSet(t){return Promise.all(Array.from({length:11},(_,i)=>new Promise(res=>{const k=t+":"+i;if(!ART[k]||artImg[k])return res();const im=new Image();im.onload=()=>{artImg[k]=im;res()};im.onerror=res;im.src=ART[k]})))}
 function renderFuse(){
   const T=THEMES[cth],ex=T.ex,own=ST.ex[cth]>0;
-  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own?slotHTML(cth,10,'data-ex="1"'):`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${ex.n}</h3><p class="note" style="margin:0">${own?"Đã sở hữu"+(ST.ex[cth]>1?" ×"+ST.ex[cth]:"")+". Kỹ năng: "+ex.sk[0]+".":"Thẻ UR không có trong gói. Mỗi 3 thẻ SSR trùng được 1 lượt quay UR, tỉ lệ 1/50."}</p></div></div>`;
+  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own?slotHTML(cth,10,'data-ex="1"'):`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${ex.n}</h3><p class="note" style="margin:0">${own?"Đã sở hữu"+(ST.ex[cth]>1?" ×"+ST.ex[cth]:"")+". Kỹ năng: "+ex.sk[0]+".":"Thẻ UR không có trong gói. Mỗi lượt hợp nhất UR dùng 3 thẻ SSR trùng: thành công "+urRate()+"%, thất bại chỉ mất 1 thẻ và lần sau +10%."}</p></div></div>`;
   $("frows").innerHTML=FUSE.map((f,x)=>{const tot=spareTotal(f.r),mx=Math.floor(tot/f.need);fk[x]=mx?Math.min(Math.max(fk[x],1),mx):0;
     const dst=f.p?`<span class="tk big r3">UR</span>`:`<span class="tk big r${f.to}">${RN[f.to]}</span>`;
     return `<div class="fzr${mx?"":" dim"}"><div class="fzv"><span class="stk">${[0,1,2].map(k=>`<span class="tk r${f.r}">${RN[f.r]}</span>`).join("")}</span><span class="arw"></span>${dst}</div>
-    <div class="fzi"><b>${f.need} thẻ ${RN[f.r]} trùng → ${f.p?"1 lượt quay UR · tỉ lệ 1/50":"1 thẻ "+RN[f.to]}</b><small>Đang có ${tot} thẻ ${RN[f.r]} trùng (mọi bộ)</small></div>
+    <div class="fzi"><b>${f.need} thẻ ${RN[f.r]} trùng → ${f.p?"1 lượt hợp nhất UR · thành công "+urRate()+"% · thất bại mất 1 thẻ":"1 thẻ "+RN[f.to]}</b><small>Đang có ${tot} thẻ ${RN[f.r]} trùng (mọi bộ)</small></div>
     <div class="fzc"><div class="step"><button data-f="${x}" data-d="-1" ${mx?"":"disabled"} aria-label="Giảm">−</button><b>${fk[x]}</b><button data-f="${x}" data-d="1" ${mx?"":"disabled"} aria-label="Tăng">+</button><button class="mx" data-f="${x}" data-d="max" ${mx?"":"disabled"}>Max</button></div>
     <button class="fz" data-f="${x}" data-go="1" ${mx?"":"disabled"}>${f.p?"Quay UR":"Hợp nhất"}${mx?" ×"+fk[x]:""}</button></div></div>`}).join("");
 }
@@ -3082,16 +3104,24 @@ $("frows").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b||b.disab
   if(b.dataset.go){doFuse(x);return}
   fk[x]=b.dataset.d==="max"?mx:Math.min(mx,Math.max(1,fk[x]+ +b.dataset.d));renderFuse()};
 $("exrow").onclick=e=>{if(e.target.closest("[data-ex]"))openViewer(cth,10)};
+
+function fzFail(n,done){const o=document.createElement("div");o.id="fzf";
+ const sh=Array.from({length:14},(_,i)=>{const a=i/14*6.283+Math.random()*.4,d=60+Math.random()*80;return `<i class="sh" style="--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px;--r:${(Math.random()*360)|0}deg"></i>`}).join("");
+ o.innerHTML=`<div class="fzs"><i class="fzr"></i><div class="fc a">SSR</div><div class="fc b">SSR</div><div class="fc c">SSR</div>${sh}<svg class="fcr" viewBox="0 0 84 118"><path d="M42 0 L36 30 L50 52 L34 78 L46 118 M36 30 L12 44 M50 52 L72 60" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+ <h2>HỢP NHẤT THẤT BẠI</h2><p>Vỡ <b>1</b> thẻ SSR · giữ lại <b>2</b> thẻ${n>1?`<br>(${n} lần thất bại)`:""}<br>Lần sau thành công <b>${urRate()}%</b></p><small>Chạm để tiếp tục</small>`;
+ document.body.appendChild(o);let fin=false;const end=()=>{if(fin)return;fin=true;o.style.transition="opacity .25s";o.style.opacity=0;setTimeout(()=>{o.remove();done()},250)};
+ setTimeout(()=>{o.classList.add("go","shk");try{sfx("r0")}catch(_){}try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(_){}},1000);
+ o.addEventListener("click",()=>{if(o.classList.contains("go"))end()});setTimeout(end,4200)}
 async function doFuse(x){
   const f=FUSE[x],k=Math.min(fk[x],Math.floor(spareTotal(f.r)/f.need));if(k<1)return;
   await ensureSet(cth);
-  consume(f.r,k*f.need);const out=[];
+  const out=[];FZS=null;if(f.to!==3)consume(f.r,k*f.need);else FZS={used:0,tries:0,fails:0};
   for(let n=0;n<k;n++){
-    if(f.to===3){if(Math.random()>=f.p)continue;if(!ST.ex[cth]){ST.ex[cth]=1;addSer(cth,10);out.push({i:10,isNew:1})}else{ST.ex[cth]++;ST.dia+=120;out.push({i:10,isNew:0})}}
+    if(f.to===3){if(spareTotal(f.r)<f.need)break;const ok=Math.random()*100<urRate();FZS.tries++;if(!ok){consume(f.r,1);FZS.used+=1;FZS.fails++;ST.urb=Math.min(5,(ST.urb|0)+1);continue}consume(f.r,f.need);FZS.used+=f.need;ST.urb=0;if(!ST.ex[cth]){ST.ex[cth]=1;addSer(cth,10);out.push({i:10,isNew:1})}else{ST.ex[cth]++;ST.dia+=120;out.push({i:10,isNew:0})}}
     else{const pl=THEMES[cth].cards.filter(c=>c.r===f.to),c=pl[Math.random()*pl.length|0],nw=ST.cnt[cth][c.i]===0;ST.cnt[cth][c.i]++;if(f.to===2)addSer(cth,c.i);out.push({i:c.i,isNew:nw})}
   }
   if(!ST.done[cth]&&ST.cnt[cth].every(n=>n>0)){ST.done[cth]=1;ST.dia+=300;toast("Hoàn thành bộ +300 💎")}
-  save();renderAll();const nur=f.to===3?out.length:0;if(nur)urSeq(cth,nur,()=>showFuseResult(out,f,k));else showFuseResult(out,f,k);
+  save();renderAll();const nur=f.to===3?out.length:0,fl=f.to===3&&FZS?FZS.fails:0,show=()=>{if(nur)urSeq(cth,nur,()=>showFuseResult(out,f,k));else showFuseResult(out,f,k)};if(fl&&!nur)fzFail(fl,show);else if(fl)urSeq(cth,nur,()=>fzFail(fl,()=>showFuseResult(out,f,k)));else show();
 }
 
 function urSeq(t,n,done){
@@ -3125,7 +3155,7 @@ function showFuseResult(r,f,k){
   const g={};r.forEach(o=>{(g[o.i]=g[o.i]||{o,n:0,nw:0}).n++;if(o.isNew)g[o.i].nw=1});
   const S=$("summary"),L=Object.values(g).sort((a,b)=>cardOf(cth,b.o.i).r-cardOf(cth,a.o.i).r),ur=r.some(o=>o.i===10);
   S.className="on"+(ur?" god":"");sfx(ur?"god":"r2");flash(ur?"#ff9ee8":"#ffd166");
-  S.innerHTML=`<h2>Kết quả hợp nhất</h2><p class="smeta">${f.p?`Dùng <b>${k*f.need}</b> thẻ SSR trùng → <b>${k}</b> lượt quay UR · trúng <b>${r.length}</b> thẻ UR (bộ ${THEMES[cth].tab})`:`Dùng <b>${r.length*f.need}</b> thẻ ${RN[f.r]} trùng → nhận <b>${r.length}</b> thẻ ${RN[f.to]} (bộ ${THEMES[cth].tab})`}</p>${r.length?"":`<p class="smeta">Chưa trúng UR lần này. Thử lại nhé!</p>`}
+  S.innerHTML=`<h2>Kết quả hợp nhất</h2><p class="smeta">${f.p?`Dùng <b>${FZS?FZS.used:k*f.need}</b> thẻ SSR trùng · <b>${FZS?FZS.tries:k}</b> lượt hợp nhất · thành công <b>${r.length}</b>${FZS&&FZS.fails?` · thất bại <b>${FZS.fails}</b> (mất 1 thẻ/lần)`:""}<br>Lần sau: <b>${urRate()}%</b> thành công (bộ ${THEMES[cth].tab})`:`Dùng <b>${r.length*f.need}</b> thẻ ${RN[f.r]} trùng → nhận <b>${r.length}</b> thẻ ${RN[f.to]} (bộ ${THEMES[cth].tab})`}</p>${r.length?"":`<p class="smeta">Hợp nhất thất bại, chỉ mất 1 thẻ SSR. Tỉ lệ lần sau đã tăng lên!</p>`}
   <div class="sgrid">${L.map((x,k)=>{const c=cardOf(cth,x.o.i);return `<div class="sc r${Math.min(c.r,2)}" style="--d:${k*110}ms"><div class="th"><img src="${cardURL(cth,x.o.i)}" alt="${c.n}" style="width:100%;height:100%;display:block;border-radius:8px"></div><span class="tag ${x.nw?"n":""}">${x.nw?"MỚI":""}${x.nw&&x.n>1?" · ":""}${x.n>1?"×"+x.n:(x.nw?"":"Trùng")}</span></div>`}).join("")}</div>
   <div class="row"><button class="cta sec" id="fdone">Xong</button></div>`;
   $("fdone").onclick=()=>{S.className="";renderAll()};
