@@ -1534,6 +1534,24 @@ h3.hd.sub{padding-bottom:18px}
 .hlr.rk:nth-child(-n+3){border-color:#ffd16655;background:linear-gradient(90deg,#ffd16620,#ffffff05)}
 .hlr.mine{background:linear-gradient(90deg,#ffd16638,#ffd16610)!important;outline:1.5px solid #ffd166;box-shadow:0 0 16px #ffb83a44}
 .hlp .mbx-x{position:absolute;top:max(10px,env(safe-area-inset-top))}
+
+/* nạp đầu trang chủ */
+#scf{width:54px}
+#scf .scfi{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#ffd16655,#2a1450cc 70%);border:1.5px solid #ffd166;box-shadow:0 0 14px #ffb83a99;animation:scfp 1.8s ease-in-out infinite}
+#scf .scfi img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px #000a)}
+@keyframes scfp{50%{box-shadow:0 0 24px #ffd166;transform:scale(1.07)}}
+#scf small{color:#ffe08a;font-weight:800}
+#scf .scx{position:absolute;top:-5px;right:-2px;font:900 .6rem "Be Vietnam Pro",sans-serif;font-style:normal;padding:2px 5px;border-radius:99px;background:linear-gradient(90deg,#ff4a8a,#ff9a3a);color:#fff;box-shadow:0 2px 6px #0008}
+#fpPop{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:#05020fd9;backdrop-filter:blur(6px);padding:12px}
+#fpPop.on{display:flex;animation:mpop .25s both}
+.fpPp{position:relative;width:min(420px,100%);max-height:94vh;overflow:auto;border-radius:22px;background:linear-gradient(180deg,#2a1450,#120a30);border:1.5px solid #ffd166aa;box-shadow:0 0 40px #ffb83a44}
+#fpPx{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff44;background:#0008;color:#fff;font-size:1rem}
+.fpHero{position:relative;text-align:center;padding:22px 12px 10px;overflow:hidden}
+.fpHr{position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px 0 0 -190px;background:repeating-conic-gradient(#ffd16626 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 65%);mask:radial-gradient(circle,#000 10%,transparent 65%);animation:ucSpin 14s linear infinite}
+.fpHero small{position:relative;font:700 .66rem "Be Vietnam Pro",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffb3f0}
+.fpHero h2{position:relative;margin:2px 0;font:900 1.8rem "Noto Serif",serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff7c4,#ffb83a 60%,#c77a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #000)}
+.fpHero p{position:relative;margin:0;font-size:.78rem;color:#e9e1ff}.fpHero p b{color:#ffd166;font-size:1rem}
+#fpPopBody.fp{background:none;border:0;box-shadow:none;padding:6px 12px 14px}#fpPopBody .fph{display:none}#fpPopBody .fpb{margin-top:0}
 </style>
 </head>
 <body>
@@ -1611,12 +1629,14 @@ h3.hd.sub{padding-bottom:18px}
     <div class="dchip" aria-live="polite"><svg class="gm big" viewBox="0 0 24 24"><use href="#i-gem"/></svg><b id="dia">0</b><button id="plus" aria-label="Nạp kim cương">+</button></div>
   </header>
 
+  <div id="fpPop"><div class="fpPp"><button id="fpPx" type="button" aria-label="Đóng">✕</button><div class="fpHero"><div class="fpHr"></div><small>Ưu đãi một lần duy nhất</small><h2>GÓI NẠP ĐẦU</h2><p>Giá trị gấp <b>×3</b> · thẻ SSR / UR bảo đảm</p></div><div id="fpPopBody" class="fp"></div></div></div>
   <section id="home" class="screen">
     <div id="tabs" role="tablist" aria-label="Bộ sưu tập"></div>
     <div id="sethead"><h2 id="title"></h2><p id="sub"></p></div>
     <button id="pkpBtn" type="button" aria-haspopup="dialog"><i class="pd"></i><span id="pkpN">Chọn gói</span><em id="pkpT"></em><u>▾</u></button>
     <div id="sc" aria-label="Lối tắt"><div class="scol l">
       <button class="scb" data-g="quest" type="button"><i style="background-image:url(art/sc-0.png)"></i><small>Nhiệm vụ</small><b class="dot" id="scq"></b></button>
+      <button class="scb" id="scf" data-g="fp" type="button"><i class="scfi"><img src="art/fp-3.webp" alt=""></i><small>Nạp đầu</small><em class="scx">×3</em></button>
       <button class="scb" data-g="daily" type="button"><i style="background-image:url(art/sc-1.png)"></i><small>Điểm danh</small><b class="dot" id="scd"></b></button>
       <button class="scb" data-g="show" type="button"><i style="background-image:url(art/sc-2.png)"></i><small>Tủ trưng bày</small></button>
     </div><div class="scol r">
@@ -2774,7 +2794,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v171</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v172</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -3998,7 +4018,7 @@ const FP_ALL=1000;
 const fpS=()=>(ST.fp||(ST.fp={}));
 const fpLeft=()=>FP.some(p=>!fpS()[p.id]);
 const vnd=n=>n.toLocaleString("vi-VN")+"đ";
-function renderFp(){const el=$("fpBox");if(!el)return;const S=fpS(),done=FP.filter(p=>S[p.id]).length;
+function renderFp(){const el=$("fpBox")||{},pb=$("fpPopBody");const S=fpS(),done=FP.filter(p=>S[p.id]).length;
   el.innerHTML=`<div class="fph"><div><small>Ưu đãi một lần duy nhất</small><h3>🎁 Gói Nạp Đầu</h3></div><span class="fpp">${done}/3 mốc</span></div>
   <div class="fpb"><i style="width:${done/3*100}%"></i></div>
   ${FP.map(p=>{const got=S[p.id];return `<div class="fpc${got?" got":""}" style="--c:${p.col}">${p.hot?`<em class="fpr">${p.hot}</em>`:""}
@@ -4006,6 +4026,7 @@ function renderFp(){const el=$("fpBox");if(!el)return;const S=fpS(),done=FP.filt
     <div class="fpm"><b>${p.name}</b><div class="fpl"><span>${UI(20)} <b>${p.dia.toLocaleString("vi-VN")}</b> <s>${p.base.toLocaleString("vi-VN")}</s></span>${p.ssr?`<span>🃏 ${p.ssr} thẻ <b>SSR</b> bảo đảm</span>`:""}${p.ur?`<span>🌟 ${p.ur<1?Math.round(p.ur*100)+"% nhận 1 thẻ":p.ur+" thẻ"} <b>UR</b>${p.ur<1?"":" bảo đảm"}</span>`:""}${p.sp?`<span>🌌 +${p.sp} lượt mở Tứ Cực</span>`:""}</div><small class="fpv">Giá trị gấp ×${(p.dia/p.base).toFixed(1)}${p.ur?" + UR":p.ssr?" + SSR":""}</small></div>
     <button class="fpg" data-id="${p.id}" ${got?"disabled":""}>${got?"✓ Đã nhận":vnd(p.vnd)}</button></div>`}).join("")}
   <p class="fpn">${done===3?"🎉 Đã hoàn tất cả 3 mốc!":"Hoàn tất cả 3 mốc: thêm +"+FP_ALL+" 💎."} Bản chơi thử: nhận miễn phí, chưa thanh toán thật.</p>`;
+  if(pb)pb.innerHTML=el.innerHTML;{const f=$("scf");if(f)f.style.display=fpLeft()?"":"none"}
   const d=$("shopDot");if(d)d.style.display=(Date.now()-ST.daily>22*36e5||fpLeft())?"block":"none";
 }
 function fpShow(p,got,extra){let o=$("fpRes");if(!o){o=document.createElement("div");o.id="fpRes";document.body.appendChild(o);o.onclick=()=>o.classList.remove("on")}
@@ -4020,6 +4041,11 @@ function fpBuy(id){const p=FP.find(x=>x.id===id),S=fpS();if(!p||S[id])return;
   S[id]=1;if(FP.every(x=>S[x.id])){ST.dia+=FP_ALL;extra+=FP_ALL}
   save();renderHud();renderFp();try{renderColl();renderHome()}catch(e){}fpShow(p,got,extra);}
 
+function fpPopOpen(){renderFp();$("fpPop").classList.add("on")}
+function fpPopClose(){$("fpPop").classList.remove("on")}
+$("fpPx").onclick=fpPopClose;$("fpPop").onclick=e=>{if(e.target.id==="fpPop")fpPopClose()};
+$("fpPopBody").onclick=e=>{const b=e.target.closest(".fpg");if(b&&!b.disabled)fpBuy(b.dataset.id)};
+setTimeout(()=>{try{const k="fpAuto",d=new Date().toDateString();if(ST.nv>=3&&fpLeft()&&localStorage.getItem(k)!==d&&$("home").classList.contains("on")){localStorage.setItem(k,d);fpPopOpen()}}catch(e){}},2500);
 function hlOpen(){hlHero();hlRender(ST.nv>=3?"pw":"nw");$("hall").classList.add("on")}function hlClose(){$("hall").classList.remove("on")}
 $("hlDot").style.display=ST.nv>=3?"none":"block";$("hlBtn").onclick=hlOpen;$("hlClose").onclick=hlClose;$("hall").querySelector(".hltabs").onclick=e=>{const b=e.target.closest("button");if(b)hlRender(b.dataset.t)};
 function duBossSetup(){const h=hlS();h.bn++;const T=THEMES[dayNo()%10],ex=T.ex,nm=HL_BOSS[dayNo()%6];
@@ -4574,12 +4600,13 @@ try{renderHome()}catch(_){}
 /* v95 pill tag + shortcuts */
 (function(){
  function tag(){try{const b=$("pkpBtn");b.style.setProperty("--ph",THEMES[th].hue);$("pkpT").textContent=(typeof spotT==="function"&&spotT()===th)?"★ Tiêu điểm":uniq(th)+"/10"}catch(e){}}
- function dots(){try{$("scq").style.display=qClaimable()?"block":"none";$("scd").style.display=(lcNext().can)?"block":"none"}catch(e){}}
+ function dots(){try{{const f=$("scf");if(f)f.style.display=fpLeft()?"":"none"}}catch(e){}try{$("scq").style.display=qClaimable()?"block":"none";$("scd").style.display=(lcNext().can)?"block":"none"}catch(e){}}
  const _r=renderHome;renderHome=function(){_r.apply(this,arguments);tag();dots()};
  const _h=renderHud;renderHud=function(){_h.apply(this,arguments);dots()};
  tag();dots();
  $("sc").addEventListener("click",function(e){const b=e.target.closest(".scb");if(!b||busy())return;sfx("tap");const g=b.dataset.g;
   if(g==="odds"){const o=document.querySelector("#odds .oddt");o&&o.click();return}
+  if(g==="fp"){fpPopOpen();return}
   if(g==="daily"){go("shop");setTimeout(()=>{const l=$("lcal");l&&l.scrollIntoView({block:"center",behavior:"smooth"})},120);return}
   if(g==="badge"){go("prof");setTimeout(()=>{const l=$("badges");l&&l.scrollIntoView({block:"center",behavior:"smooth"})},120);return}
   go(g)});
