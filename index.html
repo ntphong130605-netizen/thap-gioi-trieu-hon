@@ -4125,7 +4125,9 @@ function hlDup(){const o=[];xmS();THEMES.forEach((T,t)=>{T.cards.forEach(c=>{con
 function hlRender(tab){const h=hlS(),B=$("hlBody");document.querySelectorAll("#hall .hltabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   if(tab==="pw"){const rows=hlRank(),rk=rows.findIndex(x=>x.me)+1;
     const mx=Math.max(...rows.map(x=>x.p));B.innerHTML=`<p class="note">Chiến Lực = tổng sức mạnh 6 thẻ mạnh nhất (đã tính cấp đập) + 120 × số trận thắng tuần này (${h.ww}). Thưởng theo hạng, nhận 1 lần/tuần.</p><div class="hrk">`+rows.map((x,k)=>`<div class="hlr rk${x.me?" mine":""}"><span class="rav${k<3?" t"+(k+1):""}" style="${hlAv(x)}">${hlAv(x)?"":"🧙"}<i>${k+1}</i></span><div class="rkm"><b>${x.n}</b><div class="pbar"><i style="width:${Math.round(x.p/mx*100)}%"></i></div></div><em>${x.p}</em></div>`).join("")+`</div><button class="cta claim" id="hlClaim" ${h.wc?"disabled":""}>${h.wc?"✓ Đã nhận tuần này":`Nhận thưởng hạng ${rk}: +${hlRw(rk)} ${UI(20)}`}</button>`;
-    $("hlClaim").onclick=()=>{const r=hlRank().findIndex(x=>x.me)+1,g=hlRw(r);ST.dia+=g;h.wc=1;save();renderHud();toast("🏆 Hạng "+r+": +"+g+" 💎");hlRender("pw")}}
+    $("hlClaim").onclick=async()=>{const r=hlRank().findIndex(x=>x.me)+1;let g=hlRw(r);
+     if(ST.sb){const x=await rq("/rest/v1/rpc/claim_week",{method:"POST",body:JSON.stringify({p_rank:r})});if(x.ok&&x.j){if(!x.j.ok){if(x.j.err==="used"){h.wc=1;save()}toast(x.j.err==="used"?"Tuần này bạn đã nhận rồi":"Chưa nhận được thưởng");hlRender("pw");return}g=x.j.gems|0}else if(x.s!==404){toast("Không kết nối được máy chủ");return}}
+     ST.dia+=g;h.wc=1;save();renderHud();toast("🏆 Hạng "+r+": +"+g+" 💎");hlRender("pw")}}
   else if(tab==="bs"){const nm=HL_BOSS[dayNo()%6];
     B.innerHTML=`<div class="bsp" style="background-position:${(dayNo()%6)*20}% 0"></div><p class="note">Boss hôm nay: <b>${nm}</b> — HP gấp 2.2 lần, dùng kỹ năng Hoá Thần diện rộng. Không cần hạ gục: gây 20% HP +20💎, 50% +25💎, hạ gục +35💎 (tổng 80💎/ngày). Còn ${2-h.bn} lượt thử hôm nay. Mốc cao nhất đã đạt: ${h.bt}/3.</p><button class="cta" id="hlBoss" ${h.bn>=2?"disabled":""}>🐉 Khiêu chiến</button>`;
     $("hlBoss").onclick=()=>{if(hlS().bn>=2)return;hlClose();dBossOn=1;dQuick=0;ST.duelSeen=1;go("arena");dStart()}}
@@ -4205,6 +4207,9 @@ function adShow(){return new Promise(res=>{let o=$("adOv");if(!o){o=document.cre
 let vidBusy=false;
 async function vidWatch(k){if(vidBusy)return;const c=VID[k],v=vdS();if(v[k]>=c.max||vidWait(k))return;vidBusy=true;
   try{const ok=await adShow();if(!ok){toast("Chưa xem hết video nên chưa nhận quà");return}
+   if(ST.sb){const r=await rq("/rest/v1/rpc/claim_video",{method:"POST",body:JSON.stringify({p_k:k})});
+    if(r.ok&&r.j&&!r.j.ok){toast(r.j.err==="full"?"Hôm nay đã hết lượt xem":"Chưa hết thời gian chờ");if(r.j.err==="full"){vdS()[k]=VID[k].max;save()}renderVid();return}
+    if(!r.ok&&r.s!==404){toast("Không kết nối được máy chủ, thử lại sau");return}}
    const v2=vdS();v2[k]++;v2.t[k]=Date.now();if(k==="dia")ST.dia+=c.amt;else ST.freeN=(ST.freeN||0)+c.amt;save();try{sfx("coin")}catch(e){}
    toast(k==="dia"?"+"+c.amt+" 💎":"+"+c.amt+" 🎁 gói thẻ");renderHud();renderHome();renderVid()}finally{vidBusy=false}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#vidBox .vg");if(b&&!b.disabled)vidWatch(b.dataset.k)});
@@ -5042,7 +5047,7 @@ const BE={
  sent(){if(ST.sb)return SC.mails.filter(m=>m.from).slice(0,5);return rd().mails.filter(m=>m.from).sort((a,b)=>b.ts-a.ts).slice(0,5)}
 };
 BE.ready=(async()=>{try{const o=rd();if(!o.users.demo){const salt="demoseed";o.users.demo={name:"demo",nick:"Demo",salt,hash:await hash("demo123",salt),claimed:{},ts:Date.now()};wr(o)}}catch(e){}})();
-const CODES={THAPGIOI:300,GIANGSINH:500,TRIEUHON26:1000,KYNANG:500,SANHTHAPGIOI:600};
+const CODES={THAPGIOI:300,TRIEUHON26:1000};
 const $x=id=>document.getElementById(id);
 const mb=()=>{if(!ST.mbx)ST.mbx={cl:{},codes:{}};return ST.mbx};
 let authMode="in";
@@ -5085,8 +5090,12 @@ $x("mbAll").onclick=async()=>{let g=0,p=0;for(const m of inbox().filter(m=>!m.do
 document.querySelectorAll("#mbTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#mbTabs button").forEach(x=>x.classList.toggle("on",x===b));$x("mbMain").className="p-"+b.dataset.p});
 function redeem(){const c=$x("mbCI").value.trim().toUpperCase().replace(/\s+/g,""),m=$x("mbCM");m.className="mbmsg";
  if(!c){m.textContent="Hãy nhập mã quà.";return}
- if(c==="TUCUCFULL"){if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}mb().codes[c]=1;spFull();m.className="mbmsg ok";m.textContent="🎉 Đã nhận đủ thẻ ghép + mảnh Thần Thú để thử hợp nhất";$x("mbCI").value="";toast("🎁 Đủ thẻ ghép");try{renderHome()}catch(_){}return}
- if(c==="TUCUC100"||c==="TUCUC1000"){const nn=c==="TUCUC100"?100:1000;if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}mb().codes[c]=1;spS().bonus=(spS().bonus|0)+nn;save();m.className="mbmsg ok";m.textContent="🎉 +"+nn+" lượt mở gói Tứ Cực Chí Tôn";$x("mbCI").value="";toast("🎟️ +"+nn+" lượt Tứ Cực Chí Tôn");try{renderHome()}catch(_){}return}
+ if(ST.sb){rq("/rest/v1/rpc/redeem_code",{method:"POST",body:JSON.stringify({p_code:c})}).then(r=>{const j=r.j;
+   if(r.ok&&j&&j.ok){mb().codes[c]=1;if(j.gems)give(j.gems);if(j.packs)ST.freeN=(ST.freeN|0)+j.packs;save();m.className="mbmsg ok";m.textContent="🎉 Đổi mã thành công: +"+(j.gems|0)+" 💎"+(j.packs?" +"+j.packs+" gói":"");$x("mbCI").value="";toast("🎟️ +"+(j.gems|0)+" 💎");try{renderHud();renderHome()}catch(_){}}
+   else if(r.ok&&j){m.textContent=j.err==="used"?"Mã này bạn đã dùng rồi.":j.err==="full"?"Mã đã hết lượt dùng.":"Mã không hợp lệ hoặc đã hết hạn."}
+   else if(r.s===404){redeemLocal(c,m)}else m.textContent="Không kết nối được máy chủ, thử lại sau."});return}
+ redeemLocal(c,m)}
+function redeemLocal(c,m){
  if(!(c in CODES)){m.textContent="Mã không hợp lệ hoặc đã hết hạn.";return}
  if(mb().codes[c]){m.textContent="Mã này bạn đã dùng rồi.";return}
  mb().codes[c]=1;give(CODES[c]);m.className="mbmsg ok";m.textContent="🎉 Đổi mã thành công: +"+CODES[c]+" 💎";$x("mbCI").value="";toast("🎟️ +"+CODES[c]+" 💎")}
