@@ -252,6 +252,11 @@ async function main(opts) {
       try { res.writeHead(200, h); return res.end(JSON.stringify(await store.top(20))); }
       catch (e) { res.writeHead(500, h); return res.end('{"ok":false}'); }
     }
+    const mr = /^\/rating\/([0-9a-fA-F-]{36})$/.exec((req.url || "").split("?")[0]);
+    if (mr) {
+      try { res.writeHead(200, h); return res.end(JSON.stringify(await store.rating(mr[1]))); }
+      catch (e) { res.writeHead(500, h); return res.end('{"ok":false}'); }
+    }
     res.writeHead(404, h); res.end('{"ok":false}');
   });
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_MSG });

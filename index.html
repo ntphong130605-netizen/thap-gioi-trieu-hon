@@ -4562,9 +4562,9 @@ function frRender(keep){const el=$("frov");if(!el||!el.classList.contains("on"))
   else if(FR.tab==="world"){h=`<div class="frnote">🌏 Kênh thế giới · giữ lịch sự, không spam. Nhấn tên để kết bạn.</div><div class="fmsgs" id="fmsgs">${FR.world.length?FR.world.map(m=>frMsg(m,m.uid===FR.uid)).join(""):`<p class="note" style="text-align:center;margin:30px 0">Chưa có tin nhắn. Hãy là người đầu tiên!</p>`}</div>`}
   else if(FR.tab==="fr"){const recv=FR.fr.filter(x=>x.st==="req"&&x.b===FR.uid),ok=FR.fr.filter(x=>x.st==="ok").map(x=>FR.pf[x.a===FR.uid?x.b:x.a]).filter(Boolean).sort((a,b)=>frOnline(b)-frOnline(a)),sent=FR.fr.filter(x=>x.st==="req"&&x.a===FR.uid).length;
     h=(recv.length?`<h4>Lời mời kết bạn (${recv.length})</h4>`+recv.map(x=>{const p=FR.pf[x.a]||{};return `<div class="fro">${frAv(p.av)}<div class="fi"><b>${esc(p.nick||"Người chơi")}</b><small>Lv ${+p.lv||1} · ⚔ ${+p.pw||0}</small></div><span><button data-a="acc" data-i="${x.a}">Chấp nhận</button><button class="g" data-a="rej" data-i="${x.a}">Từ chối</button></span></div>`}).join(""):"")+
-    `<h4>Bạn bè (${ok.length})</h4>`+(ok.length?ok.map(p=>`<div class="fro">${frAv(p.av)}${frOnline(p)?'<i class="on"></i>':""}<div class="fi"><b>${esc(p.nick||"")}</b><small>Lv ${+p.lv||1} · ⚔ ${+p.pw||0} · ${frOnline(p)?"Đang online":frAgo(p.last_seen)}</small></div><span><button data-a="dm" data-i="${p.id}">💬 Nhắn</button>${frOnline(p)?`<button data-a="pvp" data-i="${p.id}">⚔️ Đấu</button>`:""}<button class="g" data-a="del2" data-i="${p.id}">✕</button></span></div>`).join(""):`<p class="note" style="text-align:center">Chưa có bạn bè. Qua tab "Tìm người" hoặc chạm tên ở Thế giới để kết bạn.</p>`)+(sent?`<p class="note">Đã gửi ${sent} lời mời, đang chờ xác nhận.</p>`:"")}
+    `<h4>Bạn bè (${ok.length})</h4>`+(ok.length?ok.map(p=>`<div class="fro">${frAv(p.av)}${frOnline(p)?'<i class="on"></i>':""}<div class="fi"><b>${esc(p.nick||"")}</b><small>Lv ${+p.lv||1} · ⚔ ${+p.pw||0} · ${frOnline(p)?"Đang online":frAgo(p.last_seen)}</small></div><span><button class="g" data-a="prof" data-i="${p.id}">📜 Hồ sơ</button><button data-a="dm" data-i="${p.id}">💬 Nhắn</button>${frOnline(p)?`<button data-a="pvp" data-i="${p.id}">⚔️ Đấu</button>`:""}<button class="g" data-a="del2" data-i="${p.id}">✕</button></span></div>`).join(""):`<p class="note" style="text-align:center">Chưa có bạn bè. Qua tab "Tìm người" hoặc chạm tên ở Thế giới để kết bạn.</p>`)+(sent?`<p class="note">Đã gửi ${sent} lời mời, đang chờ xác nhận.</p>`:"")}
   else{h=`<div class="frsr"><input id="frq" placeholder="Tìm theo tên người chơi…" maxlength="20" value="${esc(FR.q)}"><button data-a="search">Tìm</button></div><h4>${FR.q.trim()?"Kết quả":"Đang hoạt động gần đây"}</h4>`+(FR.res.length?FR.res.map(p=>{const r=frRel(p.id);return `<div class="fro">${frAv(p.av)}${frOnline(p)?'<i class="on"></i>':""}<div class="fi"><b>${esc(p.nick||"")}</b><small>Lv ${+p.lv||1} · ⚔ ${+p.pw||0} · ${frOnline(p)?"Đang online":frAgo(p.last_seen)}</small></div><span>${r==="ok"?"<em>Bạn bè</em>":r==="sent"?"<em>Đã gửi</em>":r==="recv"?`<button data-a="acc" data-i="${p.id}">Chấp nhận</button>`:`<button data-a="add" data-i="${p.id}">+ Kết bạn</button>`}</span></div>`}).join(""):`<p class="note" style="text-align:center">Không tìm thấy ai.</p>`)}
-  if(FR.card){const p=FR.card,r=frRel(p.id);h+=`<div class="frcd" data-a="cclose"><div class="frcp"><div class="frcb">${frAv(p.av,"l")}</div><h3>${esc(p.nick||"Người chơi")}</h3><p>Cấp ${+p.lv||1}${p.pw?` · ⚔ Chiến Lực ${+p.pw}`:""}</p><div class="frca">${p.id===FR.uid?"":r==="none"?`<button data-a="add" data-i="${p.id}">+ Kết bạn</button>`:r==="ok"?`<button data-a="dm" data-i="${p.id}">💬 Nhắn tin</button>`:r==="recv"?`<button data-a="acc" data-i="${p.id}">Chấp nhận</button>`:"<em>Đã gửi lời mời</em>"}<button class="g" data-a="cclose">Đóng</button></div></div></div>`}
+  if(FR.card){const p=FR.card,r=frRel(p.id);h+=`<div class="frcd" data-a="cclose"><div class="frcp"><div class="frcb">${frAv(p.av,"l")}</div><h3>${esc(p.nick||"Người chơi")}</h3><p>Cấp ${+p.lv||1}${p.pw?` · ⚔ Chiến Lực ${+p.pw}`:""}</p><div class="frca">${p.id===FR.uid?"":r==="none"?`<button data-a="add" data-i="${p.id}">+ Kết bạn</button>`:r==="ok"?`<button data-a="dm" data-i="${p.id}">💬 Nhắn tin</button>`:r==="recv"?`<button data-a="acc" data-i="${p.id}">Chấp nhận</button>`:"<em>Đã gửi lời mời</em>"}<button class="g" data-a="prof" data-i="${p.id}">📜 Hồ sơ</button><button class="g" data-a="cclose">Đóng</button></div></div></div>`}
   const kq=document.activeElement&&document.activeElement.id==="frq",val=kq?document.activeElement.value:null,ss=kq?document.activeElement.selectionStart:0;
   body.innerHTML=h;if(kq){const q=$("frq");if(q){q.focus();q.value=val;try{q.setSelectionRange(ss,ss)}catch(e){}}}
   const ms=$("fmsgs");if(ms){if(near||!keep)ms.scrollTop=ms.scrollHeight}else body.scrollTop=keep?top:0}
@@ -4573,6 +4573,7 @@ async function frSend(){const i=$("fin"),x=(i.value||"").trim().slice(0,200);if(
   else{const r=await rq("/rest/v1/world_chat",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({nick:m.nick,av:m.av,lv:m.lv,msg:x})});if(r.ok&&r.j&&r.j[0]){if(!FR.world.some(y=>y.id===r.j[0].id))FR.world.push(r.j[0]);FR.wl=Math.max(FR.wl,r.j[0].id);frRender(true)}else toast(r.s===429?"Gửi chậm lại một chút nhé":"Chưa gửi được tin nhắn")}}
 async function frAct(a,i){
   if(a==="login"){$("mbBtn").click();return}
+  if(a==="prof"){FR.card=null;window.pfOpen&&pfOpen(i);return}
   if(a==="pvp"){window.pvpInvite&&pvpInvite(i);return}
   if(a==="back"){FR.dmU=null;FR.dm=[];FR.dl=0;frRender();return}
   if(a==="card"){let p=FR.pf[i];if(!p){const m=FR.world.find(x=>x.uid===i);p=m?{id:i,nick:m.nick,av:m.av,lv:m.lv}:{id:i}}FR.card=p;frRender(true);rq("/rest/v1/public_profiles?select=id,nick,av,lv,pw,last_seen&id=eq."+i).then(r=>{if(r.ok&&r.j&&r.j[0]){FR.pf[i]=r.j[0];if(FR.card&&FR.card.id===i){FR.card=r.j[0];frRender(true)}}});return}
@@ -5506,4 +5507,81 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const r2=document.createElement("div");r2.className="row";r2.style.marginTop="8px";r2.appendChild(b);row.parentNode.parentNode.insertBefore(r2,row.parentNode.nextSibling)}
 })();
 })();
-</script><!--/M184--></body></html>
+</script><!--/M184--><!--M186--><script>/* M186: hồ sơ đạo hữu (xem thông tin bạn bè). Dữ liệu từ RPC get_profile + Elo từ máy chủ. */
+(function(){
+const css=`#pfov{position:absolute;inset:0;z-index:7;display:none;overflow:auto;background:#07051a;-webkit-overflow-scrolling:touch}
+#pfov.on{display:block}
+#pfov .pfbg{position:relative;width:100%;max-width:460px;margin:0 auto;min-height:100%;background:#0b0820 url(art/pf-bg.webp) top center/100% auto no-repeat;padding:0 0 18px}
+#pfov .pfbg:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,5,26,0) 0,rgba(7,5,26,0) 30%,rgba(7,5,26,.72) 52%,#0b0820 70%);pointer-events:none}
+#pfov .pfin{position:relative;padding:calc(min(100vw,460px)*.3) 7% 0}
+#pfx{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,224,138,.5);background:rgba(10,6,30,.7);color:#ffe08a;font-size:1rem}
+#pfov .pfhead{text-align:center;margin:0 0 6px}
+#pfov .pfhead .fav{display:block;margin:0 auto;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,224,138,.8),0 0 28px rgba(255,224,138,.45)}
+#pfov h3{margin:28px 0 2px;font-size:1.25rem;color:#fff4cf;text-shadow:0 2px 8px #000}
+#pfov .pfsub{font-size:.78rem;color:#cdbff5}
+#pfov .pfsub b{color:#46e08a}
+#pfov .pfst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+#pfov .pfst div{padding:9px 4px;text-align:center;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,224,138,.28)}
+#pfov .pfst b{display:block;font-size:1.02rem;color:#ffe08a}
+#pfov .pfst small{font-size:.66rem;color:#cdbff5}
+#pfov .pfelo{text-align:center;margin:0 0 12px;padding:9px;border-radius:12px;background:linear-gradient(90deg,rgba(255,120,60,.18),rgba(160,90,255,.18));border:1px solid rgba(255,224,138,.3);font-size:.82rem;color:#fff}
+#pfov h4{margin:14px 0 8px;font-size:.84rem;color:#ffe08a;letter-spacing:.04em}
+#pfov .pfsets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#pfov .pfs{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06);font-size:.7rem;color:#e8e0ff}
+#pfov .pfs span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pfov .pfs i{font-style:normal;color:#cdbff5}
+#pfov .pfs.full{background:linear-gradient(90deg,rgba(255,200,80,.28),rgba(255,200,80,.08));border:1px solid rgba(255,224,138,.55)}
+#pfov .pfs.full i{color:#ffe08a;font-weight:700}
+#pfov .pfteam{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pfov .pfteam .slot{pointer-events:none}
+#pfov .pfact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#pfov .pfact button{border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:.82rem;background:linear-gradient(180deg,#7be0c3,#2aa88a);color:#04261e}
+#pfov .pfact button.g{background:rgba(255,255,255,.14);color:#fff}
+#pfov .pflk{text-align:center;padding:16px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,224,138,.4);color:#e8e0ff;font-size:.8rem;margin-top:14px}
+#pfov .pfnote{text-align:center;font-size:.66rem;color:#9a8fc7;margin-top:12px}`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+let cur=null;
+function host(){const e=document.getElementById("pfov");if(e)return e;const f=document.getElementById("frov");if(!f)return null;const d=document.createElement("div");d.id="pfov";f.appendChild(d);
+ d.addEventListener("click",ev=>{const b=ev.target.closest("[data-pa]");if(!b)return;const a=b.dataset.pa,i=b.dataset.i;
+  if(a==="x"){d.classList.remove("on");cur=null;return}
+  d.classList.remove("on");cur=null;
+  if(a==="dm"||a==="add"||a==="acc"||a==="pvp"){try{FR.tab="fr";frAct(a,i)}catch(e){}}});
+ return d}
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function eloBase(){const w=window.GAME_WS;if(w==="")return"";const u=w||"wss://thap-gioi-server.onrender.com/ws";return u.replace(/^ws/,"http").replace(/\/ws$/,"")}
+function render(p,elo){const d=host();if(!d)return;
+ const on=frOnline(p),sub=`Cấp ${+p.lv||1} · ${on?"<b>Đang online</b>":E(frAgo(p.last_seen))}`;
+ const rel=frRel(p.id),me=p.id===FR.uid;
+ let h=`<div class="pfbg"><button id="pfx" data-pa="x" aria-label="Đóng">✕</button><div class="pfin"><div class="pfhead">${frAv(p.av,"l")}<h3>${E(p.nick||"Đạo hữu")}</h3><div class="pfsub">${sub}</div></div>`;
+ if(p.full){
+  const own=p.own||[],tm=(p.team||[]).filter(k=>/^\d{1,2}:\d{1,2}$/.test(k));
+  const win=+p.wins||0,fg=+p.fought||0;
+  h+=`<div class="pfst"><div><b>${+p.pw||0}</b><small>⚔ Chiến Lực</small></div><div><b>${+p.cards||0}</b><small>🃏 Số thẻ</small></div><div><b>${win}/${fg}</b><small>🏆 Thắng/Trận</small></div><div><b>${+p.ch||0}</b><small>🏯 Ải đã qua</small></div><div><b>${+p.tw||0}</b><small>🗼 Tầng tháp</small></div><div><b>${+p.gods||0}</b><small>✨ Thẻ UR</small></div></div>`;
+  h+=`<div class="pfelo" id="pfelo">${elo?`🏅 Điểm Elo <b>${+elo.elo||1000}</b> · ${+elo.w||0} thắng / ${+elo.l||0} thua`:"🏅 Đang tải điểm Elo…"}</div>`;
+  h+=`<h4>ĐỘI HÌNH</h4>`+(tm.length?`<div class="pfteam">${tm.map(k=>{const [t,i]=k.split(":").map(Number);try{return slotHTML(t,i,"","").replace(/<span class="stz[^>]*>[^<]*<\/span>/,"")}catch(e){return""}}).join("")}</div>`:`<div class="pfnote">Chưa xếp đội hình</div>`);
+  h+=`<h4>BỘ THẺ SƯU TẦM</h4><div class="pfsets">${THEMES.map((T,t)=>{const n=Math.min(10,+own[t]||0);return `<div class="pfs${n>=10?" full":""}"><span>${E(T.name)}</span><i>${n>=10?"✓ ":""}${n}/10</i></div>`}).join("")}</div>`;
+ }else{
+  h+=`<div class="pfst"><div><b>${+p.pw||0}</b><small>⚔ Chiến Lực</small></div><div><b>${+p.lv||1}</b><small>⭐ Cấp</small></div><div><b>${on?"●":"○"}</b><small>${on?"Online":"Offline"}</small></div></div><div class="pflk">🔒 Kết bạn với đạo hữu này để xem đội hình, bộ thẻ và thành tích.</div>`}
+ h+=`<div class="pfact">`;
+ if(!me){if(rel==="ok"){h+=`<button data-pa="dm" data-i="${p.id}">💬 Nhắn tin</button>`+(on?`<button data-pa="pvp" data-i="${p.id}">⚔️ Thách đấu</button>`:"")}
+  else if(rel==="recv")h+=`<button data-pa="acc" data-i="${p.id}">Chấp nhận kết bạn</button>`;
+  else if(rel==="sent")h+=`<button class="g" disabled>Đã gửi lời mời</button>`;
+  else h+=`<button data-pa="add" data-i="${p.id}">+ Kết bạn</button>`}
+ h+=`<button class="g" data-pa="x">Đóng</button></div>`;
+ if(p.full&&p.since)h+=`<div class="pfnote">Cập nhật lần cuối ${E(frAgo(p.since))}</div>`;
+ h+=`</div></div>`;
+ d.innerHTML=h;d.classList.add("on")}
+window.pfOpen=async function(id){
+ if(!id)return;cur=id;
+ const p0=Object.assign({id:id},FR.pf[id]||(FR.card&&FR.card.id===id?FR.card:{}));
+ render(p0,null);
+ let p=p0;
+ try{const r=await rq("/rest/v1/rpc/get_profile",{method:"POST",body:JSON.stringify({p_id:id})});
+  if(cur!==id)return;
+  if(r.ok&&r.j&&r.j.ok){p=Object.assign({},p0,r.j);render(p,null)}else{toast("Chưa tải được hồ sơ");}}catch(e){}
+ if(cur!==id||!p.full)return;
+ const b=eloBase();if(!b){const e=document.getElementById("pfelo");if(e)e.style.display="none";return}
+ try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const x=await fetch(b+"/rating/"+id,{signal:c.signal});const j=await x.json();if(cur===id)render(p,j&&typeof j.elo==="number"?j:{elo:1000,w:0,l:0})}catch(e){if(cur===id)render(p,{elo:1000,w:0,l:0})}
+};
+})();
+</script><!--/M186--></body></html>
