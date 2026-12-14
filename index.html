@@ -5222,7 +5222,7 @@ window.syncNow=push;
 const SBH="ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL";
 const live=()=>!!(ST.sb&&ST.sb.id)&&!DEMO;
 /* ---------- 1. Kênh thời gian thực: máy chủ riêng (Render) hoặc Supabase Realtime dự phòng ---------- */
-const WSURL=(window.GAME_WS!==undefined?window.GAME_WS:"");
+const WSURL=(window.GAME_WS!==undefined?window.GAME_WS:"wss://thap-gioi-server.onrender.com/ws");
 const RT={ws:null,open:false,ready:false,chs:{},ref:0,hb:0,retry:0,want:false,tm:0,fake:!!window.RT_FAKE,bc:{},mode:WSURL?"srv":"sb",fail:0,authTm:0};
 window.RT=RT;
 const rtSendRaw=o=>{try{RT.ws&&RT.ws.readyState===1&&RT.ws.send(JSON.stringify(o))}catch(e){}};
