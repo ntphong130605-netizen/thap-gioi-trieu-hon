@@ -2765,7 +2765,7 @@ async function spCine(kind,g,done){
     if(!ended)requestAnimationFrame(frame)}
   txt(TITLE,SUB);requestAnimationFrame(frame);
 }
-function spFail(ids,lab,done){const s=spS(),own=ids.filter(i=>s.cnt[i]>0),v=own[Math.random()*own.length|0];if(v!=null)s.cnt[v]--;s.fb=Math.min(5,(s.fb|0)+1);save();const nm=v!=null&&SPBY[v]?SPBY[v].n:"";fzFail(1,()=>{spOpen();done&&done()},{lab:"MẢNH",msg:`Vỡ <b>1</b> ${lab}${nm?`: ${esc(nm)}`:""}<br>Cần sưu tầm lại để hợp nhất`,rate:spRate()+"%"})}
+function spFail(ids,lab,done){const s=spS(),own0=ids.filter(i=>s.cnt[i]>0),sg=own0.filter(i=>s.cnt[i]===1),own=sg.length?sg:own0,v=own[Math.random()*own.length|0];if(v!=null)s.cnt[v]--;s.fb=Math.min(5,(s.fb|0)+1);save();const nm=v!=null&&SPBY[v]?SPBY[v].n:"";fzFail(1,()=>{spOpen();done&&done()},{lab:"MẢNH",msg:`Vỡ <b>1</b> ${lab}${nm?`: ${esc(nm)}`:""}<br>Cần sưu tầm lại để hợp nhất`,rate:spRate()+"%"})}
 function spFuse(g){const s=spS();if(s.cnt[SPB+49+g]>0||spGrpOwn(g)<10)return;if(Math.random()*100>=spRate()){spFail(SPCARDS.filter(c=>c.g===g).map(c=>c.i),"mảnh thẻ ghép");return}s.fb=0;spCine("seal",g,()=>spFuse0(g))}
 function spFuseB(g){const s=spS();if(s.cnt[SPB+69+g]>0||![0,1,2,3].every(k=>s.cnt[SPB+53+g*4+k]>0))return;if(Math.random()*100>=spRate()){spFail([0,1,2,3].map(k=>SPB+53+g*4+k),"mảnh Thần Thú");return}s.fb=0;spCine("beast",g,()=>spFuseB0(g))}
 function spFuseS(g){const s=spS();if(s.cnt[SPB+73+g]>0||!(s.cnt[SPB+69+g]>0&&s.cnt[SPB+49+g]>0))return;spCine("super",g,()=>spFuseS0(g))}
@@ -2801,7 +2801,7 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v173</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v174</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
