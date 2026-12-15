@@ -60,6 +60,11 @@ async function run(label, opts) {
   A.send({ t: "top" }); await sleep(600);
   const top = A.msgs.find(m => m.t === "top");
   assert.strictEqual(top.rows[0].uid, "uA"); assert.strictEqual(top.rows[0].elo, 1016); assert.strictEqual(top.me.w, 1);
+  // bảng xếp hạng tuần
+  const wkj = await (await fetch("http://127.0.0.1:" + port + "/week/" + "00000000-0000-0000-0000-000000000000")).json();
+  assert(wkj.week && wkj.end > Date.now() && Array.isArray(wkj.top), "endpoint /week hoạt động");
+  assert(wkj.top.length >= 2 && wkj.top[0].pts === 16 && wkj.top[0].w === 1, "điểm tuần = Elo kiếm được");
+  assert(wkj.top[wkj.top.length - 1].pts === -16, "người thua bị trừ điểm tuần");
   // tranh chấp: hai bên đều báo mình thắng -> không ghi
   const R2 = "room" + Math.random().toString(36).slice(2, 8), r2 = "pvp-" + R2; A.send({ t: "join", ch: r2 }); B.send({ t: "join", ch: r2 }); await sleep(100);
   A.send({ t: "res", room: R2, w: true }); B.send({ t: "res", room: R2, w: true }); await sleep(300);

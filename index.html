@@ -5688,4 +5688,45 @@ const _rp=window.renderProf;if(typeof _rp==="function")window.renderProf=functio
 window.addEventListener("load",()=>{try{admin()}catch(e){}});
 })();
 </script><!--/M192-->
-</body></html>
+<!--M193--><script>/* M193: Bảng xếp hạng tuần (PvP thật). Điểm tuần = tổng Elo kiếm được trong tuần (thứ Hai 00:00 giờ VN), lấy từ máy chủ Render/Neon. Không có người giả. */
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function base(){const w=window.GAME_WS;if(w==="")return"";const u=w||"wss://thap-gioi-server.onrender.com/ws";return u.replace(/^ws/,"http").replace(/\/ws$/,"")}
+const css=document.createElement("style");css.textContent=`#wkcard h3{margin:0 0 4px}#wkcard .wkt{font-size:.72rem;color:#bdb4e8;text-align:center;margin:0 0 8px;line-height:1.45}
+#wkcard .wkr{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.05);margin:4px 0;font-size:.82rem;color:#f2eeff}
+#wkcard .wkr.mi{background:rgba(255,209,102,.16);border:1px solid #ffd16688}#wkcard .wkr b.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wkcard .wkk{width:26px;text-align:center;font-weight:800;color:#ffd166}#wkcard .wkp{font-weight:800;color:#8ff0b0}#wkcard .wkp.neg{color:#ff9aa8}#wkcard small{color:#bdb4e8}
+#wkcard .wkm{text-align:center;font-size:.78rem;color:#ffe8b0;margin:6px 0}#wkcard .wkb{display:block;margin:8px auto 0;font-size:.78rem;padding:6px 14px}`;
+document.head.appendChild(css);
+let busy=0,last=0;
+function left(end){let s=Math.max(0,Math.floor((end-Date.now())/1e3));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(d?d+" ngày ":"")+h+" giờ "+m+" phút"}
+function draw(j,err){
+ const el=$("wkcard");if(!el)return;
+ let h=`<h3 class="hd">🏆 Xếp hạng tuần</h3>`;
+ if(err||!j){h+=`<p class="wkt">${err||"Chưa tải được bảng xếp hạng."}</p><button class="cta sec wkb" id="wkre">Tải lại</button>`;el.innerHTML=h;const b=$("wkre");if(b)b.onclick=()=>load(1);return}
+ const my=ST.sb&&ST.sb.id;
+ h+=`<p class="wkt">Điểm tuần = Elo kiếm được từ PvP thật · Kết thúc sau <b>${left(j.end)}</b> (thứ Hai 00:00)</p>`;
+ if(!j.top.length)h+=`<p class="wkt">Tuần này chưa có trận PvP nào. Hãy ghép trận để lên bảng!</p>`;
+ j.top.slice(0,20).forEach((r,i)=>{const n=+r.pts||0;h+=`<div class="wkr${r.uid===my?" mi":""}"><span class="wkk">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><b class="n">${esc(r.nick||"Đạo hữu")}</b><small>${+r.w||0}T/${+r.l||0}B</small><span class="wkp${n<0?" neg":""}">${n>0?"+":""}${n}</span></div>`});
+ if(j.me&&j.me.rank>20)h+=`<div class="wkr mi"><span class="wkk">${j.me.rank}</span><b class="n">${esc(j.me.nick||"Bạn")}</b><small>${+j.me.w||0}T/${+j.me.l||0}B</small><span class="wkp${j.me.pts<0?" neg":""}">${j.me.pts>0?"+":""}${j.me.pts}</span></div>`;
+ else if(!j.me)h+=`<div class="wkm">Bạn chưa đánh trận PvP nào trong tuần này.</div>`;
+ else h+=`<div class="wkm">Hạng của bạn: <b>#${j.me.rank}</b> / ${j.total} người</div>`;
+ el.innerHTML=h}
+async function load(f){
+ const b=base();if(!b){draw(null,"Chưa kết nối máy chủ thi đấu.");return}
+ if(busy||(!f&&Date.now()-last<30000))return;busy=1;last=Date.now();
+ try{const c=new AbortController();setTimeout(()=>c.abort(),9000);const id=ST.sb&&ST.sb.id;
+  const x=await fetch(b+"/week"+(id?"/"+id:""),{signal:c.signal});const j=await x.json();if(!j||!Array.isArray(j.top))throw 0;draw(j)}
+ catch(e){draw(null,"Máy chủ đang khởi động, thử lại sau ít giây.")}
+ busy=0}
+function mount(){
+ const a=$("elcard");if(!a||$("wkcard"))return;
+ const d=document.createElement("div");d.className="card";d.id="wkcard";d.innerHTML=`<h3 class="hd">🏆 Xếp hạng tuần</h3><p class="wkt">Đang tải…</p>`;a.after(d)}
+function vis(){const s=$("arena");return s&&s.offsetParent!==null}
+mount();
+setInterval(()=>{try{if(vis())load(0)}catch(e){}},5000);
+window.wkLoad=()=>load(1);
+window.addEventListener("pvp-end",()=>{last=0});
+})();
+</script><!--/M193--></body></html>

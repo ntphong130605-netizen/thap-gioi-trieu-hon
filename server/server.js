@@ -16,10 +16,18 @@ const MAX_MSG = 256 * 1024;
 const MAX_CONN = +process.env.MAX_CONN || 2000;
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
+/* Tuần thi đấu: bắt đầu thứ Hai 00:00 giờ Việt Nam (UTC+7); khóa tuần = ngày thứ Hai (YYYY-MM-DD) */
+function weekKey(t) {
+  const d = new Date((t || Date.now()) + 7 * 3600e3); const dow = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dow); return d.toISOString().slice(0, 10);
+}
+function weekEnd(t) { const d = new Date(weekKey(t) + "T00:00:00Z"); return d.getTime() - 7 * 3600e3 + 7 * 86400e3; }
+
 /* ---------- Lưu trữ: Neon (Postgres) hoặc bộ nhớ khi chưa cấu hình ---------- */
 function makeStore(pool) {
   if (!pool) {
-    const rating = new Map(), matches = new Map();
+    const rating = new Map(), matches = new Map(), wk = new Map();
+    const addWk = (u, n, d, win) => { const k = weekKey() + "|" + u; const r = wk.get(k) || { uid: u, nick: "", pts: 0, w: 0, l: 0 }; r.pts += d; r.w += win ? 1 : 0; r.l += win ? 0 : 1; r.nick = n || r.nick; wk.set(k, r); };
     return {
       kind: "memory",
       async init() {},
@@ -35,9 +43,15 @@ function makeStore(pool) {
         a.elo += da; b.elo += db; a.nick = m.an || a.nick; b.nick = m.bn || b.nick;
         if (sa) { a.w++; b.l++; } else { b.w++; a.l++; }
         rating.set(m.a, a); rating.set(m.b, b);
+        addWk(m.a, m.an, da, !!sa); addWk(m.b, m.bn, db, !sa);
         return { [m.a]: { delta: da, elo: a.elo, w: a.w, l: a.l }, [m.b]: { delta: db, elo: b.elo, w: b.w, l: b.l } };
       },
       async top(n) { return [...rating.values()].sort((x, y) => y.elo - x.elo).slice(0, n); },
+      async weekTop(n, uid) {
+        const p = weekKey() + "|", all = [...wk.entries()].filter(([k]) => k.startsWith(p)).map(([, v]) => v).sort((x, y) => y.pts - x.pts || y.w - x.w);
+        const i = uid ? all.findIndex(r => r.uid === uid) : -1;
+        return { week: weekKey(), end: weekEnd(), total: all.length, top: all.slice(0, n), me: i >= 0 ? { ...all[i], rank: i + 1 } : null };
+      },
     };
   }
   return {
@@ -49,6 +63,9 @@ function makeStore(pool) {
       await pool.query(`create table if not exists pvp_match (
         id bigserial primary key, room text unique not null, a text not null, b text not null,
         winner text not null, reason text, at timestamptz not null default now())`);
+      await pool.query(`create table if not exists pvp_week (
+        wk text not null, uid text not null, nick text not null default '', pts int not null default 0,
+        w int not null default 0, l int not null default 0, primary key (wk, uid))`);
       await pool.query(`create index if not exists pvp_rating_elo on pvp_rating (elo desc)`);
     },
     async rating(uid) {
@@ -71,10 +88,25 @@ function makeStore(pool) {
           "update pvp_rating set elo=elo+$2, w=w+$3, l=l+$4, nick=case when $5<>'' then $5 else nick end, updated=now() where uid=$1 returning elo,w,l",
           [u, d, win ? 1 : 0, win ? 0 : 1, n || ""])).rows[0];
         const ra = await up(m.a, m.an, da, sa === 1), rb = await up(m.b, m.bn, db, sa === 0);
+        const wkk = weekKey();
+        const uw = (u, n, d, win) => c.query("insert into pvp_week(wk,uid,nick,pts,w,l) values($1,$2,$3,$4,$5,$6) on conflict (wk,uid) do update set pts=pvp_week.pts+$4, w=pvp_week.w+$5, l=pvp_week.l+$6, nick=case when $3<>'' then $3 else pvp_week.nick end",
+          [wkk, u, n || "", d, win ? 1 : 0, win ? 0 : 1]);
+        await uw(m.a, m.an, da, sa === 1); await uw(m.b, m.bn, db, sa === 0);
         await c.query("commit");
         return { [m.a]: { delta: da, elo: ra.elo, w: ra.w, l: ra.l }, [m.b]: { delta: db, elo: rb.elo, w: rb.w, l: rb.l } };
       } catch (e) { try { await c.query("rollback"); } catch (_) {} throw e; }
       finally { c.release(); }
+    },
+    async weekTop(n, uid) {
+      const wkk = weekKey();
+      const t = (await pool.query("select uid, nick, pts, w, l from pvp_week where wk=$1 order by pts desc, w desc limit $2", [wkk, n])).rows;
+      const tot = +(await pool.query("select count(*) c from pvp_week where wk=$1", [wkk])).rows[0].c;
+      let me = null;
+      if (uid) {
+        const r = (await pool.query("select uid, nick, pts, w, l from pvp_week where wk=$1 and uid=$2", [wkk, uid])).rows[0];
+        if (r) { const a = +(await pool.query("select count(*) c from pvp_week where wk=$1 and (pts>$2 or (pts=$2 and w>$3))", [wkk, r.pts, r.w])).rows[0].c; me = { ...r, rank: a + 1 }; }
+      }
+      return { week: wkk, end: weekEnd(), total: tot, top: t, me };
     },
     async top(n) {
       return (await pool.query("select uid, nick, elo, w, l from pvp_rating order by elo desc limit $1", [n])).rows;
@@ -250,6 +282,11 @@ async function main(opts) {
     if (req.url === "/" || req.url === "/health") { res.writeHead(200, h); return res.end(JSON.stringify({ ok: true, online, channels: channels.size, store: store.kind })); }
     if (req.url === "/top") {
       try { res.writeHead(200, h); return res.end(JSON.stringify(await store.top(20))); }
+      catch (e) { res.writeHead(500, h); return res.end('{"ok":false}'); }
+    }
+    const wm = /^\/week(?:\/([0-9a-fA-F-]{36}))?$/.exec((req.url || "").split("?")[0]);
+    if (wm) {
+      try { res.writeHead(200, h); return res.end(JSON.stringify(await store.weekTop(30, wm[1] || ""))); }
       catch (e) { res.writeHead(500, h); return res.end('{"ok":false}'); }
     }
     const mr = /^\/rating\/([0-9a-fA-F-]{36})$/.exec((req.url || "").split("?")[0]);
