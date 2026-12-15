@@ -1,10 +1,10 @@
-<!doctype html><html><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thập Giới Triệu Hồn</title><link rel="manifest" href="manifest.json?v=197"><meta name="theme-color" content="#150d2e"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=197"><link rel="icon" type="image/png" href="icon-192.png?v=197"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Thập Giới">
 <meta name="claude:search" content="Game mở gói thẻ 3D bằng tiếng Việt: mười bộ sưu tập, mỗi bộ mười nhân vật S, SS, SSR. Vuốt để xé gói, lật từng thẻ lớn, nghiêng thẻ có ánh holo, gói thần 1% toàn thẻ SS và SSR, hiệu ứng SSR toàn màn hình. Có hồ sơ người chơi, cấp độ, kim cương, cửa hàng và bộ sưu tập.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -557,8 +557,8 @@ h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0}
 #vpx .pxr{position:absolute;left:50%;bottom:7%;width:92%;aspect-ratio:2.3/1;transform:translateX(-50%) perspective(500px) rotateX(62deg);border-radius:50%;border:2px dashed color-mix(in srgb,var(--rc,#9b87ff) 80%,#fff);box-shadow:0 0 18px var(--rc,#9b87ff),inset 0 0 18px var(--rc,#9b87ff);animation:pxs 14s linear infinite}
 @keyframes pxs{to{transform:translateX(-50%) perspective(500px) rotateX(62deg) rotate(360deg)}}
 #vpx .pxp{position:absolute;left:50%;bottom:11%;width:56%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#d9ceff,#3b2f78 72%);box-shadow:0 0 22px var(--rc,#9b87ff)}
-#vpimg{position:absolute;left:50%;bottom:14%;height:70%;width:auto;transform:translateX(-50%);image-rendering:pixelated;filter:drop-shadow(0 8px 6px rgba(0,0,0,.65)) drop-shadow(0 0 10px color-mix(in srgb,var(--rc,#9b87ff) 70%,transparent));animation:pxb 2.4s ease-in-out infinite}
-@keyframes pxb{50%{transform:translateX(-50%) translateY(-3.5%)}}
+#vpimg{position:absolute;left:0;bottom:14%;height:70%;width:100%;object-fit:contain;object-position:50% 100%;transform:translateY(0);image-rendering:pixelated;filter:drop-shadow(0 8px 6px rgba(0,0,0,.65)) drop-shadow(0 0 10px color-mix(in srgb,var(--rc,#9b87ff) 70%,transparent));animation:pxb 2.4s ease-in-out infinite}
+@keyframes pxb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5%)}}
 #vpe{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:4rem;display:none}
 #vpxs{display:none;font-size:.78rem;color:#dcd6ff;text-align:center}#vwrap.px~#vpxs{display:block}
 .shm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}
@@ -5731,7 +5731,7 @@ window.addEventListener("pvp-end",()=>{last=0});
 })();
 </script><!--/M193--><!--M194--><script>/* M194: (1) gói quà ủng hộ cho admin: gửi thư 💎+lượt mở qua hệ thống thư có sẵn (máy chủ kiểm soát) + cấp khung; (2) bảng thống kê admin; (3) ghi lỗi trình duyệt về Supabase (thay Sentry). */
 (function(){
-const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="198";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="199";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* tên gói, 💎, lượt mở miễn phí, cấp khung (0-5). Sửa số ở đây nếu muốn đổi quà. */
 const PK=[["10k Hương Khói",600,0,1],["20k Khởi Hành",1200,2,1],["30k Linh Đăng",1900,3,1],["49k Thẻ Tháng Hồn Nguyệt",3000,5,2],["50k Tinh Anh",3200,5,2],["69k Giáng Sinh",4500,8,2],["79k Tứ Cực",5200,8,3],["100k Chí Tôn",7000,10,3],["150k Tiên Duyên",11000,15,3],["200k Thiên Tôn",15000,20,4],["250k Sưu Tầm UR",19000,25,4],["300k Thần Long",23000,30,4],["500k Vạn Giới",40000,50,5],["1.000k Chí Thượng",85000,100,5]];
@@ -5787,7 +5787,7 @@ window.addEventListener("unhandledrejection",e=>{const r=e.reason,m=String((r&&r
 })();
 
 (function(){try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})();
-</script><!--/M194--><!--M195--><script>/* M195: tối ưu máy yếu. Chế độ Thấp (hoặc Tự động trên máy yếu) tắt hiệu ứng mờ kính và hoạt ảnh trang trí; ảnh tải chậm khi chưa cuộn tới. */
+</script><!--/M194--><!--M195--><style>html,body,button,a,div,span,img,canvas,section{touch-action:manipulation}input,textarea,select{font-size:16px}</style><script>/* M195: tối ưu máy yếu. Chế độ Thấp (hoặc Tự động trên máy yếu) tắt hiệu ứng mờ kính và hoạt ảnh trang trí; ảnh tải chậm khi chưa cuộn tới. */
 (function(){
 const css=document.createElement("style");css.textContent=`
 .lowfx *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -5799,6 +5799,7 @@ function apply(){try{const g=ST&&ST.gfx||"auto";document.documentElement.classLi
 const _ag=window.applyGfx;if(typeof _ag==="function")window.applyGfx=function(){const r=_ag.apply(this,arguments);apply();return r};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gfx"))setTimeout(apply,60)});
 window.addEventListener("load",()=>setTimeout(apply,300));apply();
+document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});
 /* ảnh tải chậm */
 function lz(n){if(n.tagName==="IMG"){if(!n.hasAttribute("loading"))n.setAttribute("loading","lazy");if(!n.hasAttribute("decoding"))n.setAttribute("decoding","async")}else if(n.querySelectorAll)n.querySelectorAll("img:not([loading])").forEach(lz)}
 try{lz(document.body);new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)lz(n)})}).observe(document.body,{childList:true,subtree:true})}catch(e){}
