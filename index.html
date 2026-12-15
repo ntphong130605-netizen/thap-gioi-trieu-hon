@@ -2153,6 +2153,12 @@ if(DEMO&&(ST.demoSeed|0)<2){ST.demoSeed=2;ST.seenC=ST.seenC||{};for(let t=0;t<10
 if(!ST.seenC){ST.seenC={};THEMES.forEach((T,t)=>{T.cards.forEach(c=>{if(ST.cnt[t][c.i]>0)ST.seenC[t+':'+c.i]=1});if(ST.ex&&ST.ex[t]>0)ST.seenC[t+':10']=1})}
 if(!ST.gf150){ST.gf150=1;try{const ss=THEMES[0].cards.filter(c=>c.r===2);if(ss.length){for(let k=0;k<150;k++){const c=ss[k%ss.length];ST.cnt[0][c.i]++;ST.seenC["0:"+c.i]=1}ST.packs=(ST.packs||0);try{localStorage.setItem(KEY,stSer())}catch(e){}setTimeout(()=>{try{toast("🎁 Quà: +150 thẻ SSR Tu Tiên")}catch(e){}},2500)}}catch(e){}}
 if(!ST.ms)ST.ms={};if(!ST.star)ST.star={};if(!ST.plus)ST.plus=Object.assign({},ST.star);
+function normST(){try{if(!ST.ms)ST.ms={};if(!ST.star)ST.star={};if(!ST.plus)ST.plus=Object.assign({},ST.star);if(!ST.plb)ST.plb={};if(!ST.done)ST.done={};if(!ST.sc)ST.sc={};if(!ST.ser)ST.ser={};if(!Array.isArray(ST.team))ST.team=[];
+ if(!ST.ex||ST.ex.length<10){const e=Array(10).fill(0);for(let i=0;i<10;i++)e[i]=(ST.ex&&ST.ex[i])|0;ST.ex=e}
+ if(!ST.fz||ST.fz.length<10){const e=Array(10).fill(0);for(let i=0;i<10;i++)e[i]=(ST.fz&&ST.fz[i])|0;ST.fz=e}
+ if(!ST.seenC){ST.seenC={};THEMES.forEach((T,t)=>{T.cards.forEach(c=>{if(ST.cnt[t]&&ST.cnt[t][c.i]>0)ST.seenC[t+':'+c.i]=1});if(ST.ex&&ST.ex[t]>0)ST.seenC[t+':10']=1})}
+ ST.gf150=1}catch(e){}}
+window.normST=normST;
 function stSer(){return JSON.stringify(Object.assign({},ST,{cnt:ST.cnt.slice(0,10),ex:Array.prototype.slice.call(ST.ex,0,10)}))}
 function save(){try{localStorage.setItem(KEY,stSer())}catch(e){}}
 function lvInfo(xp){let l=1,need=100;while(xp>=need){xp-=need;l++;need=100+(l-1)*50}return{l,cur:xp,need}}
@@ -3041,7 +3047,7 @@ async function cldRestore(){const b=$("cldr");
  if(!cldArm){cldArm=setTimeout(()=>{cldArm=0;b.textContent="⬇️ Khôi phục"},6000);b.textContent="Chạm lần nữa để ghi đè";cldMsg("Bản trên đám mây sẽ thay thế dữ liệu hiện tại trên máy này.");return}
  clearTimeout(cldArm);cldArm=0;b.textContent="⬇️ Khôi phục";cldMsg("Đang tải…");const r=await cldRef();if(!r){cldMsg("Không kết nối được đám mây (cần đăng nhập Claude).");return}
  try{const sn=await r.get();if(!sn.exists){cldMsg("Chưa có bản sao lưu nào.");return}const d=sn.data(),o=JSON.parse(d.s);if(!o||!o.cnt||o.cnt.length!==10)throw 0;
-  Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,defState(),o);save();renderAll();cldMsg("✓ Đã khôi phục bản lúc "+new Date(d.t).toLocaleString("vi-VN"));toast("☁️ Đã khôi phục tiến trình")}catch(e){cldMsg("Bản sao lưu không hợp lệ.")}}
+  Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,defState(),o);normST();save();renderAll();cldMsg("✓ Đã khôi phục bản lúc "+new Date(d.t).toLocaleString("vi-VN"));toast("☁️ Đã khôi phục tiến trình")}catch(e){cldMsg("Bản sao lưu không hợp lệ.")}}
 $("cldb").onclick=cldBackup;$("cldr").onclick=cldRestore;
 function begin(now){
   const SP=spSelOn(),XM=!SP&&xmSelOn(),T=SP?SPT:XM?XT:THEMES[th],n=batchN;lastBatch=n;batchN=1;const trayOn=!!(prepaid&&ST.tray),trSl=trSlot;
@@ -3287,7 +3293,7 @@ $("oddm").onclick=e=>{if(e.target.id==="oddm"||e.target.closest("#oddx"))$("oddm
 
 $("daily").onclick=()=>{if(Date.now()-ST.daily>22*36e5){ST.daily=Date.now();ST.dia+=100;save();toast("+100 💎 quà hằng ngày");renderHud();renderShop();renderHome()}};
 $("reset").onclick=()=>{if(!$("reset").dataset.s){$("reset").dataset.s=1;$("reset").textContent="Bấm lần nữa để xác nhận xóa hết";setTimeout(()=>{delete $("reset").dataset.s;$("reset").textContent="Xóa tiến trình, chơi lại từ đầu"},3500);return}
-  ST=defState();save();diaShown=-1;delete $("reset").dataset.s;$("reset").textContent="Xóa tiến trình, chơi lại từ đầu";reset();renderAll();toast("Đã đặt lại")};
+  ST=defState();normST();save();diaShown=-1;delete $("reset").dataset.s;$("reset").textContent="Xóa tiến trình, chơi lại từ đầu";reset();renderAll();toast("Đã đặt lại")};
 
 // xem thẻ lớn trong bộ sưu tập
 const urlCache={};
@@ -5181,7 +5187,7 @@ function applyServer(txt,dia,free){
  const keep={sb:ST.sb,mailUser:ST.mailUser,syncUid:SY.uid};
  let o=null;try{o=JSON.parse(txt)}catch(e){}
  if(!o||!o.cnt||o.cnt.length!==10)return false;
- Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,defState(),o,keep);
+ Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,defState(),o,keep);normST();
  if(dia!=null)ST.dia=dia;if(free!=null)ST.freeN=free;
  try{ST.cnt.length=10}catch(e){}
  save();try{renderAll()}catch(e){}return true}
@@ -5195,7 +5201,7 @@ async function handshake(){
   const foreign=ST.syncUid&&ST.syncUid!==uid,behind=(r.j.packs|0)>packsEff();
   if(foreign||behind){if(r.j.save&&applyServer(r.j.save,r.j.dia,r.j.free)){try{toast("☁️ Đã tải tiến trình từ máy chủ")}catch(e){}}}
  }else if(ST.syncUid&&ST.syncUid!==uid){
-  const keep={sb:ST.sb,mailUser:ST.mailUser,syncUid:uid};Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,defState(),keep);save();try{renderAll()}catch(e){}
+  const keep={sb:ST.sb,mailUser:ST.mailUser,syncUid:uid};Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,defState(),keep);normST();save();try{renderAll()}catch(e){}
  }
  ST.syncUid=uid;SY.ready=true;save()}
 async function push(){
