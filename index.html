@@ -3004,8 +3004,8 @@ renderColl=function(){
   xcOn=false;$("coll").classList.remove("xcm");_rcoll();
   if(has)$("cchips").insertAdjacentHTML("beforeend",`<button class="tab xt" data-x="1" aria-selected="false">🎄 Giới hạn<small>${xmOwned()}/11</small></button>`)};
 function renderCollXm(){
-  const x=xmS(),n=[0,1,2,3,4,5,6,7,8,9].filter(i=>x.cnt[i]>0).length,own10=x.cnt[10]>0;$("coll").classList.add("xcm");
-  $("cchips").innerHTML=THEMES.map((t,i)=>`<button class="tab" data-i="${i}" aria-selected="false">${t.tab}<small>${uniq(i)}/10</small></button>`).join("")+`<button class="tab xt" data-x="1" aria-selected="true">🎄 Giới hạn<small>${xmOwned()}/11</small></button>`;
+  const x=xmS(),n=[0,1,2,3,4,5,6,7,8,9].filter(i=>x.cnt[i]>0).length,own10=x.cnt[10]>0;$("coll").classList.add("xcm");$("coll").classList.remove("spm");
+  $("cchips").innerHTML=THEMES.map((t,i)=>`<button class="tab" data-i="${i}" aria-selected="false">${t.tab}<small>${uniq(i)}/10</small></button>`).join("")+`<button class="tab" data-i="11" aria-selected="false">✦ Tứ Cực<small>${spOwnedN()}/${SPALL.length}</small></button><button class="tab xt" data-x="1" aria-selected="true">🎄 Giới hạn<small>${xmOwned()}/11</small></button>`;
   $("coll").style.setProperty("--h",140);
   $("ctitle").textContent=XMV.name;$("cprog").style.width=THEMES.reduce((s,_,i)=>s+uniq(i),0)+"%";
   $("cn").textContent=n;$("cn").closest(".ring").classList.toggle("done",n===10);$("gcnt").textContent=n+"/10";$("cring").style.strokeDasharray=(n/10*326.7)+" 326.7";
