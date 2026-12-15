@@ -1,5 +1,5 @@
 /* Service worker tối giản: luôn ưu tiên mạng (để cập nhật game ngay), chỉ dùng bản lưu khi mất mạng. Không đụng vào Supabase/Render/WebSocket. */
-const C="tg-v201";
+const C="tg-v202";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
