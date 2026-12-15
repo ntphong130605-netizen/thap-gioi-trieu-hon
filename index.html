@@ -2014,7 +2014,7 @@ function faceTT(c,T,im){
   const mg=x.createLinearGradient(0,my-mr,0,my+mr);mg.addColorStop(0,a);mg.addColorStop(1,b);
   x.fillStyle=mg;x.beginPath();x.arc(mx,my,mr,0,7);x.fill();x.restore();
   x.strokeStyle="#fff";x.lineWidth=1.8;x.beginPath();x.arc(mx,my,mr,0,7);x.stroke();
-  const rs=c.ux?"TỐI":c.sx?"SIÊU":c.bs?"THÚ":c.ct?"TÔN":RN[c.r];x.fillStyle=tx;x.font="700 "+((c.sx||c.bs||c.ct)?(c.sx?10:11):(c.r===0?17:c.r===1?14:11.5))+"px 'Noto Serif',serif";x.fillText(rs,mx,my+(c.r===2?4:5));
+  const rs=c.ux?"TỐI":c.sx?"SIÊU":c.bs?"THÚ":c.ct?"TÔN":RN[c.r];x.fillStyle=tx;x.font="700 "+((c.ux||c.sx||c.bs||c.ct)?(c.ux||c.sx?10:11):(c.r===0?17:c.r===1?14:11.5))+"px 'Noto Serif',serif";x.fillText(rs,mx,my+(c.r===2?4:5));
   const t=new THREE.CanvasTexture(k);t.anisotropy=1;return t;
 }
 function faceTex(c,T){
@@ -2047,7 +2047,7 @@ function faceTex(c,T){
   [[22,22],[258,22],[22,370],[258,370]].forEach(q=>orn(x,q[0],q[1],T.fr,os,fc));
   x.fillStyle="rgba(6,10,14,.88)";x.strokeStyle=fc;x.lineWidth=2;
   x.beginPath();x.moveTo(78,16);x.lineTo(202,16);x.lineTo(212,30);x.lineTo(202,44);x.lineTo(78,44);x.lineTo(68,30);x.closePath();x.fill();x.stroke();
-  {const rl=(c.sx||c.bs||c.ct)?RL(c):RN[c.r];x.fillStyle=fc;x.font="700 "+(rl.length>3?14:20)+"px 'Noto Serif',serif";x.fillText(rl,140,37)}
+  {const rl=(c.ux||c.sx||c.bs||c.ct)?RL(c):RN[c.r];x.fillStyle=fc;x.font="700 "+(rl.length>3?14:20)+"px 'Noto Serif',serif";x.fillText(rl,140,37)}
   let fs=22;x.font="700 "+fs+"px 'Noto Serif',serif";
   while(x.measureText(c.n).width>232&&fs>13){fs--;x.font="700 "+fs+"px 'Noto Serif',serif"}
   x.fillStyle="#f6f1e3";x.fillText(c.n,140,281);
@@ -2761,7 +2761,7 @@ const SPBE=["🐉","🐢","🐯","🦅"],SPFR=[],SPBEAST=[],SPSUP=[];
 SPBS.forEach((x,g)=>{x.f.forEach((n,k)=>{const sk=k>=2?SPG[g].sk:["Vuốt Nhỏ","Tấn công mục tiêu phía trước."],b=BASE[Math.min(k,2)]+(k===3?30:0);SPFR.push({pc:1,n,e:SPBE[g],r:k,i:SPB+53+g*4+k,t:11,g,j:20+k,fr:k+1,art:"art/scb"+g+"-"+k+".webp",a:b+hs(n,1),d:b+hs(n,2),l:b+hs(n,3),sk})});
  SPBEAST.push({n:x.b,e:SPBE[g],r:3,bs:1,i:SPB+69+g,t:11,g,j:30,art:"art/scs"+g+".webp",a:BASE[2]+190+hs(x.b,1),d:BASE[2]+190+hs(x.b,2),l:BASE[2]+190+hs(x.b,3),sk:["Thần Thú Giáng Thế","Tấn công toàn bộ kẻ địch, làm choáng."]});
  SPSUP.push({n:x.u,e:SPBE[g],r:3,sx:1,i:SPB+73+g,t:11,g,j:40,art:"art/scu"+g+".webp",a:BASE[2]+300+hs(x.u,1),d:BASE[2]+300+hs(x.u,2),l:BASE[2]+300+hs(x.u,3),sk:["Tứ Thần Hợp Thể","Tấn công toàn bộ kẻ địch, sát thương tối thượng."]})});
-const SPUNI=[{n:"Song Nữ Tứ Cực Hợp Nhất",e:"💞",r:3,sx:1,ux:1,i:SPB+77,t:11,g:4,j:50,art:"art/scx.webp",a:BASE[2]+420+hs("Song Nữ Tứ Cực Hợp Nhất",1),d:BASE[2]+420+hs("Song Nữ Tứ Cực Hợp Nhất",2),l:BASE[2]+420+hs("Song Nữ Tứ Cực Hợp Nhất",3),sk:["Tứ Cực Quy Nhất","Tấn công toàn bộ kẻ địch, hồi máu và tăng lực cả đội, sát thương tối thượng."]}];
+const SPUNI=[{n:"Song Nữ Tứ Cực Hợp Nhất",e:"💞",r:3,ux:1,i:SPB+77,t:11,g:4,j:50,art:"art/scx.webp",a:BASE[2]+420+hs("Song Nữ Tứ Cực Hợp Nhất",1),d:BASE[2]+420+hs("Song Nữ Tứ Cực Hợp Nhất",2),l:BASE[2]+420+hs("Song Nữ Tứ Cực Hợp Nhất",3),sk:["Tứ Cực Quy Nhất","Tấn công toàn bộ kẻ địch, hồi máu và tăng lực cả đội, sát thương tối thượng."]}];
 const SPALL=SPCARDS.concat(SPFIN,SPFR,SPBEAST,SPSUP,SPUNI),SPBY={};SPALL.forEach(c=>SPBY[c.i]=c);
 SPT={name:SCV.name,tab:"Đặc Biệt",sub:"Chí Tôn",hue:42,lb:0,fr:0,han:false,cards:SPALL};SPT.ex=SPALL[0];
 const spLb=c=>c.ux?"TỐI THƯỢNG":c.sx?"SIÊU THẺ":c.bs?"THẦN THÚ":c.ct?"CHÍ TÔN":RN[c.r];
@@ -5734,7 +5734,7 @@ window.addEventListener("pvp-end",()=>{last=0});
 })();
 </script><!--/M193--><!--M194--><script>/* M194: (1) gói quà ủng hộ cho admin: gửi thư 💎+lượt mở qua hệ thống thư có sẵn (máy chủ kiểm soát) + cấp khung; (2) bảng thống kê admin; (3) ghi lỗi trình duyệt về Supabase (thay Sentry). */
 (function(){
-const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="203";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="204";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* tên gói, 💎, lượt mở miễn phí, cấp khung (0-5). Sửa số ở đây nếu muốn đổi quà. */
 const PK=[["10k Hương Khói",600,0,1],["20k Khởi Hành",1200,2,1],["30k Linh Đăng",1900,3,1],["49k Thẻ Tháng Hồn Nguyệt",3000,5,2],["50k Tinh Anh",3200,5,2],["69k Giáng Sinh",4500,8,2],["79k Tứ Cực",5200,8,3],["100k Chí Tôn",7000,10,3],["150k Tiên Duyên",11000,15,3],["200k Thiên Tôn",15000,20,4],["250k Sưu Tầm UR",19000,25,4],["300k Thần Long",23000,30,4],["500k Vạn Giới",40000,50,5],["1.000k Chí Thượng",85000,100,5]];
