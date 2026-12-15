@@ -4264,7 +4264,7 @@ function dStart(){
   if(D.quick)setTimeout(()=>{if(D&&D.quick&&D.phase==="setup")dBegin()},1400);
 }
 function pxPre(){const cb=()=>{if(window.D&&dEl.classList.contains("on"))dRender()};for(let t=0;t<11;t++)for(let i=0;i<11;i++)probePx(t,i,cb);for(let i=149;i<=176;i++)probePx(11,i,cb)}
-setTimeout(pxPre,2500);
+/* sprite pixel chỉ tải khi vào đấu (pxPre trong dOpen/đấu nhanh/ải) hoặc khi máy rảnh và mạng ổn */(function(){var sv=navigator.connection&&navigator.connection.saveData;if(!sv&&ST.gfx!=="low"&&!(ST.gfx!=="high"&&typeof _weak!=="undefined"&&_weak))setTimeout(pxPre,25000)})();
 function dOpen(){dQuick=0;pxPre();
   if(!ST.duelSeen){dRules(true);return}
   dStart();
@@ -4957,7 +4957,7 @@ try{renderArena();renderProf();lvDotUp()}catch(e){console.error("m178",e)}
  var _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);pkpRefresh()};
  pkpRefresh();
  var _rh2=renderHome;renderHome=function(){_rh2.apply(this,arguments);xmUi()};
- function xmUi(){var on=xmSelOn();$("app").classList.toggle("xmsel",on);var tg=$("xmTag");if(!tg){tg=document.createElement("div");tg.id="xmTag";$("home").appendChild(tg)}
+ function xmUi(){var on=xmSelOn();if(on)xmPre();$("app").classList.toggle("xmsel",on);var tg=$("xmTag");if(!tg){tg=document.createElement("div");tg.id="xmTag";$("home").appendChild(tg)}
   if(!on){tg.innerHTML="";return}
   tg.innerHTML='<b>GIỚI HẠN</b><span>còn '+xmLeft()+' ngày · 11 thẻ · 1 UR</span>';
   var x=xmS(),fr=x.last!==xmDay(),g=$("go"),g10=$("go10");
@@ -4966,9 +4966,9 @@ try{renderArena();renderProf();lvDotUp()}catch(e){console.error("m178",e)}
   g10.disabled=busy()||ST.dia<XMV.price*10;g10.innerHTML='<span class="cl">Mở 10 gói · chắc SS+</span><span class="pr">'+GEM+XMV.price*10+'</span>'}
  [["go",1],["go10",10]].forEach(function(p){$(p[0]).addEventListener("click",function(e){if(!xmSelOn())return;e.stopImmediatePropagation();e.preventDefault();if(phase!==0||busy())return;if(p[1]===1){if(canOpen())showPick(1,false);else toast("Không đủ 💎")}else if(ST.dia-held>=XMV.price*10)showPick(10,false);else toast("Không đủ 💎")},true)});
  var _rh3=renderHome;renderHome=function(){_rh3.apply(this,arguments);spUi()};
- function spUi(){var on=spSelOn();$("app").classList.toggle("spsel",on);if(!on)return;$("title").textContent=SCV.name;$("sub").textContent="Gói đặc biệt · còn "+spTk()+" lượt";var g=$("go"),g10=$("go10");g.disabled=busy()||spTk()<1;g.innerHTML='<span class="cl">Xé gói</span><span class="pr">1 lượt</span>';g10.disabled=busy()||spTk()<10;g10.innerHTML='<span class="cl">Mở 10 lượt</span><span class="pr">10 lượt</span>'}
+ function spUi(){var on=spSelOn();$("app").classList.toggle("spsel",on);if(!on)return;spPre();$("title").textContent=SCV.name;$("sub").textContent="Gói đặc biệt · còn "+spTk()+" lượt";var g=$("go"),g10=$("go10");g.disabled=busy()||spTk()<1;g.innerHTML='<span class="cl">Xé gói</span><span class="pr">1 lượt</span>';g10.disabled=busy()||spTk()<10;g10.innerHTML='<span class="cl">Mở 10 lượt</span><span class="pr">10 lượt</span>'}
  [["go",1],["go10",10]].forEach(function(p){$(p[0]).addEventListener("click",function(e){if(!spSelOn())return;e.stopImmediatePropagation();e.preventDefault();if(phase!==0||busy())return;if(spTk()>=p[1])showPick(p[1],false);else toast("Chưa đủ lượt — mở thêm gói thường")},true)});
- xmPre();spPre();xmUi();spUi();
+ (function(){var sv=navigator.connection&&navigator.connection.saveData;if(!sv&&ST.gfx!=="low"&&!(ST.gfx!=="high"&&typeof _weak!=="undefined"&&_weak))setTimeout(function(){xmPre();spPre()},20000)})();xmUi();spUi();
 })();
 
 /* ===== v82 khay 10 gói ===== */
@@ -5731,7 +5731,7 @@ window.addEventListener("pvp-end",()=>{last=0});
 })();
 </script><!--/M193--><!--M194--><script>/* M194: (1) gói quà ủng hộ cho admin: gửi thư 💎+lượt mở qua hệ thống thư có sẵn (máy chủ kiểm soát) + cấp khung; (2) bảng thống kê admin; (3) ghi lỗi trình duyệt về Supabase (thay Sentry). */
 (function(){
-const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="195";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="196";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* tên gói, 💎, lượt mở miễn phí, cấp khung (0-5). Sửa số ở đây nếu muốn đổi quà. */
 const PK=[["10k Hương Khói",600,0,1],["20k Khởi Hành",1200,2,1],["30k Linh Đăng",1900,3,1],["49k Thẻ Tháng Hồn Nguyệt",3000,5,2],["50k Tinh Anh",3200,5,2],["69k Giáng Sinh",4500,8,2],["79k Tứ Cực",5200,8,3],["100k Chí Tôn",7000,10,3],["150k Tiên Duyên",11000,15,3],["200k Thiên Tôn",15000,20,4],["250k Sưu Tầm UR",19000,25,4],["300k Thần Long",23000,30,4],["500k Vạn Giới",40000,50,5],["1.000k Chí Thượng",85000,100,5]];
@@ -5787,4 +5787,20 @@ window.addEventListener("unhandledrejection",e=>{const r=e.reason;rep((r&&r.mess
 })();
 
 (function(){try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})();
-</script><!--/M194--></body></html>
+</script><!--/M194--><!--M195--><script>/* M195: tối ưu máy yếu. Chế độ Thấp (hoặc Tự động trên máy yếu) tắt hiệu ứng mờ kính và hoạt ảnh trang trí; ảnh tải chậm khi chưa cuộn tới. */
+(function(){
+const css=document.createElement("style");css.textContent=`
+.lowfx *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lowfx .dnr,.lowfx .dng,.lowfx .rays,.lowfx .dly-art .gm,.lowfx .cta::after,.lowfx .nd.claim,.lowfx .tk.big,.lowfx #spark i,.lowfx #stage::after,.lowfx #bg::after,.lowfx .av::before,.lowfx .av.t2::before,.lowfx .qm,.lowfx #gates .gt img,.lowfx .item .ico .gm,.lowfx .arw::after,.lowfx #hint,.lowfx #cine .rays{animation:none!important}
+.lowfx .dng{box-shadow:none!important}`;
+document.head.appendChild(css);
+function weak(){try{return typeof _weak!=="undefined"&&_weak}catch(e){return false}}
+function apply(){try{const g=ST&&ST.gfx||"auto";document.documentElement.classList.toggle("lowfx",g==="low"||(g==="auto"&&weak()))}catch(e){}}
+const _ag=window.applyGfx;if(typeof _ag==="function")window.applyGfx=function(){const r=_ag.apply(this,arguments);apply();return r};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gfx"))setTimeout(apply,60)});
+window.addEventListener("load",()=>setTimeout(apply,300));apply();
+/* ảnh tải chậm */
+function lz(n){if(n.tagName==="IMG"){if(!n.hasAttribute("loading"))n.setAttribute("loading","lazy");if(!n.hasAttribute("decoding"))n.setAttribute("decoding","async")}else if(n.querySelectorAll)n.querySelectorAll("img:not([loading])").forEach(lz)}
+try{lz(document.body);new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)lz(n)})}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script><!--/M195--></body></html>
