@@ -5589,4 +5589,57 @@ window.pfOpen=async function(id){
  try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const x=await fetch(b+"/rating/"+id,{signal:c.signal});const j=await x.json();if(cur===id)render(p,j&&typeof j.elo==="number"?j:{elo:1000,w:0,l:0})}catch(e){if(cur===id)render(p,{elo:1000,w:0,l:0})}
 };
 })();
-</script><!--/M186--></body></html>
+</script><!--/M186--><!--M191--><script>/* M191: lưu tên + ảnh đại diện lên tài khoản, dùng chung mọi thiết bị. Máy chủ (profiles) là nguồn chuẩn. */
+(function(){
+const DK="thg_profdirty",css=`#pSave{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,224,138,.28);font-size:.78rem;color:#d9d0f5}
+#pSave .ps1{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#pSave.dirty{border-color:#ffb347;background:rgba(255,179,71,.1)}#pSave.ok .pst{color:#46e08a}#pSave.dirty .pst{color:#ffd28a}
+#pSave button{border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.8rem;background:linear-gradient(180deg,#ffe08a,#e0a42b);color:#3a2600}
+#pSave button.g{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+#pSave button:disabled{opacity:.5}#pSave .pse{color:#ff9a9a;margin-top:6px;min-height:1em}`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+const P={uid:null,last:0,busy:false,srv:null,err:""};
+const live=()=>!!(ST.sb&&ST.sb.id)&&!DEMO;
+const dirty=()=>{try{return localStorage.getItem(DK)==="1"}catch(e){return false}};
+const setDirty=v=>{try{v?localStorage.setItem(DK,"1"):localStorage.removeItem(DK)}catch(e){}};
+const ERR={len:"Tên phải từ 2 đến 16 ký tự.",chars:"Tên không được chứa các ký tự < > & \" ' / \\",taken:"Tên này đã có người dùng, hãy chọn tên khác.",reserved:"Tên này được dành riêng, hãy chọn tên khác.",wait:"Bạn vừa đổi tên, đợi vài giây rồi lưu lại.",av:"Ảnh đại diện không hợp lệ.",login:"Hãy đăng nhập lại.",noprofile:"Chưa có hồ sơ trên máy chủ."};
+function bar(){let b=document.getElementById("pSave");if(b)return b;const a=document.getElementById("pFav")||document.getElementById("nameIn");if(!a)return null;b=document.createElement("div");b.id="pSave";a.after(b);
+ b.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;if(x.dataset.k==="save")saveProf();else if(x.dataset.k==="undo"){setDirty(false);pull(true)}});return b}
+function paint(){const b=bar();if(!b)return;
+ if(!live()){b.style.display="none";return}b.style.display="";
+ const d=dirty();b.className=d?"dirty":"ok";
+ b.innerHTML=`<div class="ps1"><span class="pst">${P.busy?"Đang lưu…":d?"● Có thay đổi chưa lưu. Máy khác chưa thấy.":"✓ Đã lưu lên tài khoản · dùng chung mọi thiết bị"}</span><span>${d?`<button class="g" data-k="undo" type="button">Hoàn tác</button> `:""}<button data-k="save" type="button" ${P.busy||!d?"disabled":""}>💾 Lưu tên &amp; ảnh</button></span></div>${P.err?`<div class="pse">${P.err}</div>`:""}`}
+function apply(nick,av){ST.name=nick;ST.nick=nick;ST.av=av||null;try{save()}catch(e){}try{renderAll()}catch(e){}}
+async function pull(force){
+ if(!live()||P.busy)return;const uid=ST.sb.id;
+ const r=await rq("/rest/v1/public_profiles?select=nick,av&id=eq."+uid);
+ if(!(r.ok&&Array.isArray(r.j)&&r.j[0]))return;
+ const s=r.j[0];P.srv={nick:s.nick||"",av:s.av||""};P.uid=uid;P.last=Date.now();
+ if(!dirty()||force){
+  if(!s.av&&ST.av&&!force){ // máy chủ chưa có ảnh: đưa ảnh đang dùng lên một lần
+   const q=await rq("/rest/v1/rpc/set_profile",{method:"POST",body:JSON.stringify({p_nick:s.nick||ST.nick||ST.name,p_av:ST.av})});
+   if(q.ok&&q.j&&q.j.ok)P.srv={nick:q.j.nick,av:q.j.av}}
+  else if(s.nick&&(s.nick!==ST.name||s.nick!==ST.nick||(s.av||"")!==(ST.av||""))){apply(s.nick,s.av)}
+ }
+ paint()}
+async function saveProf(){
+ if(!live()||P.busy)return;const inp=document.getElementById("nameIn");
+ const nick=String((inp&&inp.value)||ST.name||"").trim().replace(/\s+/g," ");
+ if(nick.length<2||nick.length>16){P.err=ERR.len;paint();return}
+ P.busy=true;P.err="";paint();
+ let j=null;try{const r=await rq("/rest/v1/rpc/set_profile",{method:"POST",body:JSON.stringify({p_nick:nick,p_av:ST.av||""})});j=r.ok?r.j:null}catch(e){}
+ P.busy=false;
+ if(j&&j.ok){setDirty(false);P.srv={nick:j.nick,av:j.av};ST.name=j.nick;ST.nick=j.nick;ST.av=j.av||null;try{save()}catch(e){}try{renderAll()}catch(e){}try{toast("✓ Đã lưu tên và ảnh đại diện")}catch(e){};try{syncNow()}catch(e){}}
+ else P.err=(j&&ERR[j.err])||"Chưa lưu được, kiểm tra mạng rồi thử lại.";
+ paint()}
+// mọi thay đổi tên/ảnh trong Hồ sơ đánh dấu "chưa lưu"
+const mark=()=>{if(!live())return;setDirty(true);P.err="";paint()};
+const ni=document.getElementById("nameIn");if(ni)ni.addEventListener("input",mark);
+const ap=document.getElementById("avp");if(ap)ap.addEventListener("click",e=>{if(e.target.closest("button"))mark()});
+const _rp=window.renderProf;if(typeof _rp==="function")window.renderProf=function(){const r=_rp.apply(this,arguments);try{paint()}catch(e){}return r};
+// tải từ tài khoản: lúc đăng nhập, khi quay lại tab, định kỳ
+setInterval(()=>{if(!live())return;if(P.uid!==ST.sb.id||Date.now()-P.last>90000)pull();else if(P.srv&&!dirty()&&!P.busy&&P.srv.nick&&(P.srv.nick!==ST.name||(P.srv.av||"")!==(ST.av||"")))apply(P.srv.nick,P.srv.av)},4000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&live()&&Date.now()-P.last>15000)pull()});
+window.profPull=pull;
+})();
+</script><!--/M191--></body></html>
