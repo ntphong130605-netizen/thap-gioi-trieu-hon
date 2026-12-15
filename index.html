@@ -2929,6 +2929,8 @@ function renderSpColl(){
    +grp("Song Nữ","#ff9ee8",SPCARDS.filter(c=>c.g===4));
   try{const v=H.querySelector(".spcv");v&&v.play&&v.play().catch(()=>{})}catch(_){}
 }
+const spUReady=()=>{const s=spS();return SPSUP.every(c=>s.cnt[c.i]>0)&&SPCARDS.filter(c=>c.g===4).every(c=>s.cnt[c.i]>0)};
+function spFuseU(){const s=spS(),id=SPB+77;if(s.cnt[id]>0||!spUReady())return;s.cnt[id]=1;ST.dia+=2000;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[id],neu:true}],2000,"✦ TỐI THƯỢNG: Song Nữ Tứ Cực Hợp Nhất · +2000 💎")}
 function spFuse0(g){const s=spS(),fi=SPB+49+g;if(s.cnt[fi]>0||spGrpOwn(g)<10)return;s.cnt[fi]=1;ST.dia+=500;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[fi],neu:true}],500,"✦ HỢP NHẤT: "+SPG[g].fin+" · +500 💎")}
 function spFuseB0(g){const s=spS(),bi=SPB+69+g;if(s.cnt[bi]>0||![0,1,2,3].every(k=>s.cnt[SPB+53+g*4+k]>0))return;s.cnt[bi]=1;ST.dia+=300;save();try{renderHud()}catch(_){}spOpen();spShow([{c:SPBY[bi],neu:true}],300,"✦ GHÉP ĐỦ 4 MẢNH: "+SPBY[bi].n+" · +300 💎")}
 function spFuseS0(g){const s=spS(),si=SPB+73+g;if(s.cnt[si]>0||!(s.cnt[SPB+69+g]>0&&s.cnt[SPB+49+g]>0))return;s.cnt[si]=1;ST.dia+=1000;save();try{renderHud()}catch(_){}spOpen();try{sfx("god")}catch(_){}spShow([{c:SPBY[si],neu:true}],1000,"✦ SIÊU THẺ: "+SPBY[si].n+" · +1000 💎")}
@@ -2945,11 +2947,11 @@ function spOpen(){const s=spS(),tk=spTk(),own=SPCARDS.filter(c=>s.cnt[c.i]>0).le
  <div class="xact"><button class="cta sec" data-a="rank" type="button">🏆 Bảng xếp hạng thẻ</button></div><div class="xs"><span>Thẻ <b>${own}/${SPCARDS.length}</b></span><span>Chí Tôn <b>${fin}/4</b></span><span>Siêu thẻ <b>${SPSUP.filter(c=>s.cnt[c.i]>0).length}/4</b></span></div>`;
   SPG.forEach((g,gi)=>{const fc=SPFIN[gi],can=spGrpOwn(gi)>=10&&!s.cnt[fc.i];h+=sec(gi,g.n,g.col,SPCARDS.filter(c=>c.g===gi).concat([fc]),can?`<button class="spf" data-f="${gi}" type="button">✦ HỢP NHẤT</button>`:"")});
   h+=sec(4,SPS.n+" (bộ riêng)",SPS.col,SPCARDS.filter(c=>c.g===4),"");
-  h+=sec(4,"Tối Thượng · Song Nữ Hợp Nhất","#ffd166",SPUNI,"");
+  h+=sec(4,"Tối Thượng · Song Nữ Hợp Nhất","#ffd166",SPUNI,(!s.cnt[SPB+77]&&spUReady())?`<button class="spf" data-u="1" type="button">✦ NHẬN TỐI THƯỢNG</button>`:(!s.cnt[SPB+77]?`<small style="opacity:.7">Đủ 4 Siêu thẻ + 9 thẻ Song Nữ: ${SPSUP.filter(c=>s.cnt[c.i]>0).length}/4 · ${SPCARDS.filter(c=>c.g===4&&s.cnt[c.i]>0).length}/9</small>`:""));
   SPBS.forEach((x,g)=>{const fr=SPFR.filter(c=>c.g===g),bs=SPBEAST[g],su=SPSUP[g],fo=fr.filter(c=>s.cnt[c.i]>0).length;let ex="";
    if(fo>=4&&!s.cnt[bs.i])ex=`<button class="spf" data-b="${g}" type="button">✦ GHÉP THÚ</button>`;else if(s.cnt[bs.i]&&s.cnt[SPFIN[g].i]&&!s.cnt[su.i])ex=`<button class="spf" data-s="${g}" type="button">✦ SIÊU THẺ</button>`;
    h+=sec(g,"Thần Thú · "+x.b.replace(" Thượng Cổ",""),SPG[g].col,fr.concat([bs,su]),ex).replace('class="spt"','class="spt six"')});
-  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 2% cơ hội ra thẻ <b>TỐI THƯỢNG</b> (Song Nữ Tứ Cực Hợp Nhất, mạnh hơn cả Siêu thẻ). Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v177</small></div>`;
+  h+=`<div class="xnote">Cứ <b>100 gói thường</b> đã mở = <b>1 lượt</b> mở gói này (đã mở ${ST.packs|0} gói). Tỉ lệ: UR 12% · SSR 88%. Thẻ trùng đổi 💎 (SSR 40, UR 100). Các thẻ này <b>chỉ để ghép</b>, không có chỉ số hay kỹ năng. Sưu tập đủ <b>10 thẻ</b> của một vị chí tôn → <b>HỢP NHẤT</b> ra thẻ Chí Tôn (+500 💎, thành công ${spRate()}%, xịt mất 1 mảnh và lần sau +10%), mạnh hơn cả UR. Đủ 9 thẻ Song Nữ: +1000 💎. Có 2% cơ hội ra thẻ <b>TỐI THƯỢNG</b> (Song Nữ Tứ Cực Hợp Nhất, mạnh hơn cả Siêu thẻ); hoặc sưu tập đủ <b>4 Siêu thẻ + 9 thẻ Song Nữ</b> để nhận chắc chắn (+2000 💎). Có 22% cơ hội ra <b>mảnh Thần Thú</b> (R/SR/SSR/UR); đủ 4 mảnh → <b>GHÉP THÚ</b> (+300 💎); có thú và thẻ Chí Tôn cùng hệ → <b>SIÊU THẺ</b> (+1000 💎) — mạnh nhất máy chủ. Chạm thẻ để xem. <small style="opacity:.5">v177</small></div>`;
   $("scbox").innerHTML=h;$("scm").classList.add("on")}
 
 /* ===== BẢNG XẾP HẠNG THẺ ===== */
@@ -2971,8 +2973,8 @@ function rkOpen(f){if(f)rkF=f;const L=rkList(),mx=L[0].p;let V=L;
  <div class="rkf">Bạn sở hữu ${own}/${L.length} thẻ · xếp hạng theo sức mạnh gốc (Công + Thủ + Linh), chưa tính cấp đập.</div>`;$("rkm").classList.add("on")}
 $("rkm").onclick=e=>{if(e.target===$("rkm")||e.target.closest('[data-a="close"]')){$("rkm").classList.remove("on");return}const f=e.target.closest("[data-f]");if(f){rkOpen(f.dataset.f);return}
  const r=e.target.closest("[data-k]");if(r){const [t,i]=r.dataset.k.split(":").map(Number);if(keyOK(t+":"+i)){$("rkm").classList.remove("on");openViewer(t,i)}else toast("Bạn chưa sở hữu thẻ này")}};
-$("scm").onclick=e=>{const b=e.target.closest("[data-a],[data-i],[data-f],[data-b],[data-s]");if(e.target===$("scm")){$("scm").classList.remove("on");return}if(!b)return;const a=b.dataset.a;
- if(a==="close")$("scm").classList.remove("on");else if(a==="xx")$("spr").classList.remove("on");else if(a==="rank")rkOpen("all");else if(a==="o1")spGo(1);else if(a==="oall")spGo(10);else if(b.dataset.f!=null)spFuse(+b.dataset.f);else if(b.dataset.b!=null)spFuseB(+b.dataset.b);else if(b.dataset.s!=null)spFuseS(+b.dataset.s);else if(b.dataset.i!=null){const c=SPBY[+b.dataset.i];if(c.pc)spLight(c);else{$("spr").classList.remove("on");$("scm").classList.remove("on");openViewer(11,c.i)}}};
+$("scm").onclick=e=>{const b=e.target.closest("[data-a],[data-i],[data-f],[data-b],[data-s],[data-u]");if(e.target===$("scm")){$("scm").classList.remove("on");return}if(!b)return;const a=b.dataset.a;
+ if(a==="close")$("scm").classList.remove("on");else if(a==="xx")$("spr").classList.remove("on");else if(a==="rank")rkOpen("all");else if(a==="o1")spGo(1);else if(a==="oall")spGo(10);else if(b.dataset.f!=null)spFuse(+b.dataset.f);else if(b.dataset.b!=null)spFuseB(+b.dataset.b);else if(b.dataset.s!=null)spFuseS(+b.dataset.s);else if(b.dataset.u!=null)spFuseU();else if(b.dataset.i!=null){const c=SPBY[+b.dataset.i];if(c.pc)spLight(c);else{$("spr").classList.remove("on");$("scm").classList.remove("on");openViewer(11,c.i)}}};
 document.addEventListener("click",e=>{if(e.target.closest("#scb2"))spOpen()});
 function xmBanner(){if(!xmOn()&&!xmOwned())return"";const x=xmS(),fr=xmOn()&&x.last!==xmDay();
   return `<button class="evb xmb" id="xmb" type="button">🎄 <span><b>${XMV.name}</b><br><span class="evd">${xmOn()?"còn "+xmLeft()+" ngày":"đã kết thúc"}</span>${fr?" <em>🎁</em>":""}</span><div class="evp"><i style="width:${xmOwned()/11*100}%"></i></div><b>${xmOwned()}/11</b></button>`}
@@ -5734,7 +5736,7 @@ window.addEventListener("pvp-end",()=>{last=0});
 })();
 </script><!--/M193--><!--M194--><script>/* M194: (1) gói quà ủng hộ cho admin: gửi thư 💎+lượt mở qua hệ thống thư có sẵn (máy chủ kiểm soát) + cấp khung; (2) bảng thống kê admin; (3) ghi lỗi trình duyệt về Supabase (thay Sentry). */
 (function(){
-const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="204";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="205";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* tên gói, 💎, lượt mở miễn phí, cấp khung (0-5). Sửa số ở đây nếu muốn đổi quà. */
 const PK=[["10k Hương Khói",600,0,1],["20k Khởi Hành",1200,2,1],["30k Linh Đăng",1900,3,1],["49k Thẻ Tháng Hồn Nguyệt",3000,5,2],["50k Tinh Anh",3200,5,2],["69k Giáng Sinh",4500,8,2],["79k Tứ Cực",5200,8,3],["100k Chí Tôn",7000,10,3],["150k Tiên Duyên",11000,15,3],["200k Thiên Tôn",15000,20,4],["250k Sưu Tầm UR",19000,25,4],["300k Thần Long",23000,30,4],["500k Vạn Giới",40000,50,5],["1.000k Chí Thượng",85000,100,5]];
