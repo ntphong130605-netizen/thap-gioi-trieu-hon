@@ -1883,10 +1883,10 @@ h3.hd.sub{padding-bottom:18px}
 </div>
 
 <script>(function(){function box(t){try{var d=document.getElementById("errbox");if(!d){d=document.createElement("div");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(80,0,0,.92);color:#fff;font:11px/1.35 monospace;padding:6px 8px;max-height:45vh;overflow:auto;white-space:pre-wrap";(document.body||document.documentElement).appendChild(d)}d.textContent+=t+"\n"}catch(_){}}
-addEventListener("error",function(e){if(e.target&&e.target!==window&&e.target.tagName==="SCRIPT"){box("Không tải được: "+(e.target.src||""));return}if(!e.message)return;box("Lỗi: "+(e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))},true);
+addEventListener("error",function(e){if(e.target&&e.target!==window&&e.target.tagName==="SCRIPT"){if(/three\.js\/r128/.test(e.target.src||""))return;box("Không tải được: "+(e.target.src||""));return}if(!e.message)return;box("Lỗi: "+(e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))},true);
 addEventListener("unhandledrejection",function(e){var m=String(e.reason&&e.reason.message||e.reason||"");if(/audio|play\(\)|AbortError|NotAllowedError|interrupted/i.test(m)){e.preventDefault();return}box("Promise: "+m)});
 setTimeout(function(){var s=document.getElementById("splash");if(s&&!s.classList.contains("off")){box("Game tải quá 8 giây. THREE="+(typeof THREE)+" init="+(typeof init)+" ST="+(typeof ST));s.classList.add("off")}},8000)})();</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.write('<script src=&quot;three.min.js?v=208&quot;><\/script>')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.write('<script src=&quot;three.min.js?v=209&quot;><\/script>')"></script>
 <script>
 // tên|biểu tượng. Thứ tự: 5 thường, 3 hiếm, 2 siêu hiếm
 const RAW=[
@@ -5736,7 +5736,7 @@ window.addEventListener("pvp-end",()=>{last=0});
 })();
 </script><!--/M193--><!--M194--><script>/* M194: (1) gói quà ủng hộ cho admin: gửi thư 💎+lượt mở qua hệ thống thư có sẵn (máy chủ kiểm soát) + cấp khung; (2) bảng thống kê admin; (3) ghi lỗi trình duyệt về Supabase (thay Sentry). */
 (function(){
-const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="208";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="209";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* tên gói, 💎, lượt mở miễn phí, cấp khung (0-5). Sửa số ở đây nếu muốn đổi quà. */
 const PK=[["10k Hương Khói",600,0,1],["20k Khởi Hành",1200,2,1],["30k Linh Đăng",1900,3,1],["49k Thẻ Tháng Hồn Nguyệt",3000,5,2],["50k Tinh Anh",3200,5,2],["69k Giáng Sinh",4500,8,2],["79k Tứ Cực",5200,8,3],["100k Chí Tôn",7000,10,3],["150k Tiên Duyên",11000,15,3],["200k Thiên Tôn",15000,20,4],["250k Sưu Tầm UR",19000,25,4],["300k Thần Long",23000,30,4],["500k Vạn Giới",40000,50,5],["1.000k Chí Thượng",85000,100,5]];
