@@ -1309,7 +1309,7 @@ h3.hd.sub{padding-bottom:18px}
 #app.xmsel:not(.imm):not(.wait) #xmTag{display:flex}
 .pkc.lim .pt{background:linear-gradient(90deg,#e0392d,#ff9d3c)!important;color:#fff!important}
 
-#coll.xcm #shgo,#coll.xcm .in>.card:last-child{display:none}
+#coll.xcm #shgo,#coll.xcm .in>.card:last-child:not(#fzcard){display:none}#coll.xcm #fzcard>h3,#coll.xcm #fzcard>.note{display:none}
 .tab.xt{background:linear-gradient(180deg,rgba(224,57,45,.35),rgba(30,120,70,.35));border-color:#ffd166!important}
 #sc .scb i{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
@@ -2735,7 +2735,7 @@ const xmOwned=()=>(ST.xm&&ST.xm.id===XMV.id)?ST.xm.cnt.slice(0,11).filter(n=>n>0
 const xmBonus=()=>xmOwned()*.01;
 const xmLeft=()=>Math.max(0,Math.ceil((new Date(XMV.e+"T00:00:00")-Date.now())/864e5));
 function xmPick(){const x=xmS(),R=Math.random();x.pity=(x.pity|0)+1;
-  if(R<.001){x.pity=0;return 10}
+  if(R<.01){x.pity=0;return 10}
   if(R<.135)return[7,8,9][rnd2(3)];if(R<.45)return[3,5,6][rnd2(3)];return[0,1,2,4][rnd2(4)]}
 /* ===== PACK GIỚI HẠN: TỨ CỰC CHÍ TÔN ===== */
 const SCV={id:"sc26",name:"Tứ Cực Chí Tôn",soon:false};
@@ -2997,9 +2997,9 @@ function xmOpen(){const x=xmS(),on=xmOn(),fr=on&&x.last!==xmDay(),own=xmOwned();
   <div class="xs"><span>${on?"Còn "+xmLeft()+" ngày":"Sự kiện đã kết thúc"}</span><span>Sưu tập <b>${own}/11</b></span><span>Đội hình <b>+${Math.round(xmBonus()*100)}%</b></span></div>
   <div class="xbar"><i style="width:${own/11*100}%"></i></div>
   <div class="xg2">${XMC.map((c,i)=>{const n=x.cnt[i];return n>0?`<button class="xc r${c[2]}" data-i="${i}" type="button"><img src="art/xn-${i}.jpg" alt=""><span class="chip r${c[2]}">${RN[c[2]]}</span>${n>1?`<em>×${n}</em>`:""}<b>${c[0]}</b></button>`:`<div class="xc off"><span>?</span><b>${i===10?"UR bí ẩn":"???"}</b></div>`}).join("")}</div>
-  <div class="xnote">Bộ giới hạn <b>11 thẻ</b> (10 thẻ thường + 1 thẻ UR). Đủ 10 thẻ thường: <b>+500 💎</b>. Mỗi thẻ sưu tập <b>+1% chỉ số toàn đội</b> (tối đa +11%, giữ vĩnh viễn). Thẻ trùng đổi ra 💎. Tỉ lệ: UR 0,1% · SSR 12% · SS 31,5% · S 56,4%. Thẻ trùng cũng có thể đập (+1…+10) trong mục Sưu tập.</div>
+  <div class="xnote">Bộ giới hạn <b>11 thẻ</b> (10 thẻ thường + 1 thẻ UR). Đủ 10 thẻ thường: <b>+500 💎</b>. Mỗi thẻ sưu tập <b>+1% chỉ số toàn đội</b> (tối đa +11%, giữ vĩnh viễn). Thẻ trùng đổi ra 💎. Tỉ lệ: UR 1% · SSR 12,5% · SS 31,5% · S 55%. Có thể đổi <b>3 thẻ SSR trùng → 1 lượt UR</b> trong mục Sưu tập. Thẻ trùng cũng có thể đập (+1…+10) trong mục Sưu tập.</div>
   <div class="xact"><button class="cta sec" data-a="free" type="button" ${fr?"":"disabled"}>🎁 Gói miễn phí hôm nay</button><button class="cta" data-a="p1" type="button" ${on&&ST.dia>=XMV.price?"":"disabled"}>Mở 1 gói · ${XMV.price} 💎</button><button class="cta" data-a="p10" type="button" ${on&&ST.dia>=XMV.price*10?"":"disabled"}>Mở 10 gói · ${XMV.price*10} 💎</button></div>
-  <div class="xpity">Tỉ lệ UR: 0,1% mỗi gói · Bạn có 💎 ${ST.dia}</div>`;$("xmm").classList.add("on")}
+  <div class="xpity">Tỉ lệ UR: 1% mỗi gói · Bạn có 💎 ${ST.dia}</div>`;$("xmm").classList.add("on")}
 function xmGo(n){if(busy()||phase!==0)return;if(app.dataset.screen!=="home")go("home");spSel=null;xmSel={th:th};applyTheme();reset();renderHome();setTimeout(()=>{if(n===10?ST.dia>=XMV.price*10:canOpen())showPick(n,false);else toast("Không đủ 💎")},250)}
 $("xmm").onclick=e=>{if(e.target===$("xmm")){$("xmm").classList.remove("on");return}const b=e.target.closest("[data-a],[data-i]");if(!b)return;const a=b.dataset.a;
   if(a==="close")$("xmm").classList.remove("on");else if(a==="free"||a==="p1"||a==="p10"){$("xmm").classList.remove("on");xmGo(a==="p10"?10:1)}else if(b.dataset.i!=null)xmView(+b.dataset.i)};
@@ -3027,8 +3027,20 @@ function renderCollXm(){
     if(!k)return `<div class="slot off"><span class="sil" style="background-image:url(${a})"></span><span class="rr chip r${c[2]}">${RN[c[2]]}</span>?</div>`;
     return `<button class="slot rf${c[2]}" data-x="${i}" style="border-color:${bc};background-image:url(${a})" aria-label="${c[0]}"><span class="rr chip r${c[2]}">${RN[c[2]]}</span>${k>1?`<span class="x">×${k}</span>`:""}<span class="nm">${c[0]}</span></button>`}).join("");
   const u=XMC[10];
-  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own10?`<button class="slot rf3" data-x="10" style="border-color:${BORDS[-1][10]};background-image:url(art/xn-10.jpg)" aria-label="${u[0]}"><span class="rr chip r3">UR</span><span class="nm">${u[0]}</span></button>`:`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${u[0]}</h3><p class="note" style="margin:0">${own10?"Đã sở hữu"+(x.cnt[10]>1?" ×"+x.cnt[10]:"")+".":"Thẻ UR chỉ có trong gói Giáng Sinh giới hạn, tỉ lệ 0,1% mỗi gói."}</p></div></div>`;
-  if($("frows"))$("frows").innerHTML=""}
+  $("exrow").innerHTML=`<div class="card exc"><div class="exl">${own10?`<button class="slot rf3" data-x="10" style="border-color:${BORDS[-1][10]};background-image:url(art/xn-10.jpg)" aria-label="${u[0]}"><span class="rr chip r3">UR</span><span class="nm">${u[0]}</span></button>`:`<div class="slot off">?</div>`}</div><div><h3>Ngoại truyện · ${u[0]}</h3><p class="note" style="margin:0">${own10?"Đã sở hữu"+(x.cnt[10]>1?" ×"+x.cnt[10]:"")+".":"Thẻ UR chỉ có trong gói Giáng Sinh giới hạn, tỉ lệ 1% mỗi gói, hoặc đổi 3 thẻ SSR trùng (bên dưới)."}</p></div></div>`;
+  if($("frows"))$("frows").innerHTML=xmFzHtml()}
+const xmUrRate=()=>Math.min(100,2+((xmS().ub)|0));
+function xmSpare(){const x=xmS();return[7,8,9].reduce((s,i)=>s+Math.max(0,x.cnt[i]-1),0)}
+function xmFzHtml(){const x=xmS(),tot=xmSpare(),ok=tot>=3&&xmOn();
+  return `<div class="fzr${ok?"":" dim"}"><div class="fzv"><span class="stk">${[0,1,2].map(()=>`<span class="tk r2">SSR</span>`).join("")}</span><span class="arw"></span><span class="tk big r3">UR</span></div><div class="fzi"><b>3 thẻ SSR trùng → 1 lượt hợp nhất UR · thành công ${xmUrRate()}% · mỗi lần xịt +1%</b><small>Đang có ${tot} thẻ SSR trùng của bộ Giáng Sinh${xmOn()?"":" · sự kiện đã kết thúc"}</small></div><div class="fzc"><button class="fz" data-xfz="1" ${ok?"":"disabled"}>Quay UR</button></div></div>`}
+function xmFuse(){const x=xmS();if(!xmOn()){toast("Sự kiện đã kết thúc");return}if(xmSpare()<3)return;
+  let n=3;while(n>0){let b=7;[8,9].forEach(i=>{if(x.cnt[i]>x.cnt[b])b=i});if(x.cnt[b]<2)break;x.cnt[b]--;n--}
+  const ok=Math.random()*100<xmUrRate();let got=[],gem=0,msg="";
+  if(ok){const neu=x.cnt[10]===0;x.cnt[10]++;if(neu)addSer(10,10);else gem=XM_DUP[10];ST.dia+=gem;x.ub=0;got=[{i:10,neu}]}
+  else{x.ub=Math.min(98,(x.ub|0)+1);msg="💥 Hợp nhất thất bại, vỡ 3 thẻ SSR trùng. Lần sau thành công "+xmUrRate()+"%."}
+  save();renderHud();renderColl();
+  if(ok)xmShow(got,gem,"🎉 Hợp nhất UR thành công!");else{const bx=$("xmr");bx.innerHTML=`<div class="xrb"><h3>Hợp nhất thất bại</h3><p class="xmm-set">${msg}</p><button class="cta" data-a="xx" type="button">Xong</button></div>`;bx.classList.add("on");try{sfx("r0")}catch(_){}}}
+$("frows").addEventListener("click",e=>{const b=e.target.closest("button[data-xfz]");if(!b||b.disabled||!xcOn)return;e.stopImmediatePropagation();xmFuse()},true);
 
 $("cchips").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;if(b.dataset.x){e.stopImmediatePropagation();xcOn=true;sfx("swish");renderColl()}else xcOn=false},true);
 $("cgrid").addEventListener("click",e=>{if(!xcOn)return;const b=e.target.closest(".slot[data-x]");e.stopImmediatePropagation();if(b)openViewer(10,+b.dataset.x)},true);
@@ -5736,7 +5748,7 @@ window.addEventListener("pvp-end",()=>{last=0});
 })();
 </script><!--/M193--><!--M194--><script>/* M194: (1) gói quà ủng hộ cho admin: gửi thư 💎+lượt mở qua hệ thống thư có sẵn (máy chủ kiểm soát) + cấp khung; (2) bảng thống kê admin; (3) ghi lỗi trình duyệt về Supabase (thay Sentry). */
 (function(){
-const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="211";
+const SBU="https://ugaxkltkmkeyodctuswg.supabase.co",SBK="sb_publishable_nllxzMbueZ_CAEIJaCWolw_ImQeGHFL",VER="212";
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* tên gói, 💎, lượt mở miễn phí, cấp khung (0-5). Sửa số ở đây nếu muốn đổi quà. */
 const PK=[["10k Hương Khói",600,0,1],["20k Khởi Hành",1200,2,1],["30k Linh Đăng",1900,3,1],["49k Thẻ Tháng Hồn Nguyệt",3000,5,2],["50k Tinh Anh",3200,5,2],["69k Giáng Sinh",4500,8,2],["79k Tứ Cực",5200,8,3],["100k Chí Tôn",7000,10,3],["150k Tiên Duyên",11000,15,3],["200k Thiên Tôn",15000,20,4],["250k Sưu Tầm UR",19000,25,4],["300k Thần Long",23000,30,4],["500k Vạn Giới",40000,50,5],["1.000k Chí Thượng",85000,100,5]];
